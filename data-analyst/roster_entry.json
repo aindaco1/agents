@@ -125,5 +125,8 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "hermes_skills": [
+    "search-performance-review"
+  ]
 }

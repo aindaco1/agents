@@ -5634,7 +5634,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "search-performance-review"
+      ]
     },
     {
       "role_id": "backup-recovery-specialist",
@@ -24295,7 +24298,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "search-performance-review"
+      ]
     },
     {
       "role_id": "tech-debt-assassin",

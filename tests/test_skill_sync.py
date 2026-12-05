@@ -57,6 +57,7 @@ def test_repo_portable_skills_are_cross_compatible():
         "macos-dmg-release-validation",
         "research-paper-authoring",
         "public-web-capture",
+        "search-performance-review",
         "reviewer-panel",
         "wiki-research",
         "rough-sketch-vectorization",
