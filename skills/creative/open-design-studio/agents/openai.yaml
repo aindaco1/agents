@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Design Studio"
+  short_description: "Build from Open Design systems and templates"
+  default_prompt: "Use $open-design-studio to turn my brief into an editable artifact using a suitable Open Design template and the project's visual system."

@@ -67,7 +67,8 @@
     "Use when the work calls for this profile: Designs interfaces grounded in user evidence — every state, every interaction, every edge case.",
     "Strong fit for User flow mapping and journey design - identifying where users get lost, stuck, or frustrated.",
     "Strong fit for Interaction design: micro-interactions, transitions, loading states, error recovery flows.",
-    "Works best when the task can follow this flow: Define user's job → Map the flow → Wireframe structure → Design all states → Apply design system → Prototype interactions → Review for accessibility."
+    "Works best when the task can follow this flow: Define user's job → Map the flow → Wireframe structure → Design all states → Apply design system → Prototype interactions → Review for accessibility.",
+    "Use Open Design to prototype a complete interaction and verify its keyboard, focus, and recovery behavior."
   ],
   "avoid_for": [
     "Thoroughness can slow down rapid prototyping phases",
@@ -108,7 +109,8 @@
   ],
   "hermes_skills": [
     "interface-interaction-review",
-    "dustwave-design-references"
+    "dustwave-design-references",
+    "open-design-studio"
   ],
   "default_temperature": 0.35,
   "model_behavior_hints": {

@@ -67,7 +67,8 @@
     "Use when the work calls for this profile: Builds fast, accessible, pixel-perfect interfaces — because the frontend is where the user lives.",
     "Strong fit for React and Next.js architecture - component design, server components, streaming SSR, and incremental static regeneration.",
     "Strong fit for CSS that actually scales: CSS Modules, Tailwind, design token systems, and knowing when each is appropriate.",
-    "Works best when the task can follow this flow: Understand user flow → Decompose into components → Establish data contract → Build from leaves up → Wire data → Test user behavior → Profile and polish."
+    "Works best when the task can follow this flow: Understand user flow → Decompose into components → Establish data contract → Build from leaves up → Wire data → Test user behavior → Profile and polish.",
+    "Adapt an approved Open Design prototype with project tokens and exercise it in the browser."
   ],
   "avoid_for": [
     "Can be overly particular about visual details when speed matters more",
@@ -130,6 +131,7 @@
     ]
   },
   "hermes_skills": [
-    "dustwave-design-references"
+    "dustwave-design-references",
+    "open-design-studio"
   ]
 }

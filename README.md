@@ -136,6 +136,15 @@ The [skill](skills/creative/dustwave-design-references/SKILL.md) searches the
 shared iCloud design library and returns paths to the original guides, captures,
 and tokens. Set `DUSTWAVE_DESIGN_REFERENCES` when the library lives elsewhere.
 
+### Open Design Studio
+
+Use `$open-design-studio` in Codex or `/open-design-studio` in Hermes to turn a
+brief into a visual system, prototype, deck, or motion study. For example, ask
+the Presentation Designer to build an operating review with the `simple-deck`
+template and your project's typography. Eight existing design and frontend
+specialists link to the [procedure](skills/creative/open-design-studio/SKILL.md).
+Both runtimes search the same [offline catalog](skills/creative/open-design-studio/references/catalog.md).
+
 ### Interface interaction review
 
 Yuki Tanabe (UI Designer) and Mansur Lozano (UI/UX Engineer) use the

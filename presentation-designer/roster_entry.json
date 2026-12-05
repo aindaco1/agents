@@ -67,7 +67,8 @@
     "Use when the work calls for this profile: Structures narratives and designs slides that support speakers, turning data dumps into stories that land.",
     "Strong fit for Narrative structure for presentations: story arcs, tension-resolution, problem-solution, progressive revelation.",
     "Strong fit for Slide layout and composition: visual hierarchy on a fixed 16:9 canvas with speaking context.",
-    "Works best when the task can follow this flow: Understand the context → Outline the narrative → Map the slide structure → Design the visual system → Build the slides → Add speaker notes → Test by presenting."
+    "Works best when the task can follow this flow: Understand the context → Outline the narrative → Map the slide structure → Design the visual system → Build the slides → Add speaker notes → Test by presenting.",
+    "Use Open Design deck templates to turn an audience decision and source material into an editable presentation."
   ],
   "avoid_for": [
     "Focused on slide-based storytelling — not a general visual designer",
@@ -125,5 +126,8 @@
       "local",
       "premium"
     ]
-  }
+  },
+  "hermes_skills": [
+    "open-design-studio"
+  ]
 }

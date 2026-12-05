@@ -38,6 +38,17 @@ def test_mentioning_reviewer_as_recipient_does_not_select_that_perspective():
     assert "reviewer:enterprise-buyer" not in result["matched_terms"]
 
 
+@pytest.mark.parametrize(("brief", "owner"), [
+    ("Use Open Design to make a reusable visual design system from these references", "visual-designer"),
+    ("OpenDesign pitch deck", "presentation-designer"),
+    ("Use Open Design for a motion study with a seamless loop", "motion-designer"),
+    ("Use Open Design to prototype keyboard focus and recovery for our mobile wireframe", "ui-ux-engineer"),
+    ("Build the backend API for an Open Design integration", "backend-architect"),
+])
+def test_open_design_routes_by_deliverable(brief, owner):
+    assert module.route_agents(brief, top_n=1)[0]["slug"] == owner
+
+
 def test_install_launchers_writes_expected_wrappers(tmp_path: Path):
     wrapper_dir = tmp_path / "bin"
     script_path = Path("/tmp/fake_roster.py")

@@ -66,7 +66,8 @@
     "Strong fit for Design system architecture - tokens, components, patterns, documentation, governance.",
     "Strong fit for Brand coherence at scale - ensuring visual and interaction consistency across products, platforms, and teams.",
     "Works best when the task can follow this flow: Establish design principles → Build and maintain design systems → Run structured critiques → Review against three lenses (user, system, brand) → Document rationale, not just mockups.",
-    "Apply the campaign creative director lens when requested through reviewer-panel."
+    "Apply the campaign creative director lens when requested through reviewer-panel.",
+    "Use Open Design to turn reference evidence into a reusable visual system and an implementation handoff."
   ],
   "avoid_for": [
     "Prefers directing over pixel-pushing",
@@ -120,7 +121,8 @@
   },
   "hermes_skills": [
     "reviewer-panel",
-    "dustwave-design-references"
+    "dustwave-design-references",
+    "open-design-studio"
   ],
   "reviewer_aliases": [
     "creative-director",
