@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "description": "Hermes Agent talent pool",
-  "generated": "2026-11-25",
+  "generated": "2026-12-04",
   "total_agents": 248,
   "gender_distribution": {
     "he_him": 102,
@@ -5646,7 +5646,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "search-performance-review"
+      ]
     },
     {
       "role_id": "backup-recovery-specialist",
@@ -13261,6 +13264,9 @@
         ],
         "general_rules": []
       },
+      "hermes_skills": [
+        "public-web-capture"
+      ],
       "skills": [
         "Public data source identification: knowing which government agencies, international organizations, and academic institutions publish what",
         "API-based data collection: working with REST APIs, GraphQL endpoints, and bulk data downloads",
@@ -24317,7 +24323,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "search-performance-review"
+      ]
     },
     {
       "role_id": "tech-debt-assassin",

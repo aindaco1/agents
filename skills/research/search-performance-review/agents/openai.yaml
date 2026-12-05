@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Performance Review"
+  short_description: "Review search demand and indexing for public pages"
+  default_prompt: "Use $search-performance-review to compare these pages with Search Console and identify the next editorial decision."
