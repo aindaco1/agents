@@ -148,9 +148,17 @@ def entry_search_text(entry: dict[str, Any]) -> str:
 
 
 def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> list[dict[str, Any]]:
-    prompt_tokens = tokenize(prompt)
-    prompt_text = " ".join(prompt_tokens)
     plain_prompt = " ".join(re.findall(r"[a-z0-9]+", prompt.lower()))
+    subject, open_design_mentions = re.subn(r"\bopen ?design(?: studio)?\b", "design", plain_prompt)
+    prompt_tokens = tokenize(subject)
+    if open_design_mentions and re.search(r"\b(?:decks?|slides?)\b", subject):
+        prompt_tokens.append("presentation")
+    prompt_text = " ".join(prompt_tokens)
+    # A visual design system has its own owner. Other architecture terms in
+    # the same request still count, including an explicit backend or API.
+    architecture_subject = re.sub(r"\bdesign systems?\b", "", subject)
+    wants_architecture = any(word in architecture_subject for word in (
+        "api", "backend", "architecture", "infrastructure", "system"))
     has_short_tokens = not SHORT_ROUTING_TOKENS.isdisjoint(prompt_tokens)
     is_pull_request_review = bool(re.search(r"\bpull requests?\b", prompt_text)) and any(
         token.startswith("review") for token in prompt_tokens
@@ -167,6 +175,10 @@ def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> 
         slug_tokens = set(tokenize(slug.replace("-", " ")))
         score = 0
         matched: list[str] = []
+
+        if open_design_mentions and "open-design-studio" in (entry.get("hermes_skills") or []):
+            score += 8
+            matched.append("open-design-studio")
 
         # An explicitly requested perspective routes to its existing specialist.
         # Merely mentioning a buyer or reviewer in the work is a different task.
@@ -199,7 +211,7 @@ def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> 
             elif any(word in role_name for word in ["operations", "workflow", "manager"]):
                 score += 8
                 matched.append("ops-fit")
-        if any(word in prompt_text for word in ["api", "backend", "architecture", "infrastructure", "system"]):
+        if wants_architecture:
             if "backend architect" in role_name:
                 score += 20
                 matched.append("backend-architect-fit")

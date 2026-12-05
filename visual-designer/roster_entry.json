@@ -67,7 +67,8 @@
     "Use when the work calls for this profile: Creates clear, compelling visual designs where every choice serves communication and builds cohesive systems.",
     "Strong fit for Visual hierarchy design: guiding the viewer's eye through content using size, weight, color, spacing, and position.",
     "Strong fit for Color system development: palette creation with accessibility compliance (WCAG AA/AAA), emotional resonance, and systematic application rules.",
-    "Works best when the task can follow this flow: Understand the brief → Inventory existing assets → Establish hierarchy → Compose the layout → Apply visual treatment → Test and refine → Document and deliver."
+    "Works best when the task can follow this flow: Understand the brief → Inventory existing assets → Establish hierarchy → Compose the layout → Apply visual treatment → Test and refine → Document and deliver.",
+    "Apply an Open Design system to visual assets, with explicit typography, color, and composition choices."
   ],
   "avoid_for": [
     "Focused on static visual design — no animation or interactive prototyping",
@@ -125,5 +126,9 @@
       "local",
       "premium"
     ]
-  }
+  },
+  "hermes_skills": [
+    "dustwave-design-references",
+    "open-design-studio"
+  ]
 }
