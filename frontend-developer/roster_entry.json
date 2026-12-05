@@ -128,5 +128,8 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "hermes_skills": [
+    "dustwave-design-references"
+  ]
 }

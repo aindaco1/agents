@@ -112,7 +112,8 @@
     "Dark mode and theming: designing component systems that adapt to multiple themes"
   ],
   "hermes_skills": [
-    "interface-interaction-review"
+    "interface-interaction-review",
+    "dustwave-design-references"
   ],
   "default_temperature": 0.2,
   "model_behavior_hints": {

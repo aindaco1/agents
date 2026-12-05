@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dust Wave Design References"
+  short_description: "Find visual precedents in the local design library"
+  default_prompt: "Use $dustwave-design-references to find visual references for my project and explain which patterns would fit."

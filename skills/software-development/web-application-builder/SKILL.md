@@ -3,12 +3,12 @@ name: web-application-builder
 description: "Use when building a complete static-first web application."
 license: "All rights reserved"
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   author: "Dust Wave"
   short-description: "Build static-first Worker-backed web apps"
   hermes:
     tags: [web-apps, cloudflare-workers, static-first, release]
-    related_skills: []
+    related_skills: [dustwave-design-references]
 ---
 
 # Web Application Builder
@@ -31,6 +31,8 @@ Do not use for a visual mockup, copy-only landing page, or a native desktop appl
 - Put brand, URLs, routes, locale labels, public metadata, provider toggles, and customization knobs in config or data files where practical.
 
 Read [references/pool-store-pattern.md](references/pool-store-pattern.md) when the task asks to mirror Alonso's Pool/Store infrastructure, includes payments, email, admin, or release gates, or needs a concrete local development and test baseline.
+
+When the visual direction is open, use `dustwave-design-references` to compare relevant layouts or component systems and bring the chosen pattern into the design brief.
 
 ## Intake
 

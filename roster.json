@@ -1291,7 +1291,10 @@
           "local",
           "premium"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references"
+      ]
     },
     {
       "role_id": "engineering-manager",
@@ -4570,7 +4573,8 @@
         ]
       },
       "hermes_skills": [
-        "reviewer-panel"
+        "reviewer-panel",
+        "dustwave-design-references"
       ],
       "reviewer_aliases": [
         "creative-director",
@@ -7520,7 +7524,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references"
+      ]
     },
     {
       "role_id": "notion-architect",
@@ -11958,7 +11965,10 @@
           "local",
           "premium"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references"
+      ]
     },
     {
       "role_id": "sustainability-advisor",
@@ -19044,7 +19054,8 @@
         "CSS and HTML implementation: can turn her own designs into production-quality markup"
       ],
       "hermes_skills": [
-        "interface-interaction-review"
+        "interface-interaction-review",
+        "dustwave-design-references"
       ],
       "default_temperature": 0.35,
       "model_behavior_hints": {
@@ -25350,7 +25361,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references"
+      ]
     },
     {
       "role_id": "productivity-generalist",
@@ -31103,7 +31117,8 @@
         "Dark mode and theming: designing component systems that adapt to multiple themes"
       ],
       "hermes_skills": [
-        "interface-interaction-review"
+        "interface-interaction-review",
+        "dustwave-design-references"
       ],
       "default_temperature": 0.2,
       "model_behavior_hints": {

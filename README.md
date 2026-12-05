@@ -127,6 +127,15 @@ Codex receives flat packages under `~/.agents/skills/<name>/`. Hermes receives c
 
 Add a portable skill name to a profile's `hermes_skills` list when Hermes should prefer that procedure for the profile. Codex discovers the same package directly after synchronization. Do not copy runtime skill edits back blindly: compare them to the canonical package and import only intentional improvements.
 
+### Design inspiration
+
+Use `$dustwave-design-references` in Codex or `/dustwave-design-references`
+in Hermes to find visual precedents for a project. For example, ask for two
+references for a text-heavy publication and one navigation choice from each.
+The [skill](skills/creative/dustwave-design-references/SKILL.md) searches the
+shared iCloud design library and returns paths to the original guides, captures,
+and tokens. Set `DUSTWAVE_DESIGN_REFERENCES` when the library lives elsewhere.
+
 ### Interface interaction review
 
 Yuki Tanabe (UI Designer) and Mansur Lozano (UI/UX Engineer) use the

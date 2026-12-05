@@ -107,7 +107,8 @@
     "CSS and HTML implementation: can turn her own designs into production-quality markup"
   ],
   "hermes_skills": [
-    "interface-interaction-review"
+    "interface-interaction-review",
+    "dustwave-design-references"
   ],
   "default_temperature": 0.35,
   "model_behavior_hints": {

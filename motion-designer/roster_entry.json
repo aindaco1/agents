@@ -125,5 +125,8 @@
       "local",
       "premium"
     ]
-  }
+  },
+  "hermes_skills": [
+    "dustwave-design-references"
+  ]
 }
