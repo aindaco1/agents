@@ -105,6 +105,9 @@
     ],
     "general_rules": []
   },
+  "hermes_skills": [
+    "public-web-capture"
+  ],
   "skills": [
     "Public data source identification: knowing which government agencies, international organizations, and academic institutions publish what",
     "API-based data collection: working with REST APIs, GraphQL endpoints, and bulk data downloads",

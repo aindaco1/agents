@@ -1,0 +1,4 @@
+interface:
+  display_name: "Public Web Capture"
+  short_description: "Collect public web records with source provenance"
+  default_prompt: "Use $public-web-capture to collect the requested fields from this public source. Include the retrieval method and any gaps in coverage."
