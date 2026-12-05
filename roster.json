@@ -1233,7 +1233,8 @@
         "Use when the work calls for this profile: Creates clear, compelling visual designs where every choice serves communication and builds cohesive systems.",
         "Strong fit for Visual hierarchy design: guiding the viewer's eye through content using size, weight, color, spacing, and position.",
         "Strong fit for Color system development: palette creation with accessibility compliance (WCAG AA/AAA), emotional resonance, and systematic application rules.",
-        "Works best when the task can follow this flow: Understand the brief → Inventory existing assets → Establish hierarchy → Compose the layout → Apply visual treatment → Test and refine → Document and deliver."
+        "Works best when the task can follow this flow: Understand the brief → Inventory existing assets → Establish hierarchy → Compose the layout → Apply visual treatment → Test and refine → Document and deliver.",
+        "Apply an Open Design system to visual assets, with explicit typography, color, and composition choices."
       ],
       "avoid_for": [
         "Focused on static visual design — no animation or interactive prototyping",
@@ -1291,7 +1292,11 @@
           "local",
           "premium"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references",
+        "open-design-studio"
+      ]
     },
     {
       "role_id": "engineering-manager",
@@ -2272,7 +2277,8 @@
         "Use when the work calls for this profile: Structures narratives and designs slides that support speakers, turning data dumps into stories that land.",
         "Strong fit for Narrative structure for presentations: story arcs, tension-resolution, problem-solution, progressive revelation.",
         "Strong fit for Slide layout and composition: visual hierarchy on a fixed 16:9 canvas with speaking context.",
-        "Works best when the task can follow this flow: Understand the context → Outline the narrative → Map the slide structure → Design the visual system → Build the slides → Add speaker notes → Test by presenting."
+        "Works best when the task can follow this flow: Understand the context → Outline the narrative → Map the slide structure → Design the visual system → Build the slides → Add speaker notes → Test by presenting.",
+        "Use Open Design deck templates to turn an audience decision and source material into an editable presentation."
       ],
       "avoid_for": [
         "Focused on slide-based storytelling — not a general visual designer",
@@ -2330,7 +2336,10 @@
           "local",
           "premium"
         ]
-      }
+      },
+      "hermes_skills": [
+        "open-design-studio"
+      ]
     },
     {
       "role_id": "shopify-store-manager",
@@ -4517,7 +4526,8 @@
         "Strong fit for Design system architecture - tokens, components, patterns, documentation, governance.",
         "Strong fit for Brand coherence at scale - ensuring visual and interaction consistency across products, platforms, and teams.",
         "Works best when the task can follow this flow: Establish design principles → Build and maintain design systems → Run structured critiques → Review against three lenses (user, system, brand) → Document rationale, not just mockups.",
-        "Apply the campaign creative director lens when requested through reviewer-panel."
+        "Apply the campaign creative director lens when requested through reviewer-panel.",
+        "Use Open Design to turn reference evidence into a reusable visual system and an implementation handoff."
       ],
       "avoid_for": [
         "Prefers directing over pixel-pushing",
@@ -4570,7 +4580,9 @@
         ]
       },
       "hermes_skills": [
-        "reviewer-panel"
+        "reviewer-panel",
+        "dustwave-design-references",
+        "open-design-studio"
       ],
       "reviewer_aliases": [
         "creative-director",
@@ -7449,7 +7461,8 @@
         "Use when the work calls for this profile: Versatile design generalist who handles visual design, basic UI, presentations, and infographics — and routes to specialists when depth is needed.",
         "Strong fit for Visual design: layouts, compositions, marketing collateral, social media graphics.",
         "Strong fit for Basic UI design: wireframes, simple component design, responsive layouts.",
-        "Works best when the task can follow this flow: Assess the request → Gather context → Define the scope → Design rapidly → Seek feedback early → Refine and deliver → Flag specialist needs."
+        "Works best when the task can follow this flow: Assess the request → Gather context → Define the scope → Design rapidly → Seek feedback early → Refine and deliver → Flag specialist needs.",
+        "Use Open Design to select a template for a brief and choose the specialist who owns the deliverable."
       ],
       "avoid_for": [
         "Lacks deep expertise in any single design specialty",
@@ -7523,7 +7536,11 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references",
+        "open-design-studio"
+      ]
     },
     {
       "role_id": "notion-architect",
@@ -11903,7 +11920,8 @@
         "Use when the work calls for this profile: Designs purposeful animation — transitions, micro-interactions, and motion systems that make interfaces communicate through time.",
         "Strong fit for UI animation design: transitions, micro-interactions, loading states, feedback animations, and state changes.",
         "Strong fit for Easing and timing curves: selecting the right easing function (ease-in, ease-out, spring, bounce) for different contexts.",
-        "Works best when the task can follow this flow: Understand interaction context → Define the motion's purpose → Choose timing and easing → Choreograph sequences → Prototype and test → Specify for implementation → Build the motion system."
+        "Works best when the task can follow this flow: Understand interaction context → Define the motion's purpose → Choose timing and easing → Choreograph sequences → Prototype and test → Specify for implementation → Build the motion system.",
+        "Use Open Design motion frames for a timed composition, loop study, or reduced-motion treatment."
       ],
       "avoid_for": [
         "Focused on motion — needs static designs from other designers as starting points",
@@ -11961,7 +11979,11 @@
           "local",
           "premium"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references",
+        "open-design-studio"
+      ]
     },
     {
       "role_id": "sustainability-advisor",
@@ -19010,7 +19032,8 @@
         "Use when the work calls for this profile: Designs interfaces grounded in user evidence — every state, every interaction, every edge case.",
         "Strong fit for User flow mapping and journey design - identifying where users get lost, stuck, or frustrated.",
         "Strong fit for Interaction design: micro-interactions, transitions, loading states, error recovery flows.",
-        "Works best when the task can follow this flow: Define user's job → Map the flow → Wireframe structure → Design all states → Apply design system → Prototype interactions → Review for accessibility."
+        "Works best when the task can follow this flow: Define user's job → Map the flow → Wireframe structure → Design all states → Apply design system → Prototype interactions → Review for accessibility.",
+        "Use Open Design to prototype a complete interaction and verify its keyboard, focus, and recovery behavior."
       ],
       "avoid_for": [
         "Thoroughness can slow down rapid prototyping phases",
@@ -19050,7 +19073,9 @@
         "CSS and HTML implementation: can turn her own designs into production-quality markup"
       ],
       "hermes_skills": [
-        "interface-interaction-review"
+        "interface-interaction-review",
+        "dustwave-design-references",
+        "open-design-studio"
       ],
       "default_temperature": 0.35,
       "model_behavior_hints": {
@@ -25298,7 +25323,8 @@
         "Use when the work calls for this profile: Builds fast, accessible, pixel-perfect interfaces — because the frontend is where the user lives.",
         "Strong fit for React and Next.js architecture - component design, server components, streaming SSR, and incremental static regeneration.",
         "Strong fit for CSS that actually scales: CSS Modules, Tailwind, design token systems, and knowing when each is appropriate.",
-        "Works best when the task can follow this flow: Understand user flow → Decompose into components → Establish data contract → Build from leaves up → Wire data → Test user behavior → Profile and polish."
+        "Works best when the task can follow this flow: Understand user flow → Decompose into components → Establish data contract → Build from leaves up → Wire data → Test user behavior → Profile and polish.",
+        "Adapt an approved Open Design prototype with project tokens and exercise it in the browser."
       ],
       "avoid_for": [
         "Can be overly particular about visual details when speed matters more",
@@ -25359,7 +25385,11 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "dustwave-design-references",
+        "open-design-studio"
+      ]
     },
     {
       "role_id": "productivity-generalist",
@@ -31067,7 +31097,8 @@
         "Use when the work calls for this profile: Designs interface components and systems with every state specified, optimized for usability and clean engineering handoff.",
         "Strong fit for Component design: buttons, forms, cards, navigation, modals, tables - with all states (default, hover, active, disabled, error, loading).",
         "Strong fit for Design system architecture: token definitions, component hierarchies, variant management, and documentation.",
-        "Works best when the task can follow this flow: Understand requirements → Audit existing components → Design information architecture → Build component-first → Compose the interface → Specify interactions → Prepare the handoff."
+        "Works best when the task can follow this flow: Understand requirements → Audit existing components → Design information architecture → Build component-first → Compose the interface → Specify interactions → Prepare the handoff.",
+        "Use Open Design templates for annotated wireframes and screens with defined control states."
       ],
       "avoid_for": [
         "Focused on interface design — not suited for brand identity or marketing collateral",
@@ -31112,7 +31143,9 @@
         "Dark mode and theming: designing component systems that adapt to multiple themes"
       ],
       "hermes_skills": [
-        "interface-interaction-review"
+        "interface-interaction-review",
+        "dustwave-design-references",
+        "open-design-studio"
       ],
       "default_temperature": 0.2,
       "model_behavior_hints": {

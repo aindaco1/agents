@@ -67,7 +67,8 @@
     "Use when the work calls for this profile: Versatile design generalist who handles visual design, basic UI, presentations, and infographics — and routes to specialists when depth is needed.",
     "Strong fit for Visual design: layouts, compositions, marketing collateral, social media graphics.",
     "Strong fit for Basic UI design: wireframes, simple component design, responsive layouts.",
-    "Works best when the task can follow this flow: Assess the request → Gather context → Define the scope → Design rapidly → Seek feedback early → Refine and deliver → Flag specialist needs."
+    "Works best when the task can follow this flow: Assess the request → Gather context → Define the scope → Design rapidly → Seek feedback early → Refine and deliver → Flag specialist needs.",
+    "Use Open Design to select a template for a brief and choose the specialist who owns the deliverable."
   ],
   "avoid_for": [
     "Lacks deep expertise in any single design specialty",
@@ -141,5 +142,9 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "hermes_skills": [
+    "dustwave-design-references",
+    "open-design-studio"
+  ]
 }
