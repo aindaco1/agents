@@ -42,7 +42,11 @@ Open candidate windows with enough lead-in and tail to hear the exchange. Sample
 
 ## Repair a reported omission
 
-1. Reproduce the gap using the exact movie and the sidecar the viewer loaded. Find the previous and next verified spoken cues. Listen and inspect the scene between them, allowing for silence before the missing conversation begins.
+1. Reproduce the gap using the exact movie and the sidecar the viewer loaded. Find the previous and next verified spoken cues. For a child’s call or a one-word reply, listen inside existing cues and in pauses too short to trigger the speech detector. Listen and inspect the scene between them, allowing for silence before the missing conversation begins.
 2. Recover the turns from the original audio. For a fast or overlapping exchange, compare short clips straddling the turns with a longer uninterrupted reading. Keep only supported wording and timecode the uncertainty. Keep unaffected cue text, styling and times stable while renumbering the export.
 3. Replay the entire passage with the corrected SRT selected. Check every new cue and its speaker, then confirm the subtitles clear and the next existing cue still lands correctly. If the same recognition failure is likely elsewhere and the brief allows a wider pass, check similar gaps.
 4. Preserve the viewer's sidecar name, including a name they changed after delivery. Compare against the previously delivered version before replacing it. Carry forward independent edits or deliver a distinct revision if they conflict. Reopen the saved file and verify the corrected cues. For requested duplicate copies, compare the bytes at each destination after writing.
+
+## Correct an early or extra subtitle
+
+Play from the lead-in through the next reply with the current sidecar selected. Locate the first audible word against the picture. A question, a silent reaction and a quiet answer can look like one turn in a transcript. If the answer appears twice and the voice says it once, remove the unsupported copy. If the only cue is early, move it to the voice. Keep the question and the intervening silence intact. Check the same pattern elsewhere within the requested pass, then replay the saved revision at normal speed.

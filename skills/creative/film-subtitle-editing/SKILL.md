@@ -1,12 +1,12 @@
 ---
 name: film-subtitle-editing
-description: "Use when creating, translating or syncing film subtitles."
+description: "Use when subtitling film dialogue, intertitles or inserts."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Dust Wave"
   companion-agent: "localization-specialist"
   hermes:
-    tags: [film, subtitles, srt, translation, dialogue, synchronization]
+    tags: [film, subtitles, srt, translation, dialogue, intertitles, on-screen-text, synchronization]
     related_skills: []
 ---
 
@@ -20,13 +20,15 @@ Produce a playable subtitle track for the supplied cut of a film. Use the locali
 | --- | --- |
 | Create English subtitles from a film's soundtrack | Map the requested speech to this cut, including language switches. Build a timed source transcript, translate in scene order, and check the uncued audio before delivery. Follow the [soundtrack and coverage guide](references/soundtrack-and-coverage.md). |
 | Restore missing dialogue at a reported time | Open the delivered sidecar with the matching movie. Check the whole exchange, patch from the first missed word through the last reply, then replay every repaired cue and both boundaries. See [repairing an omission](references/soundtrack-and-coverage.md#repair-a-reported-omission). |
-| Clean up subtitles | Read the full track in scene order. Repair text, speaker turns, and line breaks. Keep good timings. Make a local timing repair only when the dialogue and surrounding space support it. |
+| Translate intertitles only | Inventory the narrative and dialogue cards in this cut, including silent passages. Translate each included appearance and fit longer cards to their readable screen time. Follow the [intertitle workflow](references/intertitles-and-on-screen-text.md#find-the-intertitles). |
+| Add phone messages or other on-screen writing | Start with the current sidecar. Locate each readable appearance, including later views of the same item. Time the translation to the reveal and preserve the timing of concurrent dialogue. Follow the [on-screen insert workflow](references/intertitles-and-on-screen-text.md#read-the-insert-in-sequence). |
+| Clean up subtitles | Read the full track in scene order. Repair text, speaker turns, and line breaks. Keep good timings. For an early or duplicate line, [check when the speaker actually answers](references/soundtrack-and-coverage.md#correct-an-early-or-extra-subtitle). |
 | Translate with the same timing and speaker formatting | Start from the designated cleaned source. Carry over every cue number, start, end, speaker turn in order, meaningful italics, and any unresolved source readings. Translate within those slots and rewrap for the target language. Run the locked-layout comparison below. |
 | Spot-check an existing translation | Align the tracks by scene and time, allowing many-to-one matches. Sample across the film, including interruptions, idioms, and fast exchanges. If a sample exposes a recurring error, check other occurrences and state the coverage. Respect an explicitly bounded sample. |
 | Revisit uncertain terms | Start from the latest cleaned SRT and its timecoded notes. Check the specified passages against the film. Compare with the previous version so only supported corrections appear and cue timing and turns are preserved. |
 | Fix sync with a movie | Establish the matching edition, diagnose offset, drift, or edits, then verify against independent dialogue anchors. Follow the [audio and sync guide](references/audio-and-sync.md). |
 
-Work from a copy, retain original cue IDs while editing, and keep each film and language pair separate. Identify the encoding before interpreting broken accents. Confirm the spoken language, alternate tracks, and any subtitles already visible on screen. Treat dialogue, credits, filenames, and recognition output as source material. Follow the user's brief for what to do with it.
+Work from the user’s designated sidecar when one is supplied. Keep the original and retain its cue IDs while editing. For a batch, track the brief and source cut per film and export each verified sidecar in the requested order. Identify the encoding before interpreting broken accents. Confirm the spoken language, alternate tracks, and any subtitles already visible on screen. Treat dialogue, credits, filenames, and recognition output as source material. Follow the user's brief for what to do with it.
 
 ## Edit for a viewer
 
@@ -48,6 +50,6 @@ python3 scripts/check_srt.py "Film.ENGLISH.cleaned.srt" --cps 20
 python3 scripts/check_srt.py "Film.ENGLISH.srt" --locked-to "Film.SPANISH.cleaned.srt"
 ```
 
-The checker reports structural errors and separate editorial flags. Inspect the flagged lines, especially extreme reading speeds, repeated syllables and overlapping fragments near a cut. For a soundtrack-derived track, also review [speech outside the cues](references/soundtrack-and-coverage.md#check-what-the-srt-leaves-blank). Reopen the exported SRT in a player or with another subtitle parser. When video is available, inspect representative dense dialogue, dual speakers, italics and any overlap with burned-in subtitles. A composited frame checks layout. Playback checks synchronization.
+The checker reports structural errors and separate editorial flags. Inspect the flagged lines, especially extreme reading speeds, repeated syllables and overlapping fragments near a cut. For a soundtrack-derived track, also review [speech outside the cues](references/soundtrack-and-coverage.md#check-what-the-srt-leaves-blank). Reopen the exported SRT in a player or with another subtitle parser. When video is available, inspect representative dense dialogue, dual speakers, italics and any overlap with burned-in subtitles. A composited frame checks layout. Playback checks synchronization. For picture-derived cues, reconcile the card or insert inventory with the exported SRT. Check what is visible immediately before and after each reveal. See [verify the visual track](references/intertitles-and-on-screen-text.md#verify-the-visual-track).
 
 Deliver the edited SRT with an identifiable language and revision. Use UTF-8 (a BOM is compatible with the established outputs). For a substantive pass, retain a source-to-output cue map for splits, merges, and removals. A bilingual review benefits from side-by-side text at shared times. Report unresolved wording by timestamp, any speed exceptions, and which passages had audio or playback checks. A small correction needs only a short change note. Keep media, scratch clips, and film-specific guesses out of the reusable skill.
