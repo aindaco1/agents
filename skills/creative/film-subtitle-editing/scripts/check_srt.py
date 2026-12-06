@@ -12,6 +12,8 @@ import sys
 STAMP = r"[0-9]{2,}:[0-5][0-9]:[0-5][0-9],[0-9]{3}"
 INTERVAL = re.compile(rf"({STAMP}) --> ({STAMP})")
 MARKUP = re.compile(r"</?(?:i|b|u)>|</?font\b[^>]*>|\{\\an[1-9]\}", re.I)
+ALIGNMENT = re.compile(r"\{\\an([1-9])\}", re.I)
+INLINE_TURN = re.compile(r"""[.!?…]["'”’»)]*\s*[-–—]\s*(?=\w)""")
 
 
 def milliseconds(stamp):
@@ -25,6 +27,7 @@ class Cue:
     start: int
     end: int
     lines: list
+    position: str = "bottom"
 
     def speaker_marks(self):
         # Wrapping a single speaker may change line count in translation.
@@ -44,7 +47,14 @@ def read_cues(path):
         if any(INTERVAL.fullmatch(line) for line in lines[2:]):
             raise ValueError(f"{path}: missing cue separator after block {index}")
         visible = [unescape(MARKUP.sub("", line)).strip() for line in lines[2:]]
-        cues.append(Cue(int(lines[0]), *map(milliseconds, timing.groups()), visible))
+        alignments = ALIGNMENT.findall("\n".join(lines[2:]))
+        position = "bottom"
+        if alignments:
+            prefix = ALIGNMENT.match(lines[2].lstrip())
+            position = "unsupported"
+            if prefix and len(alignments) == 1:
+                position = {"8": "top", "2": "bottom"}.get(prefix[1], "unsupported")
+        cues.append(Cue(int(lines[0]), *map(milliseconds, timing.groups()), visible, position))
     return cues
 
 
@@ -109,9 +119,10 @@ def timecode(ms):
     return f"{hours:02}:{minutes:02}:{seconds:02},{millis:03}"
 
 
-def inspect(cues, cps, locked):
+def inspect(cues, cps, locked, positioned_credits=False):
     errors = []
     review = []
+    last_end = {}
     if locked is not None and len(cues) != len(locked):
         errors.append(f"cue count differs from reference ({len(cues)} vs {len(locked)})")
     for index, cue in enumerate(cues):
@@ -121,8 +132,13 @@ def inspect(cues, cps, locked):
             errors.append(f"{label}: expected number {index + 1}")
         if duration <= 0:
             errors.append(f"{label}: nonpositive duration")
-        if index and cue.start < cues[index - 1].end:
+        position = cue.position if positioned_credits else "default"
+        if positioned_credits and position not in {"top", "bottom"}:
+            errors.append(f"{label}: unsupported cue position in positioned-credit mode")
+        if (cue.start < last_end.get(position, 0)
+                or (index and cue.start < cues[index - 1].start)):
             errors.append(f"{label}: overlap or out-of-order cue")
+        last_end[position] = max(last_end.get(position, 0), cue.end)
         if not all(cue.lines) or any("\ufffd" in line for line in cue.lines):
             errors.append(f"{label}: empty display line or replacement character")
         if locked is not None and index < len(locked):
@@ -131,10 +147,14 @@ def inspect(cues, cps, locked):
                 errors.append(f"{label}: cue number or timestamp differs from reference")
             if cue.speaker_marks() != source.speaker_marks():
                 errors.append(f"{label}: speaker markers differ from reference")
+            if positioned_credits and cue.position != source.position:
+                errors.append(f"{label}: cue position differs from reference")
         if len(cue.lines) > 2 or max(map(len, cue.lines)) > 42:
             review.append(f"{label}: exceeds two lines or 42 characters per line")
         if cue.speaker_marks() and (len(cue.lines) != 2 or cue.speaker_marks() != (0, 1)):
             review.append(f"{label}: check speaker dashes")
+        if any(INLINE_TURN.search(line) for line in cue.lines):
+            review.append(f"{label}: possible inline speaker change")
         if duration > 0:
             if duration < 833 or duration > 7000:
                 review.append(f"{label}: duration {duration / 1000:.3f} s")
@@ -149,6 +169,8 @@ def main():
     parser.add_argument("subtitle", type=Path)
     parser.add_argument("--cps", type=int, default=20, help="reading speed review target")
     parser.add_argument("--locked-to", type=Path, help="clean source with fixed timing and turns")
+    parser.add_argument("--positioned-credits", action="store_true",
+                        help=r"allow {\an8} writing to overlap bottom dialogue; check each position")
     parser.add_argument("--speech-regions", type=Path,
                         help="review subtitle gaps against a JSON array of [start, end] seconds")
     parser.add_argument("--min-uncovered", type=float, default=1.5, metavar="SECONDS",
@@ -165,9 +187,10 @@ def main():
     except (ValueError, OSError, OverflowError) as exc:
         print(exc, file=sys.stderr)
         return 1
-    errors, review = inspect(cues, args.cps, locked)
+    errors, review = inspect(cues, args.cps, locked, args.positioned_credits)
     if regions is not None and not errors:
-        candidates = sorted(uncovered_speech(cues, regions, args.min_uncovered * 1000),
+        dialogue = [c for c in cues if c.position == "bottom"] if args.positioned_credits else cues
+        candidates = sorted(uncovered_speech(dialogue, regions, args.min_uncovered * 1000),
                             key=lambda window: (-window[2], window[0]))
         print(f"Coverage: {len(regions)} merged speech regions, {len(candidates)} windows to review")
         for start, end, active in candidates:

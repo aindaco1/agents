@@ -167,7 +167,7 @@ focused preview/apply publication commands and connection requirements.
 
 ### Film subtitle editing
 
-Use `$film-subtitle-editing` in Codex or `/film-subtitle-editing` in Hermes for dialogue cleanup, translation of intertitles and on-screen messages, and synchronization to a particular cut. The [shared procedure](skills/creative/film-subtitle-editing/SKILL.md) complements the localization specialist and audio/video engineer. Its SRT checker can compare a translation against locked source timings and speaker markers.
+Use `$film-subtitle-editing` in Codex or `/film-subtitle-editing` in Hermes to subtitle dialogue, songs and on-screen writing for a particular cut. The [shared procedure](skills/creative/film-subtitle-editing/SKILL.md) covers speaker changes, credits over dialogue, early or stray lines, and wording checks against the film. Its SRT tools check locked timings and speaker markers, simultaneous top credits and bottom dialogue, and timecoded picture observations.
 
 ### Rough sketch vectorization
 

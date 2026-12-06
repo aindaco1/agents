@@ -1,4 +1,4 @@
 interface:
   display_name: "Film Subtitle Editing"
-  short_description: "Subtitle film dialogue, intertitles and on-screen text"
-  default_prompt: "Use $film-subtitle-editing on the supplied film or SRT, check the requested passages against the cut, and flag any uncertain wording."
+  short_description: "Time dialogue, separate speakers and position translated credits"
+  default_prompt: "Use $film-subtitle-editing on the supplied film or SRT. Follow the requested scope, separate speaker turns, keep credits and dialogue readable together, and verify timing and uncertain wording against this cut."

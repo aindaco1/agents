@@ -27,22 +27,27 @@ Identify the message body, selected sender or recipient, and any meaningful stat
 
 ## Fit writing and speech together
 
-Preserve the established track style. For an insert, italics on the translated writing and plain text for dialogue can distinguish the two in a portable SRT. Full-screen cards can stay in ordinary subtitle style. Reserve speaker dashes for distinct voices and music notes for sung words. If a voice reads the written words, one well-timed translation may serve both. Keep additional speech or an unspoken part of the message when it adds meaning.
+Track the writing from its first readable frame until it clears or changes. Track each voice from its own first word through the end of the phrase. A credit can begin in silence, span several speakers and remain after the last reply. A spoken sentence can carry across a credit change. If a voice reads the same words verbatim, one translation can serve both. Preserve additional spoken or written meaning and the established styling for full-screen cards.
 
-When writing and a different spoken line coincide, divide the timeline at the visual change and the spoken onset or reply. Use one active SRT cue at a time. Carry the written line across consecutive cues while it remains readable, and change the spoken line at the actual turn. For example, if a message is already visible as a character begins answering the phone, the viewer might see these two successive cues:
+**Top writing and bottom dialogue.** For opening credits or an insert over conversation, prefer two positions when the target player renders them. In an SRT for a compatible player, prefix the writing with the literal `{\an8}` and leave speech at the default bottom center. Italicize the translated credit or insert. Keep cue starts in chronological order and prevent collisions within either position. This credit stays up through a question, a pause and a reply:
 
 ```srt
 1
-00:00:10,000 --> 00:00:12,000
-<i>Meet me at the station.</i>
+00:00:10,000 --> 00:00:16,000
+{\an8}<i>Photography by A. Silva</i>
 
 2
-00:00:12,000 --> 00:00:14,000
-<i>Meet me at the station.</i>
-Which train?
+00:00:11,300 --> 00:00:12,500
+Which train are you taking?
+
+3
+00:00:14,100 --> 00:00:15,500
+The last one.
 ```
 
-Condense for the shared reading time. Inspect the rendered picture for coverage of the original lettering or a face. If positioning is needed, verify it in the intended player. A second simultaneous SRT block can disappear in players that show only one cue.
+**Single-cue fallback.** SRT players vary in positioning and simultaneous-cue support. If the player stacks, drops or prints the tag, or broad player compatibility is required, divide one active cue at each visual or spoken boundary. In the example, show the italic credit alone, then the credit above the plain question, then the credit alone through the pause, then the credit above the reply, then the credit alone until it clears. Keep each voice on its own display line or in its own timed cue. Condense the writing to fit. Where the requested format permits, a positioned ASS track can carry a dense sequence. Preserve the requested SRT deliverable.
+
+Render frames before, during and after a shared interval. Check that both translations appear at once, each clears at the right time, and neither obscures faces, burned-in subtitles or essential lettering. Play through a credit change and a speaker change at normal speed. A parser and a player's subtitle-text readout cannot verify placement on the picture.
 
 ## Verify the visual track
 
@@ -61,5 +66,7 @@ time	expect	text
 ```sh
 python3 scripts/check_visual_cues.py "Film.ENGLISH.srt" visual-checks.tsv
 ```
+
+For the top-credit layout, run both checkers with `--positioned-credits`. The structural checker allows a top cue to overlap a bottom cue and still checks each position for collisions. A speech-coverage pass in this mode ignores top writing. For frame checks add an optional fourth TSV column named `position` and specify `top` or `bottom` in each row. At one shared time, check `show` for both texts. In a pause, check `clear` on the bottom and `show` on the top. Check the reverse when a credit clears during speech. With the three-column table, observations apply across both positions.
 
 Choose points inside each translated part, on either side of a cut, and on both sides of any dialogue change. A speech cue at the right time cannot establish that an unrelated message was translated. The checker tests the specified text and times. Use original-picture review to establish what the viewer can read, and playback with the exported SRT to check styling and timing. Coverage depends on the full visual survey.
