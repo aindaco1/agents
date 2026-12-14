@@ -1,8 +1,8 @@
 ---
 name: dustwave-equipment-intake
-description: Use when adding gear to Dust Wave's Notion inventory.
+description: Use when updating Dust Wave gear or photos in Notion.
 metadata:
-  version: 1.0.0
+  version: 1.2.0
   author: Dust Wave
   hermes:
     tags: [notion, equipment, inventory, photography]
@@ -23,7 +23,9 @@ or Codex. Read [photo handling](references/photos.md) when images are supplied.
 ## Defaults established by the owner
 
 - Location property: **Dust Wave**, unless explicitly overridden.
-- Use a concise factual description and useful component/specification bullets.
+- Research the product by default. Let the photo show its appearance. Explain
+  what the crew uses it for, what it connects to and how to prepare it.
+  Skip cosmetic details unless they distinguish units or affect operation.
 - Keep tags and location out of the page body. Classify through existing Type
   options in database properties. Do not create a new Tags field.
 - Omit unverified facts rather than adding hedges, missing-information lists,
@@ -32,7 +34,8 @@ or Codex. Read [photo handling](references/photos.md) when images are supplied.
   them even when not legible in the photograph. Do not invent other specifications.
 - Preserve an explicitly requested estimate as an estimate, with units, scope,
   and a short basis. Never turn folded-case size into opened-reflector size.
-- Include tightly framed equipment photos, retaining original equipment details.
+- Straighten each item, remove the entire background, and frame it tightly on
+  pure white (#FFFFFF). Remove shadows where possible without changing the original equipment details.
 - Proceed with an authorized addition or correction without reconfirming routine
   naming, image preparation, or property choices. Ask only about a real blocker.
 
@@ -44,7 +47,23 @@ or Codex. Read [photo handling](references/photos.md) when images are supplied.
    interpreting a city marking as a manufacturer. Distinguish a fixture rating
    from its installed bulb, actual watts from equivalent watts, and a charger
    manual from proof that the charger is included. Correct technical naming
-   gently without erasing the owner's useful equipment nickname.
+   gently. Keep nicknames only when useful for finding the item.
+
+   For each new entry or product detail update, do a brief lookup using the
+   brand, identifier and distinctive features. Prefer the manufacturer's product
+   page, manual or support docs. Compare variants, ports and markings against
+   the actual unit. A service name, similar shape or shared connector alone
+   cannot establish the make or model. Use an explicit owner identification,
+   readable label or unique documented match. Otherwise use the verified
+   product family or functional name. Mention a likely match only in chat,
+   along with the simplest way to confirm it. Never send serial numbers,
+   account details or private photos to a search engine.
+
+   Select only facts that help someone choose, pack or operate this item.
+   Link the relevant official source for researched claims. Distinguish the
+   owner's actual workflow from generic capabilities. If research is blocked
+   or inconclusive, use supported facts and report the limit in chat. Skip
+   research for a photo-only repair unless identification is requested.
 2. **Check the destination and possible duplicates.** Fetch the live Equipment
    schema and search distinctive brand/model names. Inspect relevant matches.
    A generic name, same location, blank body, or similar photo is NOT evidence of
@@ -58,12 +77,10 @@ or Codex. Read [photo handling](references/photos.md) when images are supplied.
    photographed stands remain separate records. Use visible distinguishing
    features or the owner's “small” qualifier in names when brands are unreadable.
    Do not invent a model or count empty foam slots as included units.
-4. **Prepare photos faithfully.** Use original files and permitted image tools.
-   Crop out excess floor, hands, shoes, and unrelated gear while preserving the
-   subject. Never regenerate inventory evidence or synthesize labels, serials,
-   components, hidden hardware, or condition. Inspect outputs against originals;
-   reject edits that change the item. If faithful cleanup is unavailable, use an
-   unaltered tighter crop or original photo and state the limitation in chat.
+4. **Prepare photos faithfully.** Follow the photo reference for inline images,
+   file access, straightening, isolation, and visual checks. Use visible evidence
+   immediately even if file access is pending. On a later photo-only message,
+   resume the same intake and update the established page without creating a row.
 5. **Upload each image directly for the destination page.** Complete the binary
    upload and check success before attaching. Use a fresh upload for a new page,
    even when another page previously contained that image. Never transplant an
@@ -88,23 +105,28 @@ or Codex. Read [photo handling](references/photos.md) when images are supplied.
 ## Body template
 
 ```markdown
-One sentence describing the equipment or kit.
+[Native equipment photo blocks with short functional captions]
+
+## How we use it
+
+One sentence about the team's actual task and context.
+
+## Product details
+
+- Verified make and model if absent from the title, plus useful capabilities.
+- Required connections, power or charging method and practical preparation.
 
 ## Included components
 
-- Verified component and quantity.
+- Verified kit components and quantities.
 
-## Details
-
-- Brand/model or useful supported specification.
-
-## Equipment photos
-
-[Native image blocks with short factual captions]
+[Manufacturer guide](verified official URL)
 ```
 
-Use Included components for a kit; Details alone is usually enough for a stand or
-SSD. Do not repeat the title as a heading. Do not add Location or Tags sections.
+Omit unused sections and placeholders. When team use is unknown, state the
+verified function under Product details. Keep the quantity in the title for
+multiples. For existing pages, preserve native media in place during copy edits.
+Do not repeat the title as a heading. Do not add Location or Tags sections.
 Do not describe firmware, health, load capacity, speed, dimensions, frequency
 band, or working condition without supplied or verified evidence. Product-family
 specifications do not establish the configuration of this particular unit.

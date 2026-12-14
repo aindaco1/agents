@@ -1,4 +1,4 @@
 interface:
   display_name: "Dust Wave Equipment Intake"
-  short_description: "Add photographed gear to the Notion equipment database"
-  default_prompt: "Use $dustwave-equipment-intake to add this equipment to Dust Wave's existing Notion Equipment database with faithful equipment photos, supported details, and Dust Wave set in the Location property."
+  short_description: "Add gear and clean up photos in Dust Wave’s Notion inventory"
+  default_prompt: "Use $dustwave-equipment-intake to add this equipment to Dust Wave's existing Notion Equipment database with straightened equipment photos isolated on pure white with shadows removed where feasible, manufacturer research, verified model details, practical use and setup, and Dust Wave set in the Location property."

@@ -28,6 +28,15 @@ If a different runtime/profile uses another skills library, use the publisher's
 documented destination flags and inspect the preview. Do not auto-trust a repo,
 replace a profile, or bypass an existing publication conflict.
 
+## Cloud use
+
+With this repository attached, Codex can follow the repo skill link under
+`.agents/skills/` or read the canonical SKILL.md directly. For a cloud home
+install, add `--target codex` to each publisher command above. A fresh machine
+may need its own install. Inline images support visual identification. Editing
+and transfer require readable source bytes. On iPhone use Save to Files and
+attach the saved file if the host exposes only a preview.
+
 ## Invoke
 
 - Codex: `$dustwave-equipment-intake Add this 500GB SSD.`
@@ -49,10 +58,12 @@ use its skill selector and select the categorized package.
 | Add a similar stand | Separate record; don't overwrite a generic older stand |
 | No tags/location in body | Set Location/Type properties; omit those body sections |
 | Case has three radios and three empty slots | Record three units, never six |
-| Model unreadable | Use distinguishing visible features; omit invented model |
+| Model unclear | Check official docs and variants, omit uncertain identification |
+| New gear | Lead with the photo, explain crew use, include useful setup and power details |
+| Payment service known, hardware ambiguous | Record service, payment methods and charging from owner evidence without guessing the model |
 | Photograph of a packed reflector | Only estimate packed size if asked |
 | Image broken in Notion | Fresh upload, replace affected media, preserve text |
-| Photos supplied | Faithful crop/original; no reconstructed labels or hardware |
+| Photos supplied | Straighten, isolate on pure white and remove shadows where details permit |
 | User asks for a manual | Verified exact-model PDF, uploaded and embedded |
 
 No live inventory writes are necessary to install or validate this package.
