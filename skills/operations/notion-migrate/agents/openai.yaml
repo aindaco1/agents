@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notion Migration"
+  short_description: "Move Notion pages and linked records to Flowplan or Nootion"
+  default_prompt: "Use $notion-migrate to prepare a private Flowplan pilot and audit my Notion links before import."

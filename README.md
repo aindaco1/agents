@@ -164,6 +164,31 @@ UI Designer, UI/UX Engineer, Frontend Developer and Motion Designer choose
 one or two details and check them on repeat use. If the control's behavior
 is still open, start with `interface-interaction-review`.
 
+### Notion migration
+
+Use `$notion-migrate` in Codex or `/notion-migrate` in Hermes to prepare
+a private move to Flowplan or Nootion. The Notion Architect uses the
+[shared procedure](skills/operations/notion-migrate/SKILL.md) to capture selected
+pages and records, prepare an import ZIP, and check a Flowplan readback.
+Nootion stages relationship IDs as text. Verify two-way edits, formulas,
+rollups and access before switching either workspace.
+
+For a local rehearsal with fictional data, run the following from the repository
+root with Python 3.10 or later. Keep real scopes, snapshots, tokens and packages
+outside the checkout. No credentials are needed for this example.
+
+```sh
+scripts=skills/operations/notion-migrate/scripts
+pilot=$(mktemp -d)
+python3 -B "$scripts/demo.py" "$pilot/snapshot"
+python3 -B "$scripts/prepare.py" "$pilot/snapshot" "$pilot/flow" --target flowplan
+python3 -B "$scripts/prepare.py" "$pilot/snapshot" "$pilot/noot" --target nootion
+```
+
+The example has 147 rows, 293 resolved references and one deliberately missing
+target. Review each local `ledger.json` before any import. For live data, use
+the [capture guide](skills/operations/notion-migrate/references/capture.md).
+
 ### Dust Wave equipment intake
 
 Use `$dustwave-equipment-intake` in Codex or `/dustwave-equipment-intake` in

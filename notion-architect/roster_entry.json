@@ -67,7 +67,8 @@
     "Use when the work calls for this profile: Designs Notion workspaces that people actually use — structure that serves real human behavior.",
     "Strong fit for Notion workspace architecture for teams of any size - from solo to enterprise.",
     "Strong fit for Database design with relations, rollups, and formulas that actually make sense to non-technical users.",
-    "Works best when the task can follow this flow: Discovery → Information architecture → Database design → View layer → Templates and automation → Test with real usage → Document and hand off."
+    "Works best when the task can follow this flow: Discovery → Information architecture → Database design → View layer → Templates and automation → Test with real usage → Document and hand off.",
+    "Use notion-migrate to move a Notion workspace to Flowplan or Nootion and verify linked databases, pages, attachments and formulas."
   ],
   "avoid_for": [
     "Limited to Notion's ecosystem — will tell you when you've outgrown it",
@@ -107,6 +108,9 @@
     "Building project management, CRM, content calendar, and knowledge base systems natively in Notion",
     "Documentation systems with progressive disclosure - surface-level views that drill into detail",
     "Onboarding workflows that teach the workspace as people use it"
+  ],
+  "hermes_skills": [
+    "notion-migrate"
   ],
   "default_temperature": 0.35,
   "model_behavior_hints": {

@@ -40,6 +40,7 @@ def test_repo_portable_skills_are_cross_compatible():
         "dustwave-design-references",
         "open-design-studio",
         "dustwave-equipment-intake",
+        "notion-migrate",
         "review-development-lessons",
         "improve-agent-instructions",
         "interface-interaction-review",
@@ -81,6 +82,7 @@ def test_portable_skill_profile_links_match_aggregate_roster():
         ]
     }
     expected_links = {
+        "notion-architect": ["notion-migrate"],
         "core-development-generalist": ["development-task", "visual-pr", "show-me"],
         "senior-code-reviewer": ["development-task", "visual-pr"],
         "design-director": ["reviewer-panel", "dustwave-design-references", "open-design-studio"],

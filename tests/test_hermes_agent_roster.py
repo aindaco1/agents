@@ -49,6 +49,16 @@ def test_open_design_routes_by_deliverable(brief, owner):
     assert module.route_agents(brief, top_n=1)[0]["slug"] == owner
 
 
+@pytest.mark.parametrize("brief", [
+    "Use $notion-migrate to transfer my project tasks and verify attachments",
+    "Use /notion-migrate to check a database export with missing links",
+    "Migrate my linked databases to Flowplan",
+    "Move my workspace to Nootion",
+])
+def test_notion_migration_routes_to_notion_architect(brief):
+    assert module.route_agents(brief, top_n=1)[0]["slug"] == "notion-architect"
+
+
 def test_user_delight_invocation_reaches_the_linked_specialists():
     matches = module.route_agents("user-delight", top_n=4)
     assert {match["slug"] for match in matches} == {
