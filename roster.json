@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "description": "Hermes Agent talent pool",
-  "generated": "2026-12-04",
+  "generated": "2026-12-14",
   "total_agents": 248,
   "gender_distribution": {
     "he_him": 102,
@@ -11921,7 +11921,8 @@
         "Strong fit for UI animation design: transitions, micro-interactions, loading states, feedback animations, and state changes.",
         "Strong fit for Easing and timing curves: selecting the right easing function (ease-in, ease-out, spring, bounce) for different contexts.",
         "Works best when the task can follow this flow: Understand interaction context → Define the motion's purpose → Choose timing and easing → Choreograph sequences → Prototype and test → Specify for implementation → Build the motion system.",
-        "Use Open Design motion frames for a timed composition, loop study, or reduced-motion treatment."
+        "Use Open Design motion frames for a timed composition, loop study, or reduced-motion treatment.",
+        "Use user-delight to specify a brief success animation and its reduced-motion equivalent."
       ],
       "avoid_for": [
         "Focused on motion — needs static designs from other designers as starting points",
@@ -11982,7 +11983,8 @@
       },
       "hermes_skills": [
         "dustwave-design-references",
-        "open-design-studio"
+        "open-design-studio",
+        "user-delight"
       ]
     },
     {
@@ -19033,7 +19035,8 @@
         "Strong fit for User flow mapping and journey design - identifying where users get lost, stuck, or frustrated.",
         "Strong fit for Interaction design: micro-interactions, transitions, loading states, error recovery flows.",
         "Works best when the task can follow this flow: Define user's job → Map the flow → Wireframe structure → Design all states → Apply design system → Prototype interactions → Review for accessibility.",
-        "Use Open Design to prototype a complete interaction and verify its keyboard, focus, and recovery behavior."
+        "Use Open Design to prototype a complete interaction and verify its keyboard, focus, and recovery behavior.",
+        "Use user-delight to prototype feedback during a wait or after saving a draft, then check repeat use and recovery."
       ],
       "avoid_for": [
         "Thoroughness can slow down rapid prototyping phases",
@@ -19075,7 +19078,8 @@
       "hermes_skills": [
         "interface-interaction-review",
         "dustwave-design-references",
-        "open-design-studio"
+        "open-design-studio",
+        "user-delight"
       ],
       "default_temperature": 0.35,
       "model_behavior_hints": {
@@ -25324,7 +25328,8 @@
         "Strong fit for React and Next.js architecture - component design, server components, streaming SSR, and incremental static regeneration.",
         "Strong fit for CSS that actually scales: CSS Modules, Tailwind, design token systems, and knowing when each is appropriate.",
         "Works best when the task can follow this flow: Understand user flow → Decompose into components → Establish data contract → Build from leaves up → Wire data → Test user behavior → Profile and polish.",
-        "Adapt an approved Open Design prototype with project tokens and exercise it in the browser."
+        "Adapt an approved Open Design prototype with project tokens and exercise it in the browser.",
+        "Use user-delight to implement approved microinteractions and verify keyboard, touch and reduced motion in the browser."
       ],
       "avoid_for": [
         "Can be overly particular about visual details when speed matters more",
@@ -25388,7 +25393,8 @@
       },
       "hermes_skills": [
         "dustwave-design-references",
-        "open-design-studio"
+        "open-design-studio",
+        "user-delight"
       ]
     },
     {
@@ -31098,7 +31104,8 @@
         "Strong fit for Component design: buttons, forms, cards, navigation, modals, tables - with all states (default, hover, active, disabled, error, loading).",
         "Strong fit for Design system architecture: token definitions, component hierarchies, variant management, and documentation.",
         "Works best when the task can follow this flow: Understand requirements → Audit existing components → Design information architecture → Build component-first → Compose the interface → Specify interactions → Prepare the handoff.",
-        "Use Open Design templates for annotated wireframes and screens with defined control states."
+        "Use Open Design templates for annotated wireframes and screens with defined control states.",
+        "Use user-delight when a working interface feels generic. Give empty states personality and polish save confirmation microcopy."
       ],
       "avoid_for": [
         "Focused on interface design — not suited for brand identity or marketing collateral",
@@ -31145,7 +31152,8 @@
       "hermes_skills": [
         "interface-interaction-review",
         "dustwave-design-references",
-        "open-design-studio"
+        "open-design-studio",
+        "user-delight"
       ],
       "default_temperature": 0.2,
       "model_behavior_hints": {

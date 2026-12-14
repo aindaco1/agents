@@ -150,6 +150,16 @@ def entry_search_text(entry: dict[str, Any]) -> str:
 def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> list[dict[str, Any]]:
     plain_prompt = " ".join(re.findall(r"[a-z0-9]+", prompt.lower()))
     subject, open_design_mentions = re.subn(r"\bopen ?design(?: studio)?\b", "design", plain_prompt)
+    # Prefer the linked specialists for an invocation or a UI brief. A mention
+    # of customer delight in marketing copy does not request interface work.
+    wants_user_delight = (
+        re.search(r"(?<![\w-])user-delight(?![\w-])", prompt, re.I)
+        or plain_prompt == "user delight"
+        or (
+            re.search(r"\b(?:ui|interface|empty states?|micro ?interactions?)\b", plain_prompt)
+            and re.search(r"\b(?:delight|personality|feel (?:more )?(?:personal|special))\b", plain_prompt)
+        )
+    )
     prompt_tokens = tokenize(subject)
     if open_design_mentions and re.search(r"\b(?:decks?|slides?)\b", subject):
         prompt_tokens.append("presentation")
@@ -179,6 +189,9 @@ def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> 
         if open_design_mentions and "open-design-studio" in (entry.get("hermes_skills") or []):
             score += 8
             matched.append("open-design-studio")
+        if wants_user_delight and "user-delight" in (entry.get("hermes_skills") or []):
+            score += 8
+            matched.append("user-delight")
 
         # An explicitly requested perspective routes to its existing specialist.
         # Merely mentioning a buyer or reviewer in the work is a different task.

@@ -154,6 +154,16 @@ Invoke `$interface-interaction-review` in Codex or `/interface-interaction-revie
 in Hermes. The [worked example](skills/software-development/interface-interaction-review/references/composer.md)
 follows three interaction decisions in Pablo Stanley's *The life of a composer*.
 
+### User Delight
+
+Use `$user-delight` in Codex or `/user-delight` in Hermes when a working
+interface feels generic. Try “Give the empty state of the cue list some
+personality. The playhead is at 01:24.”
+The [procedure](skills/software-development/user-delight/SKILL.md) helps the
+UI Designer, UI/UX Engineer, Frontend Developer and Motion Designer choose
+one or two details and check them on repeat use. If the control's behavior
+is still open, start with `interface-interaction-review`.
+
 ### Dust Wave equipment intake
 
 Use `$dustwave-equipment-intake` in Codex or `/dustwave-equipment-intake` in

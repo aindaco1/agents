@@ -2,11 +2,11 @@
 name: interface-interaction-review
 description: Use when choosing how an interface control should behave.
 metadata:
-  version: 1.0.1
+  version: 1.0.2
   author: Dust Wave
   hermes:
     tags: [interface-design, interaction-design, prototyping]
-    related_skills: [show-me, dustwave-design-references]
+    related_skills: [show-me, dustwave-design-references, user-delight]
 ---
 
 # Interface interaction review
@@ -21,5 +21,7 @@ When a captured example would help settle the decision, use `dustwave-design-ref
 4. **Hand off one replayable acceptance check.** Give the starting state, user action, and observable result that distinguishes the choice from its nearest alternative. If you exercised the sequence, record what you observed and on which surface. Label an unrun check as proposed.
 
 A short review can fit in a paragraph or table. Yuki can use it to specify behavior across states and input methods. Mansur can use it to prototype the sequence that would settle an open question. Either can complete a review independently.
+
+Once the behavior is settled, use `user-delight` if the brief also calls for personality in the copy or feedback. Keep the same acceptance check.
 
 For an example of the same method applied to attachment removal, text composition, and overlapping requests, read the [Composer worked example](references/composer.md).

@@ -68,7 +68,8 @@
     "Strong fit for Component design: buttons, forms, cards, navigation, modals, tables - with all states (default, hover, active, disabled, error, loading).",
     "Strong fit for Design system architecture: token definitions, component hierarchies, variant management, and documentation.",
     "Works best when the task can follow this flow: Understand requirements → Audit existing components → Design information architecture → Build component-first → Compose the interface → Specify interactions → Prepare the handoff.",
-    "Use Open Design templates for annotated wireframes and screens with defined control states."
+    "Use Open Design templates for annotated wireframes and screens with defined control states.",
+    "Use user-delight when a working interface feels generic. Give empty states personality and polish save confirmation microcopy."
   ],
   "avoid_for": [
     "Focused on interface design — not suited for brand identity or marketing collateral",
@@ -115,7 +116,8 @@
   "hermes_skills": [
     "interface-interaction-review",
     "dustwave-design-references",
-    "open-design-studio"
+    "open-design-studio",
+    "user-delight"
   ],
   "default_temperature": 0.2,
   "model_behavior_hints": {

@@ -49,6 +49,27 @@ def test_open_design_routes_by_deliverable(brief, owner):
     assert module.route_agents(brief, top_n=1)[0]["slug"] == owner
 
 
+def test_user_delight_invocation_reaches_the_linked_specialists():
+    matches = module.route_agents("user-delight", top_n=4)
+    assert {match["slug"] for match in matches} == {
+        "ui-designer", "ui-ux-engineer", "frontend-developer", "motion-designer",
+    }
+
+
+@pytest.mark.parametrize(("brief", "owner"), [
+    ("Add user delight to the empty state", "ui-designer"),
+    ("Make the empty state feel more personal", "ui-designer"),
+    ("Add personality to a working interface", "ui-designer"),
+    ("Use /user-delight for feedback after saving a draft", "ui-ux-engineer"),
+    ("Use $user-delight to implement microinteractions in React", "frontend-developer"),
+    ("Use user-delight for a success animation with reduced motion", "motion-designer"),
+    ("Write a customer delight email campaign", "email-marketer"),
+    ("Rewrite user delight email copy", "email-marketer"),
+])
+def test_user_delight_routes_by_deliverable(brief, owner):
+    assert module.route_agents(brief, top_n=1)[0]["slug"] == owner
+
+
 def test_install_launchers_writes_expected_wrappers(tmp_path: Path):
     wrapper_dir = tmp_path / "bin"
     script_path = Path("/tmp/fake_roster.py")

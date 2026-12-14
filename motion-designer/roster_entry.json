@@ -68,7 +68,8 @@
     "Strong fit for UI animation design: transitions, micro-interactions, loading states, feedback animations, and state changes.",
     "Strong fit for Easing and timing curves: selecting the right easing function (ease-in, ease-out, spring, bounce) for different contexts.",
     "Works best when the task can follow this flow: Understand interaction context → Define the motion's purpose → Choose timing and easing → Choreograph sequences → Prototype and test → Specify for implementation → Build the motion system.",
-    "Use Open Design motion frames for a timed composition, loop study, or reduced-motion treatment."
+    "Use Open Design motion frames for a timed composition, loop study, or reduced-motion treatment.",
+    "Use user-delight to specify a brief success animation and its reduced-motion equivalent."
   ],
   "avoid_for": [
     "Focused on motion — needs static designs from other designers as starting points",
@@ -129,6 +130,7 @@
   },
   "hermes_skills": [
     "dustwave-design-references",
-    "open-design-studio"
+    "open-design-studio",
+    "user-delight"
   ]
 }

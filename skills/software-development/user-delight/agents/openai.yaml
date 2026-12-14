@@ -1,0 +1,4 @@
+interface:
+  display_name: "User Delight"
+  short_description: "Give a working interface personality through useful feedback"
+  default_prompt: "Use $user-delight to make this flow feel more personal and show how the change holds up on repeated use."
