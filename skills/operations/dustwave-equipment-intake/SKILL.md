@@ -2,7 +2,7 @@
 name: dustwave-equipment-intake
 description: Use when updating Dust Wave gear or photos in Notion.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: Dust Wave
   hermes:
     tags: [notion, equipment, inventory, photography]
@@ -18,7 +18,7 @@ on those entries. Do not create a replacement database or modify its schema.
 Read [Notion destination and adapters](references/notion.md) before writing.
 Use the host's connected Notion tools or configured Notion API adapter; discover
 the actual tool schemas rather than assuming ChatGPT tool names exist in Hermes
-or Codex. Read [photo handling](references/photos.md) when images are supplied.
+or Codex. Read [photo handling](references/photos.md) for all image work.
 
 ## Defaults established by the owner
 
@@ -77,9 +77,11 @@ or Codex. Read [photo handling](references/photos.md) when images are supplied.
    photographed stands remain separate records. Use visible distinguishing
    features or the owner's “small” qualifier in names when brands are unreadable.
    Do not invent a model or count empty foam slots as included units.
-4. **Prepare photos faithfully.** Follow the photo reference for inline images,
-   file access, straightening, isolation, and visual checks. Use visible evidence
-   immediately even if file access is pending. On a later photo-only message,
+4. **Prepare photos.** Prefer faithful edits from readable originals. For inline
+   photos without file access, use the photo reference's AI presentation workflow
+   by default when available. Compare against the source and label the result
+   as AI-edited. Use originals only for serial labels and condition evidence.
+   Reuse the exact approved edit when available. On a later photo-only message,
    resume the same intake and update the established page without creating a row.
 5. **Upload each image directly for the destination page.** Complete the binary
    upload and check success before attaching. Use a fresh upload for a new page,

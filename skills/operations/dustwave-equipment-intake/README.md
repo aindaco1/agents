@@ -33,9 +33,9 @@ replace a profile, or bypass an existing publication conflict.
 With this repository attached, Codex can follow the repo skill link under
 `.agents/skills/` or read the canonical SKILL.md directly. For a cloud home
 install, add `--target codex` to each publisher command above. A fresh machine
-may need its own install. Inline images support visual identification. Editing
-and transfer require readable source bytes. On iPhone use Save to Files and
-attach the saved file if the host exposes only a preview.
+may need its own install. When only inline photos are available, an editor that
+can reference the original and return image bytes can supply a labeled AI edit
+for presentation. Preserve original files for identifiers and condition.
 
 ## Invoke
 
@@ -63,6 +63,9 @@ use its skill selector and select the categorized package.
 | Payment service known, hardware ambiguous | Record service, payment methods and charging from owner evidence without guessing the model |
 | Photograph of a packed reflector | Only estimate packed size if asked |
 | Image broken in Notion | Fresh upload, replace affected media, preserve text |
+| Inline photo only | Compare the AI edit against the actual photo and label it before upload |
+| Approved edit available | Upload the same output without generating another version |
+| Serial plate or damage evidence | Use only the original, retaining existing evidence |
 | Photos supplied | Straighten, isolate on pure white and remove shadows where details permit |
 | User asks for a manual | Verified exact-model PDF, uploaded and embedded |
 
