@@ -1,4 +1,4 @@
 interface:
   display_name: "Humanizer"
-  short_description: "Route and humanize prose without flattening voice"
-  default_prompt: "Use $humanizer to choose the right humanization mode, preserve meaning, and remove machine scaffolding."
+  short_description: "Edit prose locally and check meaning against the source"
+  default_prompt: "Use $humanizer to edit in my voice and check the result against the source."

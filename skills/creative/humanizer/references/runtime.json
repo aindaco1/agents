@@ -1,0 +1,99 @@
+{
+  "path": "~/.local/share/dustwave/humanizer/1",
+  "platform": "macOS arm64",
+  "python": "3.12",
+  "environment": "nli",
+  "packages": ["onnxruntime==1.32.0", "tokenizers==0.22.2", "numpy==2.5.5"],
+  "mlx": {
+    "environment": "mlx",
+    "python": "3.12",
+    "packages": [
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "click==8.5.1",
+      "filelock==4.6.1",
+      "fsspec==2026.9.0",
+      "h11==0.16.0",
+      "hf-xet==1.8.2",
+      "httpcore2==2.18.1",
+      "httpx2==2.18.1",
+      "huggingface-hub==2.7.0",
+      "idna==3.22",
+      "jinja2==3.1.6",
+      "kernels==0.19.3",
+      "markdown-it-py==4.4.0",
+      "markupsafe==3.0.4",
+      "mdurl==0.1.2",
+      "mlx==0.32.5",
+      "mlx-lm==0.32.2",
+      "mlx-metal==0.32.5",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "protobuf==7.37.0",
+      "pydantic==2.14.4",
+      "pydantic-core==2.50.5",
+      "pygments==2.21.0",
+      "pyyaml==6.0.5",
+      "regex==2026.12.10",
+      "rich==15.0.0",
+      "safetensors==0.8.0",
+      "sentencepiece==0.2.3",
+      "shellingham==1.5.4",
+      "tokenizers==0.23.3",
+      "tomlkit==0.15.3",
+      "tqdm==4.70.2",
+      "transformers==5.27.1",
+      "truststore==0.10.5",
+      "typer==0.29.4",
+      "typing-extensions==4.16.0",
+      "typing-inspection==0.4.5"
+    ],
+    "model": "Qwen3.5-4B-6bit",
+    "repository": "https://huggingface.co/mlx-community/Qwen3.5-4B-6bit",
+    "revision": "fbb1092aa9daef007603ea9273cd24c225a409f1",
+    "sha256": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "86e6f28f1b175e5b088ca648a089cc00b15adbfa45cd4a65228ba97e07779fc6",
+      "model.safetensors": "0fefe2844ed7c9201da4927a1930147669b05b24ca819bfe593e6e3b03fc33f0",
+      "model.safetensors.index.json": "a81689f1901b3aa1ccb894c270d7bb30db471073b8b36f7d92c161f02b3a1980",
+      "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    }
+  },
+  "resources": [
+    {
+      "archive": "llama-b13375-bin-macos-arm64.tar.gz",
+      "extract_to": ".",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13375/llama-b13375-bin-macos-arm64.tar.gz",
+      "sha256": "f69b2eb363b48b0bfa0cd24c7a7dbfd176f178a55cf76fbffa74de8af4a211c5"
+    },
+    {
+      "file": "Qwen3-4B-Base.Q8_0.gguf",
+      "url": "https://huggingface.co/mradermacher/Qwen3-4B-Base-GGUF/resolve/ce314c106205af8647443c3e06009e349ef1eec6/Qwen3-4B-Base.Q8_0.gguf",
+      "sha256": "4498bfc249d7597bef6e4bff1637c4cb9c6434974cada81b68a26974e23be977"
+    },
+    {
+      "file": "hip-qwen3-4b-base-q8_0.gguf",
+      "url": "https://github.com/ervin-mo/humanizar-es/releases/download/modelo-hip/hip-qwen3-4b-base-q8_0.gguf",
+      "sha256": "2f120a1f9e1f7d97e5a011a13c6dde127ce08c12edc96efba4bf97542ffdd99c"
+    },
+    {
+      "file": "Smaug-Humanizer-Q8_0.gguf",
+      "url": "https://huggingface.co/abacusai/Smaug-Humanizer-GGUF/resolve/b844244f4c823cf45dfd2326d6cd8b752c4d41dd/Smaug-Humanizer-Q8_0.gguf",
+      "sha256": "f9e14812c1ac3f41bfcb1e7f2c871fd7a5663ef66a06009cbc36e8e93b5b6ab0",
+      "engine": "smaug"
+    },
+    {
+      "file": "model.onnx",
+      "url": "https://huggingface.co/cross-encoder/nli-deberta-v3-small/resolve/fa2804872c3b4bd748f38c0185cc85775361e735/onnx/model.onnx",
+      "sha256": "59fd8dd78926e15907ab419303179e4196bdedd710e888773e2f0143fe430897"
+    },
+    {
+      "file": "tokenizer.json",
+      "url": "https://huggingface.co/cross-encoder/nli-deberta-v3-small/resolve/fa2804872c3b4bd748f38c0185cc85775361e735/tokenizer.json",
+      "sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+    }
+  ]
+}

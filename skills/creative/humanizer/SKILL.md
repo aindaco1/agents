@@ -1,11 +1,11 @@
 ---
 name: humanizer
-description: "Use when prose needs humanization or mode routing."
+description: "Use when humanizing prose or editing in the writer’s voice."
 license: MIT
 metadata:
-  version: "3.6.3"
+  version: "3.11.0"
   author: "Siqi Chen; extended by Hermes Agent"
-  short-description: "Route and humanize prose without flattening voice"
+  short-description: "Edit prose locally and check meaning against the source"
   hermes:
     tags: [writing, editing, humanize, anti-ai-slop, voice, prose, text]
     homepage: https://github.com/blader/humanizer
@@ -17,6 +17,23 @@ metadata:
 Use this as the entry point for any request to humanize, de-AI, de-slop, un-ChatGPT, de-tic, or make writing sound less machine-made.
 
 Core principle: humanization is mostly subtraction plus voice preservation. Remove the machine scaffolding first. Do not spray slang, typos, fragments, contractions, or fake personality onto a flat draft. If the text lacks the material needed for real voice, say so or ask for source material.
+
+## Local writing library
+
+For the library owner's own English prose, use the local library when the brief asks for their voice, including a request to humanize their own article or revise their screenplay or treatment in their voice. A supplied voice sample, a requested style, or an instruction to skip the library takes priority. Skip it for another writer, uncertain authorship, an unsupported genre or a different language. Never use a profile as factual evidence, a claim of authorship or permission to upload the text.
+
+1. In the installed humanizer directory run `python3 -B scripts/humanize.py profiles`. Confirm the author and choose the closest listed genre from the task and draft. Run `python3 -B scripts/humanize.py profiles NAME` for the reviewed guidance. Report an unavailable or damaged requested library. Never silently substitute another profile.
+2. For film writing, separate scene action, narrator and each speaker. Use `action`, `narration`, `dialogue` or `treatment` as appropriate. Preserve dialogue unless its revision is specifically requested. Never apply a character's voice to the writer's nonfiction. Respect the original file format and compare working extracts against the source.
+3. Apply one or two relevant habits where the source supports them. Keep the writer's decisions, reservations, point of view and best lines. Never transplant a story, name, judgment, greeting or signature phrase. A profile cannot expand the authorized editing scope.
+4. Follow [the local procedure](references/local-rewriting.md#local-writing-library). Use the same `--profile NAME` for local drafting and the final comparison, including hand edits. Keep protected lines and run the evidence check when independent notes are available. Report unsupported claims separately.
+
+## Substantive voice edits
+
+For a substantive revision in the library owner's voice, use the [paired draft procedure](references/local-rewriting.md#paired-drafts). Generate a Qwen3.5 MLX proposal and a Smaug alternative independently from the same original and voice brief. Check both. The ordinary single-model default remains Qwen3.5 MLX. Honor a named model, a one-off reference, a light edit, explicit scope limits or a request for one version. Keep HIP available on request.
+
+Read the local profile's tentative preferences as editorial possibilities. Test natural contractions and room for practical constraints when the prose supports them. For film criticism, get to the observation in ordinary language. Keep intentional formality. A choice between two edited drafts tells you which draft the reader preferred. The writer may have liked it for a different reason. Never assign a permanent model by genre from one choice.
+
+Use full-document generation only for an authorized full rewrite. Keep exact selections, quotes and other protected material under the existing preservation contract. Resolve every flag before delivery. For blind readings, shuffle each piece independently, keep identities and diagnostics hidden until the reader chooses, and allow a tie or neither. Never create a difference for its own sake.
 
 ## First decision: what kind of job is this?
 
@@ -99,6 +116,18 @@ These are editorial prompts, not proof of AI authorship or poor research. Judge 
 
 For pull requests and engineering prose, also watch the *accumulated register*: certainty adverbs, totalizing scope, personified system behavior, mechanical or spatial metaphors, stacked proof/verification compounds, and dense em-dash pivots. These families come from an unsupervised GitHub PR corpus, not a verified authorship study. Diagnose bundles, not isolated words; preserve exact tests and technical terms. Load `references/load-bearing-claude-vocabulary.md` for the sourced vocabulary, evidence limits, and editing protocol.
 
+## Source material, local drafts and verification
+
+For notes, interviews or earlier drafts, establish which source controls the facts. Keep the author's order of observations, doubts and changes of mind. Use an AI outline as a checklist. A style sample can guide cadence but supplies no events, quotations or opinions. Use only material selected for this task. If an observation is missing, ask a focused question only when the edit truly depends on it.
+
+For local rewriting, voice-guided alternatives, or source comparison, follow [Local rewriting and verification](references/local-rewriting.md). For a substantive file revision, run the local comparison where available and review the diff before returning the edit. When the task calls for a new local candidate, use the offline engine on selected prose. The original can win. Keep unselected prose, formatting and approved wording intact. Never substitute a generated passage for an author's testimony.
+
+The local companion defaults to Qwen3.5 4B MLX 6-bit. Use `--engine smaug` for Smaug Humanizer 12B Q8 or `--engine hip` for Qwen3 4B Base with its HIP adapter. All three use the same preservation checks. Mark essential actions and timing cues with `--protect` or preserve the whole line with `--keep`.
+
+Check both directions. Can the original support every new assertion? Does every original claim still hold with the same speaker, timing, quantity, conditions and strength? Investigate flagged passages and restore the source where uncertain. Factual preservation does not establish that the source is true.
+
+When asked to verify facts, check even unchanged claims against independent records. Use the `facts` command in the [local guide](references/local-rewriting.md#check-facts-against-records) with selected evidence when available. Give the source location for each material correction. Keep disputed or unsupported claims visible. Distinguish a check against the draft from an independent fact check.
+
 ## Voice calibration
 
 If the user provides a sample of their writing, analyze it before rewriting.
@@ -178,7 +207,7 @@ Only enter a detector loop when the user explicitly supplies a detector result o
 - Recover the author's real language, choices, notes, examples, and process residue instead of adding synthetic quirks.
 - Authenticate the exact edition or source file before interpreting a scan. Preserve and record PDF extraction, OCR, conversion, cleanup, and other preprocessing; do not scan an unverified pirated or transformed copy as if it were the submitted work.
 - Use flagged spans as pointers and read their context. Pangram 4 uses overlapping document windows and sentence-level postprocessing, so isolated-sentence edits can move neighboring labels.
-- For Pangram, treat 50 words as a hard floor, not a reliable excerpt length. Prefer at least 100 words and the full clean prose document; record whether a result came from an excerpt or full context.
+- For Pangram, treat 50 words as a hard floor, not a reliable excerpt length. Use full prose and note reduced certainty below 150 words on 4.1. Record whether a result came from an excerpt or full context.
 - Accept AI-Assisted/Mixed when it accurately reflects substantial AI involvement. A model pass should not launder provenance into a Human label.
 - Keep the detector/version, input scope, and formatting cleanup fixed across scans. Never infer causality from a single score movement.
 - For academic, employment, publication, or reputational decisions, require drafts/version history, notice, an author response, and an appeal path. Also audit who was selected for scanning; human enforcement can be biased even when a benchmark error rate is low.
@@ -212,7 +241,7 @@ When useful or requested:
 - `references/ai-pattern-catalog.md` — full 29-pattern catalog from `blader/humanizer` / Wikipedia Signs of AI Writing.
 - `references/load-bearing-claude-vocabulary.md` — corpus-based Claude-associated technical/PR vocabulary, limits, and cluster-level editing protocol from `louisabraham/load-bearing`.
 - `references/creative-writing-audit.md` — Joshua Scammell screenplay and process-residue audit.
-- `references/pangram-4-detector-guidance.md` — sourced Pangram 4 architecture, September 2026 evidence update, scope, fairness limits, and detector-aware editorial protocol.
+- `references/pangram-4-detector-guidance.md` — sourced Pangram 4 architecture, December 2026 version notes, scope, fairness limits, and detector-aware editorial protocol.
 - `references/worked-example.md` — full before/draft/audit/final example.
 
 ## Attribution

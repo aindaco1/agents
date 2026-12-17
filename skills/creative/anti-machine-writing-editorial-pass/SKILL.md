@@ -3,7 +3,7 @@ name: anti-machine-writing-editorial-pass
 description: "Use when essays need an anti-machine editorial pass."
 license: "All rights reserved"
 metadata:
-  version: "1.3.0"
+  version: "1.6.0"
   author: "Dust Wave"
   short-description: "Remove machine rhythm while preserving live prose"
   hermes:
@@ -21,6 +21,15 @@ Do not use this for strict faithful edits where no new examples, scene beats, or
 
 Goal
 Make the piece feel more like a live human mind moving on the page, not a model producing cadence.
+
+Source-based editing
+- Separate evidence for this piece from approved examples of the writer's voice. Keep an interviewee's words attached to that speaker. A previous review can inform rhythm without supplying a scene, a memory or a verdict.
+- Use the strongest paragraph as a tonal reference and leave it alone. Read each edited passage with the paragraphs on either side before deciding on a cut.
+For the user's own English prose in their voice, follow the companion humanizer's **Local writing library** procedure. Read the matching local guide before editing. Use the same `--profile` for drafting and final comparison. Verify claims against independent notes when available. Keep the strongest existing paragraph as the tonal anchor.
+
+For substantive edits in the library owner's voice, follow the humanizer's **Substantive voice edits** procedure. Compare how each version handles practical details and direct observation. Keep the strongest source lines where either model overexplains.
+
+- For a local alternative, use the companion humanizer skill's `references/local-rewriting.md`. Select only weak lines. Compare against the original before borrowing any sentence. Reject smoother wording if it changes who noticed something or when.
 
 Process
 1. Identify the real tells

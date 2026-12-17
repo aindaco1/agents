@@ -3,7 +3,7 @@ name: constrained-humanization-editing
 description: "Use when humanizing prose without changing its meaning."
 license: "All rights reserved"
 metadata:
-  version: "1.3.0"
+  version: "1.6.0"
   author: "Dust Wave"
   short-description: "Humanize prose under a strict preservation contract"
   hermes:
@@ -60,6 +60,16 @@ Use these as a final diagnostic pass, but stay inside the preservation contract.
 - **Narrative diversity:** preserve existing scenes, subplots, dialogue, and side beats. Do not collapse them into summary unless the user asked for compression.
 - **Process residue and voice:** Scammell's useful warning is that removing AI fingerprints is not the same as making the writing good. In constrained edits, preserve signs of a real mind working: hesitation, contradiction, sentence-level choice, imperfect but alive phrasing, and the author's struggle with the material. Do not sand these down into perfect prompt-shaped prose.
 - **Screenplay-specific tells:** for scripts and creative prose, watch for inanimate objects "humming," dash theatrics, metaphors that do not quite make sense, repeated "not X, not Y, but Z" constructions, adjective-fragment character portraits, noun-pile environment descriptions, "That lands," and dialogue where characters bat labels around without saying much. Fix only with material already present in the source.
+
+## Local comparison
+
+For the user's own English prose in their voice, follow the companion humanizer's **Local writing library** procedure. Read the matching local guide before editing. Use the same `--profile` for drafting and final comparison. Verify claims against independent notes when available. Keep all selection, structure, protection and strict length limits in force.
+
+For substantive edits in the library owner's voice, follow the humanizer's **Substantive voice edits** procedure. Use the same `--only`, `--keep`, `--protect` and `--strict` limits for both drafts. Never use `--full` under this contract.
+
+For substantive file edits and requested local passes, follow the companion humanizer skill's `references/local-rewriting.md`. Use `--strict` and protect approved lines. Check the whole file after the final edit. If a sentence must be split or reflowed, review it side by side in its original context and account for structural warnings.
+
+Pair each quantity with its object, each line of dialogue with its speaker and each promise with its conditions. Compare both directions. Restore unresolved passages. When only mechanical checks are available, say so if reporting verification.
 
 ## Procedure
 

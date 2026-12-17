@@ -3,7 +3,7 @@ name: reference-style-rewriting
 description: "Use when rewriting from a prose style reference."
 license: "All rights reserved"
 metadata:
-  version: "1.0.0"
+  version: "1.2.0"
   author: "Dust Wave"
   short-description: "Borrow writing techniques while preserving your voice"
   hermes:
@@ -29,6 +29,10 @@ Produce an original rewrite that borrows high-level traits:
 Do not imitate distinctive phrasing, structure, or verbal tics too closely.
 
 ## Finding and reading the reference
+
+When the requested reference is the user's own published voice or approved writing samples, start with the source draft and the companion humanizer's **Local writing library** procedure. Use its local genre guide in place of an external lookup. A specific supplied reference takes precedence. Keep examples separate from evidence and run the final comparison with the selected `--profile`, plus `facts` against independent notes when available. Skip the personal library for another writer.
+
+For substantive work in the library owner's voice, follow the humanizer's **Substantive voice edits** procedure. Use the same brief for both drafts. Weigh the observed details, register and pacing against the source. Keep the answer key separate during blind review. An explicit request for one version or model takes priority.
 
 Read the user's source draft first. Use an available fetch or browser tool to
 read the reference, then verify its title, byline, opening and article boundary.

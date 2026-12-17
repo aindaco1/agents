@@ -2,6 +2,10 @@
 
 Use this note when interpreting Pangram results, evaluating claims about Pangram, or planning detector-aware editorial work. Re-check live model cards and papers before quoting numbers: detector versions and operating thresholds change. The August-dated filename is retained to avoid breaking existing references.
 
+## December 2026 addendum
+
+The [Pangram 4.1 model card](https://www.pangram.com/research/model-card/pangram-4-1) describes a changed headline evaluation corpus and a less certain display below 150 words. Retain the version for every observation. The original audit below describes earlier releases. Compare the full text, scope and input hash before attributing a change to the edit.
+
 ## Evidence classes
 
 1. **First-party methodology/performance:** Pangram model cards, technical reports, and research pages. These establish what the vendor says the model does, its intended scope, definitions, thresholds, and internal results. They do not independently validate the product.
@@ -25,7 +29,7 @@ Training combines licensed human prose with in-house synthetic “mirrors” on 
 
 Operational definitions matter:
 
-- Input must be at least 50 words of complete-sentence natural-language prose. This is a hard floor, not a guarantee that a 50-word excerpt carries enough evidence for a consequential judgment. WIRED reports that Pangram acknowledges weaker performance below 100 words; prefer at least 100 words and the full prose context when available.
+- Input must be at least 50 words of complete-sentence natural-language prose. This is a hard floor, not a guarantee that a 50-word excerpt carries enough evidence for a consequential judgment. WIRED reports that Pangram acknowledges weaker performance below 100 words; use full prose and flag scans below 150 words on 4.1.
 - Short replies, one-answer factual responses, code, references, tables of contents, manuals, templated/automated writing, and math-dominated text are outside primary scope or more error-prone.
 - Light copyediting, literal translation, spelling, and grammar fixes are intended to remain Human.
 - A document is labeled Human at ≥90% human-classified characters, AI at ≥80% AI-generated characters, and Mixed otherwise. Mixed is therefore partly a thresholded residual category, not proof of one specific collaboration process.
@@ -139,7 +143,7 @@ Pangram’s own limitations section says errors occur, decisions are partly blac
 
 - **Version drift:** evidence for API v2025-05, Pangram 3.2, or Pangram 3.3 does not automatically validate Pangram 4, and vice versa.
 - **Domain and input drift:** headline error rates do not transfer automatically to poetry, scripts, manuals, references, code, math, very short text, OCR-corrupted PDFs, or a publication’s distinctive house style.
-- **Short-text overreach:** Pangram’s 50-word minimum is a floor. Prefer ≥100 words and full context; do not compare a short excerpt’s result with a full-document result as if scope were unchanged.
+- **Short-text overreach:** Pangram’s 50-word minimum is a floor. Prefer full context and note the 4.1 caution below 150 words; do not compare a short excerpt’s result with a full-document result as if scope were unchanged.
 - **Context dependence:** isolated spans can score differently in the full document. Do not interpret model-smoothed segment boundaries as exact provenance boundaries.
 - **Hybrid ambiguity:** a Mixed label cannot reconstruct who supplied ideas, wording, research, prompts, or final decisions. Mixed recall is also notably lower than binary full-generation performance.
 - **Adversarial false negatives:** paraphrasing and humanizers can reduce detection; robustness depends on attack family and version. Passing after rewriting is not evidence of human authorship.
@@ -153,7 +157,7 @@ Pangram’s own limitations section says errors occur, decisions are partly blac
 
 1. Use Pangram for **triage**, not verdicts.
 2. Authenticate and preserve the exact edition or source file. Record model/version, date, input scope, PDF extraction/OCR/conversion, other preprocessing, labels, fractions, confidence, and humanizer output.
-3. Re-run only on documented in-scope prose, preferably at least 100 words and in the full clean document. Keep an untouched master and do not mix short-excerpt results with full-context results.
+3. Re-run only on documented in-scope prose, using the full clean document. Keep an untouched master and do not mix short-excerpt results with full-context results.
 4. Seek process evidence: drafts, notes, tracked changes, source files, research trail, and an author explanation.
 5. Give the author notice, the exact evidence, a chance to respond, and an appeal/correction route before consequential action.
 6. Audit selective enforcement. Record why this text was scanned and compare the rule with how peers are treated.

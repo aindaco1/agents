@@ -290,6 +290,12 @@ This synchronizes the default Hermes and Codex skill libraries. It does not
 compile or overwrite other Hermes profiles. Persona-source changes take effect
 when their runtime profiles are deliberately reconciled and compiled later.
 
+## Local writing and factual review
+
+The [humanizer](skills/creative/humanizer/SKILL.md) and its four companion procedures share [one offline editing workflow](skills/creative/humanizer/references/local-rewriting.md). The single-draft command defaults to Qwen3.5 MLX. For substantive edits in the writer's own voice, `pair` compares that draft with an independent Smaug alternative. Each draft goes through the same meaning checks. Supplied evidence is checked separately. Use the full-document option only when the brief allows restructuring.
+
+The [runtime inventory](skills/creative/humanizer/references/runtime.json) describes the configured Mac. Model weights, environments, personal writing, reading preferences, generated drafts and answer keys stay outside this repository. The portable publisher installs the procedures and scripts in Codex and Hermes. It leaves personal data and model installations in place.
+
 ## Verification
 
 Run the roster tests with:

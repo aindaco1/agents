@@ -3,7 +3,7 @@ name: iterative-ai-detector-humanization
 description: "Use when revising prose against a named AI detector."
 license: "All rights reserved"
 metadata:
-  version: "2.1.0"
+  version: "2.4.0"
   author: "Dust Wave"
   short-description: "Revise detector-flagged prose without score gaming"
   hermes:
@@ -46,13 +46,13 @@ For consequential decisions, require human review and corroborating process evid
 
 Louis Abraham's `load-bearing` project includes a classifier derived from an unsupervised GitHub pull-request cluster. It can say that a text resembles the arriving cluster; it cannot identify who wrote it. Its corpus and vocabulary are useful for a technical-prose quality audit, not for authorship accusations or general-prose scoring. If the user names it, load `humanizer` → `references/load-bearing-claude-vocabulary.md`, keep the PR-domain limits visible, and edit clustered sentence behavior rather than deleting isolated high-lift words.
 
-### Pangram 4
+### Pangram 4 and 4.1
 
 Pangram 4 is a supervised deep-learning provenance classifier, not a perplexity or burstiness meter. It predicts Human, AI-Assisted, and AI-Generated segments, uses document context, and includes a separate humanizer detector trained on common evasion transformations.
 
 Follow these rules:
 
-- Treat 50 words as Pangram's hard minimum, not a dependable excerpt length. WIRED reports weaker performance below 100 words; prefer at least 100 words and the full prose document.
+- Treat 50 words as Pangram's hard minimum, not a dependable excerpt length. Pangram 4.1 displays lower certainty below 150 words. Use the full prose document.
 - Authenticate the exact edition or source file. Preserve and record extraction, OCR, conversion, cleanup, and other preprocessing before treating a report as evidence.
 - Prefer the full prose document over isolated sentences; inspect the paragraph around every flagged segment and record whether the result came from an excerpt or full context.
 - Record the model version, exact input, document fractions, segment labels, and humanizer flag.
@@ -132,6 +132,16 @@ These moves degrade the prose, can misrepresent the writer, and are specifically
 7. **Verify meaning.** Compare claims, stance, scope, structure, and formatting against the preserved version.
 8. **Rescan consistently.** Use the same exact scan setup. Compare document and segment outputs; do not read causality into one fluctuation.
 9. **Stop after two detector-driven passes by default.** Continue only if the author is supplying new original material or the user explicitly wants a controlled experiment. If labels merely migrate between spans, stop.
+
+## Local alternatives and evidence
+
+For the user's own English prose in their voice, follow the companion humanizer's **Local writing library** procedure. Read the matching local guide before editing. Use the same `--profile` for drafting and final comparison. Verify claims against independent notes when available. A published example supplies neither evidence of authorship nor permission for an external scan.
+
+For substantive edits in the library owner's voice, follow the humanizer's **Substantive voice edits** procedure. Evaluate voice and factual preservation independently of detector results. Keep both drafts private unless the user separately authorizes sending them.
+
+Use the companion humanizer skill's `references/local-rewriting.md` for offline drafting and comparison. Recover the author's own language first. Keep the original, direct edit and model proposal distinct. Reject unsupported changes before any scan. A local entailment score measures consistency with the supplied text. Never enter it in a detector result field.
+
+For an authorized comparison, freeze the texts before scanning. Record the exact input hash, displayed detector version, word count, label, text fractions and humanizer flag if shown. Keep missing results marked unavailable. Permission to scan specific synthetic samples is limited to those samples.
 
 ## Controlled experiments
 

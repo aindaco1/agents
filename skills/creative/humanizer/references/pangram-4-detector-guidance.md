@@ -2,6 +2,12 @@
 
 Use this reference when a user names Pangram, supplies Pangram segment results, or asks for detector-driven revision. It updates older folklore about “perplexity,” “burstiness,” and surface-level detector evasion.
 
+## Version check, December 2026
+
+[Pangram 4.1](https://www.pangram.com/research/model-card/pangram-4-1) shipped on October 19. It shows less certainty below 150 words. The vendor reports fewer unintended verdict flips on paired edits. The 50-word minimum remains a floor. Use complete prose in plain text. Treat Markdown, machine translations, technical manuals, boilerplate and references as outside the intended scope. Check the displayed version on each scan.
+
+Keep document labels, fractions of text and humanizer flags separate. Results from earlier Pangram versions, a local language model, or a different detector cannot stand in for a 4.1 observation. The section below describes the original 4.0 evidence.
+
 ## What Pangram 4 actually models
 
 Pangram describes Pangram 4 as a supervised deep-learning classifier, not a perplexity or burstiness meter. Its training set pairs licensed human prose with synthetic “mirrors” matched on topic, tone, and style, then adds hard false-positive cases through active learning. The intent is to make topic, register, and simple stylistic markers less useful shortcuts for the detector.[1][2]
@@ -48,7 +54,7 @@ A detector-aware pass should improve the truth of the writing process, not merel
 
 ## Pangram-specific scan protocol
 
-- Treat 50 words as the documented hard floor, not a dependable excerpt length. WIRED reports that Pangram acknowledges weaker performance below 100 words; prefer at least 100 words and the full prose context when available.[1][3][6]
+- Treat 50 words as the documented hard floor, not a dependable excerpt length. WIRED reports that Pangram acknowledges weaker performance below 100 words; prefer full prose and flag readings below 150 words on 4.1.[1][3][6]
 - Authenticate and preserve the exact edition or source file. Prefer raw text or DOCX over parsed PDF; record extraction, OCR, conversion, and cleanup. Remove human-written headers, footers, instructions, reference lists, and unrelated boilerplate before scanning, but keep an untouched master document.[3][6]
 - Treat short replies, code, tables of contents, references, technical manuals, instructions, heavily templated text, and math-dominated passages as outside the model’s primary scope.[3]
 - Record: Pangram model version, date, exact input, document label/fractions, relevant segment labels, and whether the humanizer flag fired.
