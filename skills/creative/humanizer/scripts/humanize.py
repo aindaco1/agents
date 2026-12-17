@@ -20,8 +20,6 @@ from preserve import (BREAK, Meaning, audit_facts, digest, distance, fixed_rows,
                       sentences, style, verify, words)
 
 HOME = Path.home() / '.local/share/dustwave/humanizer/1'
-MODEL = 'Qwen3-4B-Base.Q8_0.gguf'
-ADAPTER = 'hip-qwen3-4b-base-q8_0.gguf'
 SMAUG = 'Smaug-Humanizer-Q8_0.gguf'
 MLX_MODEL = 'Qwen3.5-4B-6bit'
 EXE = 'llama-b13375/llama-completion'
@@ -107,36 +105,26 @@ def mlx_drafts(jobs, seed, count, cue='', full=False):
     return {i: answers[j*count:(j+1)*count] for j, i in enumerate(jobs)}
 
 
-def candidates(text, seed, count, engine, cue='', full=False):
+def smaug_drafts(text, seed, count, cue='', full=False):
     """Each draw starts from the original. Keep data out of process arguments."""
-    if engine == 'smaug':
-        # Smaug uses literal turn delimiters. llama-completion adds the BOS token.
-        body = '<start_of_turn>user\n' + rewrite_prompt(text, cue, full) + '<end_of_turn>\n<start_of_turn>model\n'
-        stop = '<end_of_turn>'
-        weights = ['-m', str(HOME/SMAUG)]
-    elif engine == 'hip':
-        body = '<source_text>\n' + text + '\n</source_text>\n\n<target_text>\n'
-        stop = '</target_text>'
-        weights = ['-m', str(HOME/MODEL), '--lora', str(HOME/ADAPTER)]
-    else:
-        raise ValueError('unknown generation engine')
+    # Smaug uses literal turn delimiters. llama-completion adds the BOS token.
+    stop = '<end_of_turn>'
+    body = '<start_of_turn>user\n' + rewrite_prompt(text, cue, full) + stop + '\n<start_of_turn>model\n'
     with tempfile.TemporaryDirectory(prefix='dw-edit-') as folder:
         prompt = Path(folder) / 'input.txt'
         prompt.write_text(body, encoding='utf-8')
         for attempt in range(count):
-            sampling = (['--temp', '1.0', '--top-p', '0.95', '--top-k', '64', '--min-p', '0']
-                        if engine == 'smaug' else
-                        ['--temp', str(0.55 + 0.15*attempt), '--top-p', '0.92'])
-            cmd = [str(HOME/EXE), '--offline', *weights,
+            cmd = [str(HOME/EXE), '--offline', '-m', str(HOME/SMAUG),
                    '-c', '2048', '-n', str(min(900, 4*len(words(text))+80)),
-                   '--seed', str(seed+attempt), *sampling,
+                   '--seed', str(seed+attempt), '--temp', '1.0', '--top-p', '0.95',
+                   '--top-k', '64', '--min-p', '0',
                    '--no-warmup', '--no-conversation', '--no-display-prompt',
                    '--no-escape', '-r', stop, '-f', str(prompt)]
             env = {k: v for k, v in os.environ.items() if k in ('PATH','TMPDIR','HOME','LANG')}
             run = subprocess.run(cmd, cwd=folder, stdin=subprocess.DEVNULL, capture_output=True,
                                  env=env, timeout=150, encoding='utf-8')
             if run.returncode:
-                raise RuntimeError(f'{engine} local inference failed, exit {run.returncode}')
+                raise RuntimeError(f'smaug local inference failed, exit {run.returncode}')
             result, end, _ = run.stdout.partition(stop)
             if not end and not result.strip():
                 raise RuntimeError('the local model returned no output')
@@ -217,6 +205,8 @@ def rewrite(source, meaning, args, voice='', profile=None):
     if any(not term or term not in source for term in args.protect):
         raise ValueError('protected wording missing from source')
     engine = 'mlx' if args.engine == 'auto' else args.engine
+    if engine not in ('mlx', 'smaug', 'trim'):
+        raise ValueError('unknown generation engine')
     skipped, jobs = {}, {}
     for i, text in enumerate(rows):
         if not text.strip():
@@ -247,7 +237,7 @@ def rewrite(source, meaning, args, voice='', profile=None):
                 if item[:1].isupper():
                     pool[j].append(('trim', tighten(item)))
         if i in jobs:
-            results = drafts[i] if engine == 'mlx' else candidates(text, args.seed+i*4, args.draws, engine, **options)
+            results = drafts[i] if engine == 'mlx' else smaug_drafts(text, args.seed+i*4, args.draws, **options)
             for j, result in enumerate(results):
                 split = sentences(result)
                 aligned = len(split) == len(original)
@@ -340,7 +330,7 @@ def paired_drafts(source, model, args):
             if engine == 'mlx':
                 text = mlx_drafts({0: source}, args.seed, 1, cue, full=True)[0][0]
             else:
-                text = next(candidates(source, args.seed, 1, engine, cue, full=True), '')
+                text = next(smaug_drafts(source, args.seed, 1, cue, full=True), '')
             if not text.strip():
                 raise RuntimeError(f'{engine} returned an incomplete draft')
             # The engines strip surrounding whitespace, including final newlines.
@@ -408,9 +398,9 @@ def parser():
         reference.add_argument('--profile', help='use a local style listed by profiles')
     check.add_argument('--profile', help='guard against copied phrases in the local library')
     write.add_argument('--draws', type=int, choices=(1,2,3), default=1)
-    write.add_argument('--engine', choices=('mlx','auto','trim','hip','smaug'), default='mlx',
+    write.add_argument('--engine', choices=('mlx','auto','trim','smaug'), default='mlx',
                        help='default mlx uses Qwen3.5 4B. auto uses trim and selective MLX. '
-                            'hip and smaug retain Qwen3 HIP and Smaug 12B. All modes verify edits.')
+                            'trim skips generation. smaug uses Smaug 12B. All modes verify edits.')
     return p
 
 

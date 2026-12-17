@@ -3,7 +3,7 @@ name: humanizer
 description: "Use when humanizing prose or editing in the writer’s voice."
 license: MIT
 metadata:
-  version: "3.11.0"
+  version: "3.12.0"
   author: "Siqi Chen; extended by Hermes Agent"
   short-description: "Edit prose locally and check meaning against the source"
   hermes:
@@ -29,7 +29,7 @@ For the library owner's own English prose, use the local library when the brief 
 
 ## Substantive voice edits
 
-For a substantive revision in the library owner's voice, use the [paired draft procedure](references/local-rewriting.md#paired-drafts). Generate a Qwen3.5 MLX proposal and a Smaug alternative independently from the same original and voice brief. Check both. The ordinary single-model default remains Qwen3.5 MLX. Honor a named model, a one-off reference, a light edit, explicit scope limits or a request for one version. Keep HIP available on request.
+For a substantive revision in the library owner's voice, use the [paired draft procedure](references/local-rewriting.md#paired-drafts). Generate a Qwen3.5 MLX proposal and a Smaug alternative independently from the same original and voice brief. Check both. The ordinary single-model default remains Qwen3.5 MLX. Honor a named model, a one-off reference, a light edit, explicit scope limits or a request for one version.
 
 Read the local profile's tentative preferences as editorial possibilities. Test natural contractions and room for practical constraints when the prose supports them. For film criticism, get to the observation in ordinary language. Keep intentional formality. A choice between two edited drafts tells you which draft the reader preferred. The writer may have liked it for a different reason. Never assign a permanent model by genre from one choice.
 
@@ -122,7 +122,7 @@ For notes, interviews or earlier drafts, establish which source controls the fac
 
 For local rewriting, voice-guided alternatives, or source comparison, follow [Local rewriting and verification](references/local-rewriting.md). For a substantive file revision, run the local comparison where available and review the diff before returning the edit. When the task calls for a new local candidate, use the offline engine on selected prose. The original can win. Keep unselected prose, formatting and approved wording intact. Never substitute a generated passage for an author's testimony.
 
-The local companion defaults to Qwen3.5 4B MLX 6-bit. Use `--engine smaug` for Smaug Humanizer 12B Q8 or `--engine hip` for Qwen3 4B Base with its HIP adapter. All three use the same preservation checks. Mark essential actions and timing cues with `--protect` or preserve the whole line with `--keep`.
+The local companion defaults to Qwen3.5 4B MLX 6-bit. Use `--engine smaug` for Smaug Humanizer 12B Q8. Both models use the same preservation checks. Mark essential actions and timing cues with `--protect` or preserve the whole line with `--keep`.
 
 Check both directions. Can the original support every new assertion? Does every original claim still hold with the same speaker, timing, quantity, conditions and strength? Investigate flagged passages and restore the source where uncertain. Factual preservation does not establish that the source is true.
 

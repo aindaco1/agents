@@ -70,16 +70,6 @@
       "sha256": "f69b2eb363b48b0bfa0cd24c7a7dbfd176f178a55cf76fbffa74de8af4a211c5"
     },
     {
-      "file": "Qwen3-4B-Base.Q8_0.gguf",
-      "url": "https://huggingface.co/mradermacher/Qwen3-4B-Base-GGUF/resolve/ce314c106205af8647443c3e06009e349ef1eec6/Qwen3-4B-Base.Q8_0.gguf",
-      "sha256": "4498bfc249d7597bef6e4bff1637c4cb9c6434974cada81b68a26974e23be977"
-    },
-    {
-      "file": "hip-qwen3-4b-base-q8_0.gguf",
-      "url": "https://github.com/ervin-mo/humanizar-es/releases/download/modelo-hip/hip-qwen3-4b-base-q8_0.gguf",
-      "sha256": "2f120a1f9e1f7d97e5a011a13c6dde127ce08c12edc96efba4bf97542ffdd99c"
-    },
-    {
       "file": "Smaug-Humanizer-Q8_0.gguf",
       "url": "https://huggingface.co/abacusai/Smaug-Humanizer-GGUF/resolve/b844244f4c823cf45dfd2326d6cd8b752c4d41dd/Smaug-Humanizer-Q8_0.gguf",
       "sha256": "f9e14812c1ac3f41bfcb1e7f2c871fd7a5663ef66a06009cbc36e8e93b5b6ab0",

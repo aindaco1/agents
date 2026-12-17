@@ -81,11 +81,11 @@ def opts(editor, *args):
     return editor.parser().parse_args(["rewrite", "a", "--out", "b", *args])
 
 
-@pytest.mark.parametrize('engine', ['hip', 'smaug'])
+@pytest.mark.parametrize('engine', ['mlx', 'smaug'])
 def test_splice_safe_sentence_retains_unsafe_one(editor, monkeypatch, engine):
-    def fake(*args):
-        yield "We left because the play ended. The venue will refund 44 tickets."
-    monkeypatch.setattr(editor, "candidates", fake)
+    proposal = "We left because the play ended. The venue will refund 44 tickets."
+    monkeypatch.setattr(editor, "mlx_drafts", lambda *args: {0: [proposal]})
+    monkeypatch.setattr(editor, "smaug_drafts", lambda *args: [proposal])
     source = "We left due to the fact that the play ended. The venue may refund 42 tickets."
     result, report = editor.rewrite(source, Predictor(), opts(editor, '--engine',engine))
     assert result == "We left because the play ended. The venue may refund 42 tickets."
@@ -95,9 +95,10 @@ def test_splice_safe_sentence_retains_unsafe_one(editor, monkeypatch, engine):
     assert 'commitment' in rejected and 'quantities' in rejected
 
 
-@pytest.mark.parametrize('engine', ['hip', 'smaug'])
+@pytest.mark.parametrize('engine', ['mlx', 'smaug'])
 def test_unaligned_result_is_never_spliced(editor, monkeypatch, engine):
-    monkeypatch.setattr(editor, "candidates", lambda *args: ["We left."])
+    monkeypatch.setattr(editor, "mlx_drafts", lambda *args: {0: ["We left."]})
+    monkeypatch.setattr(editor, "smaug_drafts", lambda *args: ["We left."])
     src = "We went home. Nobody spoke."
     assert editor.rewrite(src, Predictor(), opts(editor, '--engine',engine))[0] == src
 
@@ -119,21 +120,18 @@ def test_smaug_inference_private_separate_and_complete(editor, monkeypatch):
         tail = '<end_of_turn>extra words' if len(prompts)==1 else ''
         return subprocess.CompletedProcess(cmd, 0, 'I waited to hear the announcement.'+tail)
     monkeypatch.setattr(editor.subprocess, 'run', run)
-    assert list(editor.candidates(source, 17, 2, 'smaug')) == ['I waited to hear the announcement.', '']
+    assert list(editor.smaug_drafts(source, 17, 2)) == ['I waited to hear the announcement.', '']
     assert not prompts[0].exists()
 
 
-def test_hip_keeps_qwen_format_and_adapter(editor, monkeypatch):
-    calls = []
-    def run(cmd, **kwargs):
-        calls.append(cmd)
-        assert cmd[cmd.index('--lora')+1] == str(editor.HOME / editor.ADAPTER)
-        assert cmd[cmd.index('-m')+1] == str(editor.HOME / editor.MODEL)
-        assert Path(cmd[-1]).read_text().startswith('<source_text>')
-        return subprocess.CompletedProcess(cmd, 0, 'We left to eat.</target_text>')
-    monkeypatch.setattr(editor.subprocess, 'run', run)
-    editor.rewrite('We left in order to eat.', Predictor(), opts(editor, '--engine', 'hip'))
-    assert len(calls) == 1
+def test_retired_engine_rejected_before_inference(editor):
+    with pytest.raises(SystemExit) as error:
+        opts(editor, '--engine', 'hip')
+    assert error.value.code == 2
+    args = opts(editor)
+    args.engine = 'hip'
+    with pytest.raises(ValueError, match='unknown generation engine'):
+        editor.rewrite('We left early.', Predictor(), args)
 
 
 def fake_mlx_files(editor):
@@ -247,7 +245,7 @@ def test_smaug_cannot_skip_entailment_or_fallback(editor, monkeypatch):
 def test_keep_markup_and_line_breaks(editor, monkeypatch):
     def no_model(*args):
         raise AssertionError("unexpected generation")
-    monkeypatch.setattr(editor, 'candidates', no_model)
+    monkeypatch.setattr(editor, 'smaug_drafts', no_model)
     data = '# Heading\r\n\r\n"Keep it," she said.\r\n~~~\r\nWe work in order to eat.\r\n~~~\r\nIt is important to note that we left.\r\n'
     assert editor.rewrite(data, Predictor(), opts(editor, '--keep','7'))[0] == data
     with pytest.raises(ValueError):
@@ -484,7 +482,7 @@ def test_local_suggestions_never_pick_engine_or_leak_readings(editor, library):
     assert 'Never put' not in p.cue and 'smaug' not in json.dumps(p.guide)
     assert 'Use contractions' not in editor.writing_library.load(library,'newsletter').cue
     assert opts(editor, '--profile', 'essay').engine == 'mlx'
-    assert opts(editor, '--engine','hip').engine == 'hip'
+    assert opts(editor, '--engine','smaug').engine == 'smaug'
     set_preferences(editor, library, suggestions={'essay':['unreviewed instruction']})
     with pytest.raises(ValueError):
         editor.writing_library.load(library,'essay')
@@ -508,12 +506,11 @@ def test_pair_uses_same_source_and_checks_unchanged_claims(editor, library, tmp_
         assert jobs == {0:original}
         calls.append((jobs[0],seed,count,cue))
         return {0:['We waited to hear the bell.']}
-    def other(text,seed,count,engine,cue):
-        assert engine == 'smaug'
+    def other(text,seed,count,cue):
         calls.append((text,seed,count,cue))
         return [original]
     monkeypatch.setattr(editor, 'mlx_drafts', mlx)
-    monkeypatch.setattr(editor, 'candidates', other)
+    monkeypatch.setattr(editor, 'smaug_drafts', other)
     monkeypatch.setattr(editor.secrets, 'randbelow', lambda n:flip)
     summary = editor.paired_drafts(source,Predictor(),args)
     assert len(calls)==2 and calls[0]==calls[1] and calls[0][:3]==(original,103,1)
@@ -572,7 +569,7 @@ def test_pair_fails_before_publishing(editor,library,tmp_path,monkeypatch,case):
             raise RuntimeError('offline engine missing')
         return iter(['' if case=='missing' else source])
     monkeypatch.setattr(editor,'mlx_drafts',mlx)
-    monkeypatch.setattr(editor,'candidates',smaug)
+    monkeypatch.setattr(editor,'smaug_drafts',smaug)
     with pytest.raises((ValueError,RuntimeError)):
         editor.paired_drafts(source,Predictor(),args)
     assert not args.out_dir.exists()
