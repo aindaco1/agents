@@ -247,9 +247,10 @@ def sandbox_policy(workspace, home, scratch, roots, databases, credentials, http
     lines += [f'(deny file-read* (subpath {q(scratch.parent)}))',
               f'(allow file-read* (subpath {q(scratch)}))']
     if https:
+        # macOS getaddrinfo uses this system resolver socket even for public DNS.
         lines += ['(allow network-outbound (remote tcp "*:443") (remote udp "*:53"))',
+                  '(allow network-outbound (remote unix-socket (path "/private/var/run/mDNSResponder")))',
                   '(deny network-outbound (remote ip "localhost:*"))']
-    # Unix/local gateway sockets are not permitted by the internet-only allowance.
     private = set(databases)
     for root in roots:
         lines.append(f'(deny file-write* (subpath {q(root)}))')
@@ -269,7 +270,8 @@ def isolated_environment(home, scratch):
     # Retain native HOME without repurposing it. Runtime-specific roots are explicit.
     env = {k: os.environ[k] for k in ['HOME', 'PATH', 'LANG', 'LC_ALL', 'USER', 'LOGNAME', 'SHELL', 'TERM']
            if k in os.environ}
-    env.update(HERMES_HOME=str(home), TMPDIR=str(scratch), TMP=str(scratch), TEMP=str(scratch),
+    env.update(HERMES_HOME=str(home), CODEX_HOME=str(home), CODEX_SQLITE_HOME=str(home),
+               TMPDIR=str(scratch), TMP=str(scratch), TEMP=str(scratch),
                PYTHONDONTWRITEBYTECODE='1', XDG_CACHE_HOME=str(scratch / 'cache'))
     return env
 

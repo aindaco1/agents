@@ -54,6 +54,31 @@ Outputs must be fresh; existing evidence is never overwritten or treated as a
 new success. The suite guard is the integration point for frozen baseline and
 candidate fixtures; semantic scoring stays separate from state preservation.
 
+## Native Codex skill pilots
+
+Use a fresh home containing `config.toml` and `skills/<slug>/SKILL.md`, plus a
+separate workspace containing only the synthetic `task.txt`. Select the model
+and provider in that configuration. For subscription tests use file credential
+storage and the explicit read-only reference described below. Keep the account,
+provider and tool settings fixed across each comparison. Use the same Python,
+adapter, installed Codex executable and slug in both argument lists.
+
+```json
+{
+  "probe_command": ["/absolute/python3", "-I", "/repo/agents/scripts/pilot_codex.py", "/absolute/codex", "show-me", "probe"],
+  "command": ["/absolute/python3", "-I", "/repo/agents/scripts/pilot_codex.py", "/absolute/codex", "show-me", "run"]
+}
+```
+
+The probe uses Codex app-server over stdio to check the resolved home, user
+configuration and enabled skill. It checks the local state database and records
+the skill digest in `resolved_runtime`. The payload invokes the skill by name
+through ephemeral, read-only `codex exec` with shell, subagents and search
+disabled. Include only the skill under test. Review the native turn events in
+`audit/stdout.log` and the final `answer.txt` in the workspace. Confirm a
+completed turn and inspect the actual answer against the case criteria.
+Discovery alone cannot establish model execution.
+
 ## Isolation and boundaries
 
 The current execution backend is macOS `sandbox-exec`. Unsupported hosts fail
@@ -64,12 +89,15 @@ before payload execution; there is no unsandboxed fallback. The guard:
   `read_only_credentials` auth.json reference is the only external credential
   exception; credential refresh writes to the protected root are still denied.
 - Drops inherited provider, gateway, profile and Python-path overrides. Native
-  HOME stays unchanged; HERMES_HOME and scratch/cache paths are isolated.
+  HOME stays unchanged. HERMES_HOME, CODEX_HOME and CODEX_SQLITE_HOME point to
+  the isolated home, with separate scratch and cache paths.
 - Permits file writes only in the workspace, isolated home and scratch directory.
   It denies writes anywhere in declared protected roots, and reads of declared
   databases and conventional profile/memory/session/configuration paths there.
 - Denies network access by default. Explicit `allow_provider_https: true` permits
-  outbound TCP 443 and DNS while blocking localhost and Unix gateway sockets.
+  outbound TCP 443, UDP 53 and the macOS system resolver socket at
+  `/private/var/run/mDNSResponder`. macOS needs this socket for hostname
+  resolution. Localhost and other Unix sockets, including gateways, stay blocked.
   This is transport permission, not authorization to call production APIs. It
   does not restrict HTTPS by provider hostname or enforce monetary budgets.
 - Runs the actual path probe in the same OS guard before launching the payload,
@@ -86,11 +114,9 @@ fails the comparison rather than being attributed automatically to the pilot.
 
 The runtime must have its dependencies ready. If a launcher tries to repair an
 installation, alter live trust settings, refresh protected credentials, or use a
-live gateway, the guard may stop it. Prepare an appropriate isolated runtime;
-do not loosen protection to get a passing run. For Codex adapters, do not fabricate
-Hermes path-probe output: supply and validate an actual Codex-specific resolver
-before claiming that runtime's storage is isolated. The included runtime-specific
-probe is for Hermes; the generic guard also supports trusted synthetic commands.
+live gateway, the guard may stop it. Prepare an appropriate isolated runtime.
+Use the resolver for the runtime under test. Never substitute a synthetic probe
+for evidence of native runtime isolation.
 
 ## SQLite evidence and acceptance
 

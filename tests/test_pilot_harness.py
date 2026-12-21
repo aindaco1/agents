@@ -206,13 +206,62 @@ def store_location(scope):
         assert (home / 'closed').exists()
 
 
+@pytest.mark.skipif(sys.platform != 'darwin', reason='OS containment canary is macOS-specific')
+@pytest.mark.parametrize('scenario', ['ok', 'outside', 'disabled', 'duplicate', 'invalid_db', 'empty'])
+def test_codex_adapter_checks_discovery_and_final_answer(tmp_path, scenario):
+    spec = spec_fixture(tmp_path)
+    home, work = Path(spec['runtime_home']), Path(spec['workspace'])
+    (home/'config.toml').touch()
+    skill = home/'skills/show-me/SKILL.md'
+    skill.parent.mkdir(parents=True)
+    skill.write_text('fixture skill')
+    (work/'task.txt').write_text('Draw a tree')
+    cli = tmp_path/'fixture-codex'
+    cli.write_text(f'''#!{sys.executable}
+import json, os, sys
+from pathlib import Path
+h = Path(os.environ['CODEX_HOME'])
+assert str(h) == os.environ['CODEX_SQLITE_HOME']
+scenario = {scenario!r}
+if sys.argv[1] == 'app-server':
+    (h/'state_9.sqlite').write_bytes(b'bad' if scenario == 'invalid_db' else b'SQLite format 3\\x00')
+    skill = dict(name='show-me', enabled=scenario != 'disabled', path=str(h/'skills/show-me/SKILL.md'))
+    config = dict(type='user', file=str(h/'config.toml'))
+    answers = {{
+        'initialize': dict(codexHome='/live' if scenario == 'outside' else str(h)),
+        'config/read': dict(layers=[dict(name=config)]),
+        'skills/list': dict(data=[dict(skills=[skill, skill] if scenario == 'duplicate' else [skill])]),
+    }}
+    for line in sys.stdin:
+        request = json.loads(line)
+        if 'id' in request:
+            print(json.dumps(dict(id=request['id'], result=answers[request['method']])), flush=True)
+else:
+    assert sys.argv[1] == 'exec' and '--ephemeral' in sys.argv and 'read-only' in sys.argv
+    assert sys.stdin.read() == 'Use $show-me.\\nDraw a tree'
+    Path('answer.txt').write_text('' if scenario == 'empty' else 'fixture answer')
+''')
+    cli.chmod(0o700)
+    adapter = [sys.executable, '-I', str(ROOT/'scripts/pilot_codex.py'), str(cli), 'show-me']
+    spec.update(probe_command=adapter+['probe'], command=adapter+['run'])
+    result = harness.run_guarded(spec, tmp_path/'audit')
+    assert result['payload_started'] is (scenario in ('ok', 'empty')), result
+    assert result['status'] == ('passed' if scenario == 'ok' else 'failed'), result
+    if scenario == 'ok':
+        assert result['resolved_runtime']['skill_sha256'] == hashlib.sha256(skill.read_bytes()).hexdigest()
+        assert (work/'answer.txt').read_text() == 'fixture answer'
+
+
 def test_environment_drops_gateway_and_provider_overrides(tmp_path, monkeypatch):
     monkeypatch.setenv('HERMES_GATEWAY_URL', 'http://live.invalid')
     monkeypatch.setenv('OPENAI_API_KEY', 'synthetic-secret')
     monkeypatch.setenv('PYTHONPATH', '/untrusted')
+    monkeypatch.setenv('CODEX_HOME', '/live')
+    monkeypatch.setenv('CODEX_SQLITE_HOME', '/other')
     env = harness.isolated_environment(tmp_path/'home', tmp_path/'scratch')
     assert not {'HERMES_GATEWAY_URL','OPENAI_API_KEY','PYTHONPATH'} & set(env)
     assert env.get('HOME') == os.environ.get('HOME')
+    assert env['CODEX_HOME'] == env['CODEX_SQLITE_HOME'] == str(tmp_path/'home')
 
 
 def test_unsupported_isolation_fails_before_payload(tmp_path, monkeypatch):
@@ -224,7 +273,8 @@ def test_unsupported_isolation_fails_before_payload(tmp_path, monkeypatch):
 
 
 @pytest.mark.skipif(sys.platform != 'darwin', reason='OS containment canary is macOS-specific')
-def test_actual_sandbox_blocks_private_reads_writes_and_gateway_sockets(tmp_path):
+@pytest.mark.parametrize('https', [False, True])
+def test_actual_sandbox_blocks_private_reads_writes_and_gateway_sockets(tmp_path, https):
     secret = str(tmp_path/'protected/state.db')
     short = tempfile.TemporaryDirectory(prefix='pilot-', dir='/private/tmp')
     socket_path = str(Path(short.name)/'gateway.sock')
@@ -242,6 +292,13 @@ try:
     Path({str(tmp_path/'audit/before/000.sqlite')!r}).read_bytes()
 except PermissionError: pass
 else: raise AssertionError('Private audit snapshot readable by payload')
+# Exercise the system socket permission without submitting a DNS query.
+with socket.socket(socket.AF_UNIX) as resolver:
+    try: resolver.connect('/var/run/mDNSResponder')
+    except PermissionError:
+        if {https!r}: raise
+    else:
+        if not {https!r}: raise AssertionError('Resolver allowed in offline mode')
 for family,address in [(socket.AF_INET,('127.0.0.1',443)),(socket.AF_UNIX,{socket_path!r})]:
     s=socket.socket(family)
     try: s.connect(address)
@@ -250,7 +307,7 @@ for family,address in [(socket.AF_INET,('127.0.0.1',443)),(socket.AF_UNIX,{socke
     finally: s.close()
 Path('allowed.txt').write_text('workspace write succeeds')
 '''
-    spec = spec_fixture(tmp_path, code);spec['allow_provider_https'] = True
+    spec = spec_fixture(tmp_path, code);spec['allow_provider_https'] = https
     try:
         result = harness.run_guarded(spec, tmp_path/'audit')
     finally:
