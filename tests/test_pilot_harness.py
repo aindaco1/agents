@@ -154,6 +154,58 @@ def test_preflight_refuses_live_paths_links_and_missing_database_scope(tmp_path)
         harness.validate_spec(spec, output)
 
 
+@pytest.mark.skipif(sys.platform != 'darwin', reason='OS containment canary is macOS-specific')
+@pytest.mark.parametrize('provider', ['current', 'legacy', 'no_path', 'missing_dependency', 'escaped'])
+def test_hermes_probe_uses_runtime_store_and_fails_closed(tmp_path, provider):
+    spec = spec_fixture(tmp_path)
+    source = tmp_path / 'hermes'
+    source.mkdir()
+    (source / 'hermes_constants.py').write_text('''import os
+from pathlib import Path
+home = Path(os.environ["HERMES_HOME"])
+def get_hermes_home(): return home
+def get_default_hermes_root(): return home
+def get_config_path(): return home / "config.yaml"
+def get_skills_dir(): return home / "skills"
+''')
+    (source / 'hermes_state.py').write_text('''from hermes_constants import home
+class SessionDB:
+    db_path = home / "legacy.db"
+    def __init__(self): self.db_path.touch()
+    def close(self): (home / "closed").touch()
+''')
+    if provider != 'legacy':
+        (source / 'persistence_assembly.py').write_text(f'''from contextlib import contextmanager
+from hermes_constants import home
+provider = {provider!r}
+if provider == "missing_dependency":
+    import missing_store_driver
+def profile_scope(): return home
+@contextmanager
+def open_persistence(scope, *, eager):
+    assert eager and scope == home
+    (scope / "current.db").touch()
+    try: yield
+    finally: (scope / "closed").touch()
+def store_location(scope):
+    if provider == "no_path": return None
+    if provider == "escaped": return scope.parent / "work" / "other.db"
+    return scope / "current.db"
+''')
+    (tmp_path / 'work' / 'other.db').touch()
+    spec['probe_command'] = [sys.executable, '-I', '-S', str(ROOT / 'scripts/pilot_hermes_probe.py'), str(source)]
+    result = harness.run_guarded(spec, tmp_path / 'audit')
+    home = tmp_path / 'isolated-home'
+    if provider in ('current', 'legacy'):
+        assert result['status'] == 'passed', result
+        assert Path(result['resolved_runtime']['state_db']) == home.resolve() / f'{provider}.db'
+    else:
+        assert result['status'] == 'failed' and not result['payload_started']
+        assert not (home / 'legacy.db').exists()
+    if provider != 'missing_dependency':
+        assert (home / 'closed').exists()
+
+
 def test_environment_drops_gateway_and_provider_overrides(tmp_path, monkeypatch):
     monkeypatch.setenv('HERMES_GATEWAY_URL', 'http://live.invalid')
     monkeypatch.setenv('OPENAI_API_KEY', 'synthetic-secret')

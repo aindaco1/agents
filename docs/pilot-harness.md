@@ -20,8 +20,10 @@ absolute `home`, `root`, `config`, `state_db`, and `skills` paths. All must reso
 inside the isolated runtime home; `home` and `root` must equal that home.
 For Hermes, use `scripts/pilot_hermes_probe.py` under the selected installed
 Hermes Python with the source checkout as its argument. It resolves Hermes's
-actual path APIs and opens its actual SessionDB in the synthetic home. It does
-not start a gateway, install dependencies or make a model call.
+actual path APIs and opens the profile store in the synthetic home. The probe
+uses the storage interface and falls back to SessionDB only on older releases
+without `persistence_assembly`. A missing database path fails the probe. It
+does not start a gateway, install dependencies or make a model call.
 
 Example spec (replace paths with actual local paths; prepare directories first):
 

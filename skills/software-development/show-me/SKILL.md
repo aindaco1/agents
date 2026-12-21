@@ -3,7 +3,7 @@ name: show-me
 description: Use when a visual explanation clarifies a topic.
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   author: HumanLayer; adapted for Codex and Hermes
   upstream: https://github.com/humanlayer/skills/tree/ca7c8088db69e315a8b2deea43820270457f8f3c/plugins/show-me/skills/show-me
   upstream_commit: ca7c8088db69e315a8b2deea43820270457f8f3c
@@ -24,6 +24,8 @@ behavior, exercise the actual affected surface and inspect the capture before
 citing it; identify the tested revision/environment and any simulated boundary.
 An illustrative view does not establish execution success. When choosing a
 visual design benefits from alternatives, offer a small scoped side-by-side set.
+
+- When a reader wants the argument of a chapter or talk, map the central claim, the evidence that supports it and any qualification the source gives. Link branches to a page, line or timestamp. Label inferences and leave out unsupported connections.
 
 - Show logic or an algorithm as pseudocode:
 
