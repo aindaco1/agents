@@ -41,6 +41,8 @@ def test_repo_portable_skills_are_cross_compatible():
         "open-design-studio",
         "dustwave-equipment-intake",
         "dustwave-flowplan-equipment-intake",
+        "flowplan-business-card",
+        "flowplan-opportunity",
         "flowplan-workspace",
         "notion-migrate",
         "review-development-lessons",

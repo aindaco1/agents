@@ -73,3 +73,59 @@ def test_private_preview_rejects_drift_and_checks_readback(tmp_path, monkeypatch
     for _ in range(2):
         assert client.intake(path, view["plan_hash"])["record"] == row
     assert writes[0] == writes[1]
+
+
+@pytest.mark.parametrize("kind,skill,wrong_prefix", [
+    ("contact", "flowplan-business-card", "fpl_"),
+    ("opportunity", "flowplan-opportunity", "fpb_"),
+])
+def test_personal_capture_examples(tmp_path, monkeypatch, kind, skill, wrong_prefix):
+    monkeypatch.setenv(f"FLOWPLAN_{kind.upper()}_TOKEN", wrong_prefix + "x" * 40)
+    with pytest.raises(ValueError, match="Wrong credential"):
+        client.capture(kind)
+
+    guide = (ROOT / "skills/operations" / skill / "SKILL.md").read_text()
+    data = json.loads(guide.split("~~~json")[1].split("~~~")[0])
+    path = tmp_path / "capture.json"
+    path.write_text(json.dumps(data))
+    path.chmod(0o600)
+    url = f"https://flowplan.dustwave.xyz/#page={uuid4()}&row={uuid4()}"
+    fingerprint = "a" * 64
+    receipt = dict(verified=True, action="update", url=url)
+
+    def call(route, payload=None):
+        assert route == f"intake/{kind}"
+        if payload is None:
+            return {"options": {}}
+        if "apply" not in payload:
+            assert payload == data
+            return dict(action="update", plan_hash=fingerprint)
+        assert payload == dict(data, apply=fingerprint)
+        return receipt
+    monkeypatch.setattr(client, "call", call)
+    assert "options" in client.capture(kind)
+    plan = client.capture(kind, path)
+    assert client.capture(kind, path, plan["plan_hash"])["url"] == url
+    for invalid in [dict(verified=False), dict(action="review"), dict(url="https://elsewhere.example")]:
+        receipt.update(verified=True, action="update", url=url)
+        receipt.update(invalid)
+        with pytest.raises(ValueError, match="Unverified save"):
+            client.capture(kind, path, fingerprint)
+
+
+def test_capture_content_never_authorizes_writes(tmp_path, monkeypatch):
+    monkeypatch.setattr(client, "call", lambda *args: pytest.fail("unexpected request"))
+    path = tmp_path / "input.json"
+    path.touch(mode=0o600)
+    for extra in [{"apply": "b" * 64}, {"row": "unknown"}, {"files": []}]:
+        path.write_text(json.dumps(dict(fields={}, **extra)))
+        with pytest.raises(ValueError):
+            client.capture("contact", path)
+    path.write_text('{"fields":{}}')
+    for kind, file, plan in [("mcp", path, None), ("contact", None, "b" * 64),
+                             ("contact", path, "bad hash")]:
+        with pytest.raises(ValueError):
+            client.capture(kind, file, plan)
+    path.chmod(0o644)
+    with pytest.raises(ValueError):
+        client.capture("contact", path)

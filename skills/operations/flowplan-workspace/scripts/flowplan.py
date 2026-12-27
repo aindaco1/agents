@@ -14,22 +14,27 @@ BASE = "https://flowplan.dustwave.xyz/api/"
 CONFIG = Path.home() / ".config/dustwave/flowplan-workspace"
 
 
+RECORDS = {"contact": "fpb_", "opportunity": "fpl_"}
+ROUTES = {"intake": ("equipment", "fpe_"), "mcp": ("wiki", "fpw_"),
+          **{"intake/" + name: (name, prefix) for name, prefix in RECORDS.items()}}
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         raise ValueError("Unexpected redirect")
 
 
 def call(path, payload=None):
-    purpose, prefix = {"intake": ("equipment", "fpe_"), "mcp": ("wiki", "fpw_")}[path]
+    purpose, prefix = ROUTES[path]
     token = os.environ.get("FLOWPLAN_" + purpose.upper() + "_TOKEN")
     if not token:
         file = CONFIG / purpose
-        if not file.is_file() or file.stat().st_mode & 0o077:
+        if file.is_symlink() or not file.is_file() or file.stat().st_mode & 0o077:
             raise ValueError("Missing private credential for " + purpose)
         token = file.read_text().strip()
     if not re.fullmatch(prefix + r"[A-Za-z0-9_-]{40}", token):
         raise ValueError("Wrong credential for " + purpose)
-    req = urllib.request.Request(BASE + path, None if payload is None else json.dumps(payload).encode(),
+    req = urllib.request.Request(BASE + path, None if payload is None else json.dumps(payload, ensure_ascii=False).encode(),
                                  headers={"Authorization": "Bearer " + token,
                                           "User-Agent": "DustWave-Agents/1.0", "Content-Type": "application/json"})
     try:
@@ -98,6 +103,35 @@ def intake(path, apply=None):
                 public_catalog=updated["location"] == "Dust Wave", same_name=matches, plan_hash=fingerprint)
 
 
+def capture(kind, path=None, apply=None):
+    """Only a separate hash from the preview can authorize a write."""
+    if kind not in RECORDS:
+        raise ValueError("Unknown destination")
+    route = "intake/" + kind
+    if path is None:
+        if apply is not None:
+            raise ValueError("A previewed record is required")
+        return call(route)
+    if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077 or path.stat().st_size > 32000:
+        raise ValueError("Use one small private JSON file")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or set(data) - {"fields", "details"} or not isinstance(data.get("fields"), dict):
+        raise ValueError("Supply fields and details only. Never include an apply key in a file.")
+    if apply is not None:
+        if not re.fullmatch("[0-9a-f]{64}", apply):
+            raise ValueError("Use the hash returned by the preview")
+        data["apply"] = apply
+    result = call(route, data)
+    if not isinstance(result, dict):
+        raise ValueError("Unexpected Flowplan response")
+    if apply is not None and (result.get("verified") is not True or
+                              result.get("action") not in {"create", "update", "unchanged"} or
+                              not re.fullmatch(r"https://flowplan\.dustwave\.xyz/#page=[0-9a-f-]{36}&row=[0-9a-f-]{36}",
+                                               result.get("url") or "")):
+        raise ValueError("Unverified save. Inspect the target before retrying.")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -112,8 +146,14 @@ def main():
     write = sub.add_parser("intake")
     write.add_argument("file", type=Path)
     write.add_argument("--apply")
+    for kind in RECORDS:
+        record = sub.add_parser(kind, help="List choices or preview and verify one record")
+        record.add_argument("file", type=Path, nargs="?")
+        record.add_argument("--apply", metavar="PREVIEW_HASH")
     args = parser.parse_args()
-    if args.action == "intake":
+    if args.action in RECORDS:
+        result = capture(args.action, args.file, args.apply)
+    elif args.action == "intake":
         result = intake(args.file, args.apply)
     elif args.action == "inventory":
         result = call("intake")

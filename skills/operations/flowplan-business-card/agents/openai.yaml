@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowplan Business Cards"
+  short_description: "Save card photos as contacts or update a match in Point People"
+  default_prompt: "Use $flowplan-business-card to save these business cards in Point People and verify the result."

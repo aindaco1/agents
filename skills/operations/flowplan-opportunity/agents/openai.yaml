@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowplan Opportunities"
+  short_description: "Save a verified call, tags, deadlines and application details"
+  default_prompt: "Use $flowplan-opportunity to verify this link and add or update the opportunity in Flowplan."
