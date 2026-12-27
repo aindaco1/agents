@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import urllib.error
 import urllib.request
 from uuid import UUID
@@ -24,9 +25,16 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ValueError("Unexpected redirect")
 
 
-def call(path, payload=None):
-    purpose, prefix = ROUTES[path]
-    token = os.environ.get("FLOWPLAN_" + purpose.upper() + "_TOKEN")
+def credential(purpose, prefix):
+    key = "FLOWPLAN_" + purpose.upper()
+    # Codex Cloud replaces this opaque value at the HTTPS proxy. Never send
+    # it to a listing or fall back to another identity after a failed request.
+    proxy = os.environ.get(key + "_NETWORK_SECRET") if purpose in RECORDS else None
+    if proxy is not None:
+        if not re.fullmatch(r"[!-~]{1,1024}", proxy) or re.match(r"fp[a-z]?_", proxy):
+            raise ValueError("Expected a network secret placeholder for " + purpose)
+        return proxy
+    token = os.environ.get(key + "_TOKEN")
     if not token:
         file = CONFIG / purpose
         if file.is_symlink() or not file.is_file() or file.stat().st_mode & 0o077:
@@ -34,6 +42,11 @@ def call(path, payload=None):
         token = file.read_text().strip()
     if not re.fullmatch(prefix + r"[A-Za-z0-9_-]{40}", token):
         raise ValueError("Wrong credential for " + purpose)
+    return token
+
+
+def call(path, payload=None):
+    token = credential(*ROUTES[path])
     req = urllib.request.Request(BASE + path, None if payload is None else json.dumps(payload, ensure_ascii=False).encode(),
                                  headers={"Authorization": "Bearer " + token,
                                           "User-Agent": "DustWave-Agents/1.0", "Content-Type": "application/json"})
@@ -112,11 +125,18 @@ def capture(kind, path=None, apply=None):
         if apply is not None:
             raise ValueError("A previewed record is required")
         return call(route)
-    if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077 or path.stat().st_size > 32000:
-        raise ValueError("Use one small private JSON file")
-    data = json.loads(path.read_text(encoding="utf-8"))
+    if path == Path("-"):
+        raw = sys.stdin.buffer.read(32001)
+    else:
+        if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077:
+            raise ValueError("Use a private JSON file or - for standard input")
+        with path.open("rb") as src:
+            raw = src.read(32001)
+    if len(raw) > 32000:
+        raise ValueError("Record exceeds 32000 bytes")
+    data = json.loads(raw.decode("utf-8"))
     if not isinstance(data, dict) or set(data) - {"fields", "details"} or not isinstance(data.get("fields"), dict):
-        raise ValueError("Supply fields and details only. Never include an apply key in a file.")
+        raise ValueError("Supply fields and details only. Never include an apply key in the input.")
     if apply is not None:
         if not re.fullmatch("[0-9a-f]{64}", apply):
             raise ValueError("Use the hash returned by the preview")
@@ -148,7 +168,7 @@ def main():
     write.add_argument("--apply")
     for kind in RECORDS:
         record = sub.add_parser(kind, help="List choices or preview and verify one record")
-        record.add_argument("file", type=Path, nargs="?")
+        record.add_argument("file", type=Path, nargs="?", help="Private JSON file or - for standard input")
         record.add_argument("--apply", metavar="PREVIEW_HASH")
     args = parser.parse_args()
     if args.action in RECORDS:

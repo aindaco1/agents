@@ -127,6 +127,34 @@ Codex receives flat packages under `~/.agents/skills/<name>/`. Hermes receives c
 
 Add a portable skill name to a profile's `hermes_skills` list when Hermes should prefer that procedure for the profile. Codex discovers the same package directly after synchronization. Do not copy runtime skill edits back blindly: compare them to the canonical package and import only intentional improvements.
 
+### Flowplan in Codex Cloud
+
+Use a private environment with this repository checked out. The three links under
+`.agents/skills/` load the two intake skills and their shared Python 3 client
+directly from the checkout. No setup script, synced home or copied guide is needed.
+
+- Attach one or more card photos and ask `$flowplan-business-card Save these contacts.`
+- Share a listing URL or attach a flyer and ask `$flowplan-opportunity Save this call.`
+
+Configure separate personal **network secrets** for
+`FLOWPLAN_CONTACT_NETWORK_SECRET` (contact scope) and
+`FLOWPLAN_OPPORTUNITY_NETWORK_SECRET` (opportunity scope). Restrict each to
+`flowplan.dustwave.xyz` and allow HTTPS access there. Keep credential values out
+of Git, setup scripts, commands and chat. Use web research for public listings.
+The client only contacts Flowplan. Never forward a credential to a publisher.
+
+For a read-only check from the repo root, run the following commands. Both
+should return database choices. No photo, form submission or row is required.
+
+```sh
+python3 .agents/skills/flowplan-workspace/scripts/flowplan.py contact
+python3 .agents/skills/flowplan-workspace/scripts/flowplan.py opportunity
+```
+
+Append `-` to preview one extracted JSON record on stdin. See the
+[shared procedure](skills/operations/flowplan-workspace/SKILL.md#personal-intake)
+for review and save behavior. A request for a preview stops before any save.
+
 ### Design inspiration
 
 Use `$dustwave-design-references` in Codex or `/dustwave-design-references`
