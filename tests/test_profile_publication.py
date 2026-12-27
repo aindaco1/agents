@@ -51,6 +51,26 @@ def snapshot(root):
             for p in root.rglob("*")}
 
 
+def test_local_profile_instructions_are_optional_and_bound_to_review(setup_profile):
+    source, home, profile = setup_profile
+    shared = home / "profile-instructions.md"
+    shared.write_text("Consult the workspace skill.\n")
+    planned = roster.compile_selected([source])
+    shared.write_text("Load the workspace procedure.\n")
+    with pytest.raises(pub.PublicationError, match="Stale"):
+        roster.compile_selected([source], apply_hash=planned["plan_hash"])
+    compile_profile(source)
+    compile_profile(source)
+    persona = (source / "SOUL.md").read_text()
+    assert (profile / "SOUL.md").read_text() == persona + "\n" + shared.read_text()
+    shared.unlink()
+    compile_profile(source)
+    assert (profile / "SOUL.md").read_text() == persona
+    shared.symlink_to(source / "SOUL.md")
+    with pytest.raises(pub.PublicationError, match="Symlink"):
+        roster.compile_selected([source])
+
+
 def test_compile_preserves_learned_memory_config_and_private_skills(setup_profile):
     source, home, profile = setup_profile
     compile_profile(source)

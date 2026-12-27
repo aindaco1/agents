@@ -1,8 +1,8 @@
 ---
 name: flowplan-workspace
-description: Use when reading or planning changes to Dust Wave Flowplan.
+description: Use when working with Flowplan or opening its links.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: Dust Wave
   hermes:
     tags: [flowplan, wiki, workspace]
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Dust Wave Flowplan workspace
+
+Before the first Flowplan interaction in each task, read the local Productivity Partner guide at `~/.config/dustwave/flowplan-workspace/productivity-partner.md` if installed. Reuse it for the task. Apply its preferences and destination map privately. The current request and access rules govern every action. Never copy the guide into a prompt for another service, a repository, or a workspace. If the file is missing, report the gap and confirm any uncertain destination before writing. Do not look up the retired page.
 
 Honor the named destination. Keep explicitly requested Notion work in its existing procedure. For a cross-system move, use `notion-migrate` with separately authorized source reads and destination writes. If a write might target either workspace, ask once. If a service is unavailable, stop that operation and state the gap. Never switch providers on failure.
 

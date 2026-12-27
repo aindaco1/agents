@@ -6,6 +6,8 @@ existing values. Existing skill directories and shared-library links survive;
 skill isolation is a separate migration. Codex's memories and configuration are
 outside this compiler's scope.
 
+An optional owner-local `$HERMES_HOME/profile-instructions.md` adds a short routing rule to each compiled profile’s `SOUL.md`. Put only shared instructions there. Keep private reference material in its own local file. Preview and apply again after changing or removing the rule. Existing persona, memory and configuration protections still apply.
+
 New profiles link to an installed shared skill library, preserving discovery
 until the explicit isolation migration. If no library exists yet, compilation
 creates an empty private directory and leaves installing skills to runtime setup.

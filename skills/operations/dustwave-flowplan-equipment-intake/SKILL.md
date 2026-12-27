@@ -11,7 +11,7 @@ metadata:
 
 # Flowplan equipment intake
 
-Use the shared owner defaults, identification and duplicate checks, kit grouping, photo preparation, manual checks and body template in the sibling `dustwave-equipment-intake` package. Read its `references/photos.md` when handling photos. Only those content rules apply here. Skip its Notion adapter, schema and upload instructions. Keep wish-list items out of inventory. Use `flowplan-workspace` for destination selection.
+Use the shared owner defaults, identification and duplicate checks, kit grouping, photo preparation, manual checks and body template in the sibling `dustwave-equipment-intake` package. Read its `references/photos.md` when handling photos. Only those content rules apply here. Skip its Notion adapter, schema and upload instructions. Keep wish-list items out of inventory. Load `flowplan-workspace` before the first Flowplan lookup or change.
 
 From the installed `flowplan-workspace` skill directory use `python3 scripts/flowplan.py inventory "model or ID"` to check current names, locations, types, schema and stamps. The client uses a separate FLOWPLAN_EQUIPMENT_TOKEN or private file ~/.config/dustwave/flowplan-workspace/equipment. Never use a wiki key for writes. Confirm the exact physical unit. A shared name alone cannot establish identity.
 

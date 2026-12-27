@@ -517,7 +517,7 @@ def build_agent_context(entry: dict[str, Any], identity_summary: str, identity_m
     return "\n".join(lines).rstrip() + "\n"
 
 
-COMPILER_VERSION = 2
+COMPILER_VERSION = 3
 SEED_FILES = {"memories/MEMORY.md", "memories/USER.md", "config.yaml"}
 
 
@@ -537,6 +537,10 @@ def profile_files(agent_dir: Path, entry: dict[str, Any], base_cfg: dict[str, An
     }
     files = {dest: publication.safe_path(agent_dir, src).read_bytes()
              for src, dest in mapping.items()}
+    # Named profiles load their own SOUL.md instead of the default profile's.
+    shared = publication.read_file(publication.safe_path(DEFAULT_HERMES_HOME, "profile-instructions.md"))
+    if shared and shared.strip():
+        files["SOUL.md"] = files["SOUL.md"].rstrip() + b"\n\n" + shared.strip() + b"\n"
     for pattern in OPTIONAL_AGENT_GLOBS:
         for src in agent_dir.glob(pattern):
             files["assets/" + src.name] = publication.safe_path(agent_dir, src.name).read_bytes()
