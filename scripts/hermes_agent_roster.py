@@ -160,6 +160,15 @@ def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> 
             and re.search(r"\b(?:delight|personality|feel (?:more )?(?:personal|special))\b", plain_prompt)
         )
     )
+    # Keep routing limited to explicit workspace tasks. A comparison alone
+    # carries no permission to read or write either service.
+    providers = set(re.findall(r"\b(?:flowplan|notion)\b", plain_prompt))
+    workspace_role = None
+    if providers and (re.search(r"\b(?:migrate|migration)\b", plain_prompt)
+                      or len(providers) == 2 and re.search(r"\b(?:import|move|transfer|copy)\b", plain_prompt)):
+        workspace_role = "notion-architect"  # owns the shared migration procedure
+    elif len(providers) == 1:
+        workspace_role = next(iter(providers)) + "-architect"
     prompt_tokens = tokenize(subject)
     if open_design_mentions and re.search(r"\b(?:decks?|slides?)\b", subject):
         prompt_tokens.append("presentation")
@@ -186,6 +195,9 @@ def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> 
         score = 0
         matched: list[str] = []
 
+        if slug == workspace_role:
+            score += 40
+            matched.append("workspace:" + slug)
         if open_design_mentions and "open-design-studio" in (entry.get("hermes_skills") or []):
             score += 8
             matched.append("open-design-studio")
@@ -392,6 +404,9 @@ def infer_skill_guidance(entry: dict[str, Any]) -> dict[str, list[str]]:
     if any(k in role for k in ["research", "analyst", "scientist"]):
         preferred.extend(["web", "arxiv", "session_search"])
 
+    if "notion" in preferred:
+        preferred.append("flowplan-workspace")
+
     # preserve order, drop duplicates
     def dedupe(items: list[str]) -> list[str]:
         out: list[str] = []
@@ -472,6 +487,9 @@ def build_agent_context(entry: dict[str, Any], identity_summary: str, identity_m
     for item in guidance["preferred"]:
         lines.append(f"- {item}")
     lines.append("")
+
+    if "flowplan-workspace" in guidance["preferred"]:
+        lines.extend(["Honor the named workspace. Clarify ambiguous writes once. Never switch providers on failure.", ""])
 
     lines.append("## Discouraged Hermes Skills")
     lines.append("")

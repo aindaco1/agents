@@ -1,0 +1,133 @@
+"""Scoped Dust Wave client for Codex and Hermes. No dependency or browser session."""
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import urllib.error
+import urllib.request
+from uuid import UUID
+
+BASE = "https://flowplan.dustwave.xyz/api/"
+CONFIG = Path.home() / ".config/dustwave/flowplan-workspace"
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        raise ValueError("Unexpected redirect")
+
+
+def call(path, payload=None):
+    purpose, prefix = {"intake": ("equipment", "fpe_"), "mcp": ("wiki", "fpw_")}[path]
+    token = os.environ.get("FLOWPLAN_" + purpose.upper() + "_TOKEN")
+    if not token:
+        file = CONFIG / purpose
+        if not file.is_file() or file.stat().st_mode & 0o077:
+            raise ValueError("Missing private credential for " + purpose)
+        token = file.read_text().strip()
+    if not re.fullmatch(prefix + r"[A-Za-z0-9_-]{40}", token):
+        raise ValueError("Wrong credential for " + purpose)
+    req = urllib.request.Request(BASE + path, None if payload is None else json.dumps(payload).encode(),
+                                 headers={"Authorization": "Bearer " + token,
+                                          "User-Agent": "DustWave-Agents/1.0", "Content-Type": "application/json"})
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(req, timeout=90) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as exc:
+        raise ValueError(f"Flowplan HTTP {exc.code}. Check scope and current version.") from None
+
+
+def wiki(source=None, **filters):
+    args = {} if not source else dict(source=source, **{k: v for k, v in filters.items() if v is not None})
+    result = call("mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                          "params": {"name": "wiki_rows" if source else "wiki_sources", "arguments": args}})
+    if "error" in result or result["result"].get("isError"):
+        raise ValueError("Unavailable wiki collection or invalid query")
+    return json.loads(result["result"]["content"][0]["text"])
+
+
+def plan(path):
+    data = json.loads(path.read_text())
+    if set(data) - {"schema", "request", "existing", "name", "location", "types", "append", "files"}:
+        raise ValueError("Unknown intake fields")
+    UUID(data["request"])
+    if not isinstance(data["schema"], int) or not data["schema"]:
+        raise ValueError("Use the current schema")
+    files = []
+    for f in data.get("files", []):
+        local = (path.parent / f["path"]).resolve(strict=True)
+        if local.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp", ".pdf"} or not 0 < local.stat().st_size <= 6 * 1024**2:
+            raise ValueError("Use a supported file up to 6 MiB")
+        content = local.read_bytes()
+        files.append(dict(name=local.name, caption=f.get("caption", ""), data=base64.b64encode(content).decode()))
+    data["files"] = files
+    encoded = json.dumps(data, sort_keys=True).encode()
+    if len(files) > 10 or len(encoded) > 12 * 1024**2:
+        raise ValueError("Request exceeds attachment limits")
+    return data, hashlib.sha256(encoded).hexdigest()
+
+
+def intake(path, apply=None):
+    payload, fingerprint = plan(path)
+    if apply is not None:
+        if apply != fingerprint:
+            raise ValueError("Plan or file changed. Preview again.")
+        outcome = call("intake", payload)
+        record = outcome["record"]
+        current = next((r for r in call("intake")["records"] if r["id"] == record["id"]), None)
+        if current != record or any(record.get(k) != payload[k] for k in ("name", "location", "types") if k in payload):
+            raise ValueError("Write acknowledged but readback changed. Inspect before retry.")
+        return outcome
+    inventory = call("intake")
+    target = payload.get("existing")
+    row = {}
+    if target is not None:
+        row = next((r for r in inventory["records"] if r["id"] == target["id"]), None)
+        if not row or target["stamp"] != row["stamp"]:
+            raise ValueError("Inspect the current row before correcting it")
+    updated = {**row, **payload}
+    if payload["schema"] != inventory["schema"] or not updated.get("name", "").strip():
+        raise ValueError("Check the schema and equipment name")
+    if updated.get("location") not in inventory["locations"] or not updated.get("types") or set(updated["types"]) - set(inventory["types"]):
+        raise ValueError("Use existing locations and types")
+    detail = {**payload, "files": [{k: v for k, v in f.items() if k != "data"} for f in payload["files"]]}
+    matches = [r["id"] for r in inventory["records"] if (r.get("name") or "").casefold() == updated["name"].casefold()]
+    return dict(action="update" if target else "create", current=row, requested=detail,
+                public_catalog=updated["location"] == "Dust Wave", same_name=matches, plan_hash=fingerprint)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("sources")
+    read = sub.add_parser("rows")
+    read.add_argument("source")
+    read.add_argument("--limit", type=int, default=10, choices=range(1, 51))
+    group = read.add_mutually_exclusive_group()
+    group.add_argument("--after")
+    group.add_argument("--id")
+    sub.add_parser("inventory").add_argument("term", nargs="?", default="")
+    write = sub.add_parser("intake")
+    write.add_argument("file", type=Path)
+    write.add_argument("--apply")
+    args = parser.parse_args()
+    if args.action == "intake":
+        result = intake(args.file, args.apply)
+    elif args.action == "inventory":
+        result = call("intake")
+        result["records"] = [r for r in result["records"] if args.term.casefold() in
+                             ((r.get("name") or "") + " " + r["id"]).casefold()]
+    elif args.action == "rows":
+        result = wiki(args.source, limit=args.limit, after=args.after, id=args.id)
+    else:
+        result = wiki()
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        raise SystemExit(str(exc)) from None

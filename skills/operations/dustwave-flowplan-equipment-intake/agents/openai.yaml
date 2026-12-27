@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dust Wave Flowplan Equipment Intake"
+  short_description: "Preview and verify changes to Dust Wave’s Flowplan inventory"
+  default_prompt: "Use $dustwave-flowplan-equipment-intake to check the existing item and preview the requested Flowplan update."

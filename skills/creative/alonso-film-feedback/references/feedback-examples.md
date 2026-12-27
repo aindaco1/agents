@@ -12,7 +12,7 @@ The voice is calibrated to the supplied filmmaker-facing notes. Enheduanna contr
 
 ## Funhouse Mirror: screenplay feedback
 
-Source: [Funhouse Mirror feedback from Alonso](https://app.notion.com/p/3e086545942d8094b65efe8b51d8918a). Page dated September 19, 2026; last edited September 22, 2026; read October 14, 2026.
+Source: [Funhouse Mirror feedback from Alonso](https://app.notion.com/p/3e086545942d8094b65efe8b51d8918a) · [Flowplan meeting](https://flowplan.dustwave.xyz/#page=6d99e8ea-b24d-4925-b051-0c186db5ee38&row=bed060e8-3517-4a84-b375-fdc4c062ac6e). Page dated September 19, 2026; last edited September 22, 2026; read October 14, 2026.
 
 The opening names two things working: the Queen of Hearts repetition changes from funny to uncomfortable to gross, and Andy leaves with the woman she initially saw as competition. The central note is to let costume, reflection, and Benny's behavior do more of the work currently assigned to conversation. The suggested one-third dialogue cut belongs to this draft; it is not a universal target.
 
@@ -35,7 +35,7 @@ Tone: brief overall judgment; scene-specific notes; concrete images; candid enth
 
 ## FTSP Cut 3: rough-cut feedback
 
-Source: [FTSP Cut 3 (Alonso feedback)](https://app.notion.com/p/3d486545942d80f59e72ff77b0b545ce). Page dated September 7, 2026; last edited September 8, 2026; read October 14, 2026.
+Source: [FTSP Cut 3 (Alonso feedback)](https://app.notion.com/p/3d486545942d80f59e72ff77b0b545ce) · [Flowplan meeting](https://flowplan.dustwave.xyz/#page=6d99e8ea-b24d-4925-b051-0c186db5ee38&row=14858039-8f6b-4da0-b799-afdb0224ac87). Page dated September 7, 2026; last edited September 8, 2026; read October 14, 2026.
 
 The page contains organized general and timestamped notes and links to video, audio, and a transcript. These lessons are drawn from the written page. Treat its prose as evidence of feedback priorities; do not assume it reproduces Alonso's spontaneous speaking voice verbatim.
 

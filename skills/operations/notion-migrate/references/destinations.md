@@ -4,7 +4,11 @@ Keep related tables in one ZIP. Use a fresh isolated workspace with no outgoing 
 
 ## Flowplan
 
-Use the Markdown/CSV ZIP import with `flowplan.zip`, including the HTML type hints. In v0.14.3, Notion IDs in the archive allow links between records even when titles repeat. Empty relation columns may arrive as text. Rebind them to the correct database. The ledger records omitted links for later repair.
+For the Dust Wave fork, start with the private resumable importer documented in deploy/cloudflare/MIGRATION.md in the Flowplan checkout. Use the reviewed format 1 snapshot. Inspect its plan offline, preserve the ledger and resume the same job. Check identity mappings, scoped views, ranges, media and captions, assignments and comments, then verify an unchanged replay. The wiki reader is a reduced projection and equipment intake only edits inventory. Neither authorizes an import or replaces full destination readback.
+
+### Generic ZIP route
+
+Use the Markdown/CSV ZIP import with `flowplan.zip`, including the HTML type hints. Verify that the target build resolves records by source ID when titles repeat. Empty relation columns may arrive as text. Rebind them to the correct database. The ledger records omitted links for later repair.
 
 Collect the full JSON for each imported table and standalone document in a separate directory, one file per page. Use authorized app access to the full `GET /api/pages/{id}` response without slim or window options, or the matching server's `pageData` function in a local rehearsal. Do not assume MCP Markdown or a public token API returns this internal shape. Check for all records and page bodies. Use the app's offline header `X-Flowplan-Offline: 1` for read-only refreshes where supported. Never copy login cookies into the skill.
 

@@ -507,3 +507,21 @@ def test_run_routed_profile_raises_when_no_matches(monkeypatch):
 def test_default_routing_covers_specialists_beyond_first_50():
     assert module.route_agents("frontend developer responsive components")[0]["slug"] == "frontend-developer"
     assert module.route_agents("frontend developer responsive components") == module.route_agents("frontend developer responsive components", limit_to_first_50=False)
+
+
+@pytest.mark.parametrize("brief,expected", [
+    ("Design a Flowplan database with calendar views", "flowplan-architect"),
+    ("Read the Dust Wave Flowplan wiki", "flowplan-architect"),
+    ("Design a Notion workspace", "notion-architect"),
+    ("Import my data from Notion to Flowplan", "notion-architect"),
+])
+def test_destination_specific_workspace_routing(brief, expected):
+    assert module.route_agents(brief, top_n=1)[0]["slug"] == expected
+
+
+def test_workspace_guidance_keeps_notion_and_shares_the_new_procedure():
+    entry = module.validate_agent_dir(SCRIPT_PATH.parents[1] / "content-strategist")
+    preferred = module.infer_skill_guidance(entry)["preferred"]
+    assert {"notion", "flowplan-workspace"} <= set(preferred)
+    text = module.build_agent_context(entry, "Summary", "Identity")
+    assert "Clarify ambiguous writes" in text and "Never switch providers" in text

@@ -14,7 +14,8 @@
     "notion-architect",
     "salesforce-admin",
     "process-automation-specialist",
-    "project-manager"
+    "project-manager",
+    "flowplan-architect"
   ],
   "pros": [
     "Bridges the gap between spreadsheets and custom software",
@@ -87,6 +88,10 @@
       {
         "role_id": "project-manager",
         "when": "Collaborate or hand off when the work crosses into this adjacent specialty."
+      },
+      {
+        "role_id": "flowplan-architect",
+        "when": "Use for Flowplan databases, workspace design and views. Follow the named destination."
       }
     ],
     "escalate_to_human_when": [

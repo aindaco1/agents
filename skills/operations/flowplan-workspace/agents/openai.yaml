@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowplan Workspace"
+  short_description: "Read scoped Dust Wave records and verify workspace changes"
+  default_prompt: "Use $flowplan-workspace to locate the requested record, check its scope, and cite the evidence."

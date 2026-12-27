@@ -11,6 +11,12 @@ metadata:
 
 # Wiki research
 
+For the Dust Wave wiki, raw/notion is also the stable path for Flowplan captures.
+Consult .sync-state/flowplan.json for the collection, row ID, original identity
+and current evidence file. Follow source_type and source_url. Keep original
+citations intact. A partial projection can omit files, embeds or formatting.
+Use flowplan-workspace for authorized live checks and name which source you saw.
+
 Use the wiki named by the user. For Alonso's wiki, use the current wiki checkout,
 the configured `WIKI_PATH`, or the `wiki` project in iCloud Drive. Read its
 `AGENTS.md` and `SCHEMA.md`, and follow its existing catalog, capture routes
