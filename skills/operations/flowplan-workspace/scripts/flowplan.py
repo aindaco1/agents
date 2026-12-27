@@ -12,6 +12,7 @@ import urllib.request
 from uuid import UUID
 
 BASE = "https://flowplan.dustwave.xyz/api/"
+ON_MAC = sys.platform == "darwin"
 CONFIG = Path.home() / ".config/dustwave/flowplan-workspace"
 
 
@@ -29,8 +30,12 @@ def credential(purpose, prefix):
     key = "FLOWPLAN_" + purpose.upper()
     # Codex Cloud replaces this opaque value at the HTTPS proxy. Never send
     # it to a listing or fall back to another identity after a failed request.
-    proxy = os.environ.get(key + "_NETWORK_SECRET") if purpose in RECORDS else None
-    if proxy is not None:
+    if not ON_MAC:
+        if purpose == "wiki":
+            raise ValueError("Live wiki access is available only on the Mac")
+        if os.environ.get("FLOWPLAN_ENVIRONMENT") != "Flowplan Intake":
+            raise ValueError("Select Work in > Cloud > Flowplan Intake for live access")
+        proxy = os.environ.get(key + "_NETWORK_SECRET", "")
         if not re.fullmatch(r"[!-~]{1,1024}", proxy) or re.match(r"fp[a-z]?_", proxy):
             raise ValueError("Expected a network secret placeholder for " + purpose)
         return proxy

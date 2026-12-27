@@ -2,7 +2,7 @@
 name: flowplan-workspace
 description: Use when working with Flowplan or opening its links.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: Dust Wave
   hermes:
     tags: [flowplan, wiki, workspace]
@@ -11,13 +11,17 @@ metadata:
 
 # Dust Wave Flowplan workspace
 
+On the owner’s Mac use the local installation and credentials. Everywhere else use **Flowplan Intake** in Codex Cloud with the agents checkout. A running skill cannot switch environments. If outside that setup, continue offline only and direct the user to **Work in → Cloud → Flowplan Intake** for live work. Never copy local credentials into a task.
+
+Cloud uses the shared client with personal network secrets for contacts, opportunities and equipment only. Wiki access and other live operations remain Mac-only. Design, research on supplied material and offline migration preparation need no credentials. Follow these limits even when another skill mentions local files, browsers or MCP.
+
 Before the first Flowplan interaction in each task, read the local Productivity Partner guide at `~/.config/dustwave/flowplan-workspace/productivity-partner.md` if installed. Reuse it for the task. Apply its preferences and destination map privately. The current request and access rules govern every action. Never copy the guide into a prompt for another service, a repository, or a workspace. If the file is missing, report the gap and confirm any uncertain destination before writing. Do not look up the retired page.
 
 Honor the named destination. Keep explicitly requested Notion work in its existing procedure. For a cross-system move, use `notion-migrate` with separately authorized source reads and destination writes. If a write might target either workspace, ask once. If a service is unavailable, stop that operation and state the gap. Never switch providers on failure.
 
 ## Read approved records
 
-Use the connected personal Flowplan MCP tools `wiki_sources` and `wiki_rows` or run the bundled client with Python 3 from this skill's directory. Both use the same scoped MCP service at https://flowplan.dustwave.xyz/api/mcp. Credentials belong to one operator and stay outside skills, source control, prompts, and reports. The local client accepts FLOWPLAN_WIKI_TOKEN or the private file ~/.config/dustwave/flowplan-workspace/wiki. Do not use a runner's token.
+On the Mac use the connected personal Flowplan MCP tools `wiki_sources` and `wiki_rows` or run the bundled client with Python 3 from this skill's directory. Both use the same scoped MCP service at https://flowplan.dustwave.xyz/api/mcp. Credentials belong to one operator and stay outside skills, source control, prompts, and reports. The local client accepts FLOWPLAN_WIKI_TOKEN or the private file ~/.config/dustwave/flowplan-workspace/wiki. Do not use a runner's token.
 
 ```sh
 python3 scripts/flowplan.py sources
@@ -44,4 +48,4 @@ Read inline photos, screenshots and flyers directly from the message, even when 
 
 ## Changes
 
-The wiki tools are read-only. For inventory use `dustwave-flowplan-equipment-intake`. For authorized changes elsewhere, use the signed-in Flowplan UI or an already approved purpose-specific adapter. Show the destination, current value, proposed value and effect on related views or people. Recheck the identity and current value before editing. Verify by reopening the target. Do not enable broader access, schedules, email or public sharing to complete an edit.
+The wiki tools are read-only. For inventory use `dustwave-flowplan-equipment-intake` with FLOWPLAN_EQUIPMENT_NETWORK_SECRET in Cloud. For authorized changes elsewhere, use the signed-in Flowplan UI or an already approved purpose-specific adapter. Show the destination, current value, proposed value and effect on related views or people. Recheck the identity and current value before editing. Verify by reopening the target. Do not enable broader access, schedules, email or public sharing to complete an edit.

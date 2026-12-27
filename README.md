@@ -129,29 +129,34 @@ Add a portable skill name to a profile's `hermes_skills` list when Hermes should
 
 ### Flowplan in Codex Cloud
 
-Use a private environment with this repository checked out. The three links under
-`.agents/skills/` load the two intake skills and their shared Python 3 client
-directly from the checkout. No setup script, synced home or copied guide is needed.
+Use the local installation on the owner’s Mac. For other devices start in
+**Work in → Cloud → Flowplan Intake** with this repository on `main`.
+This private environment sets the nonsecret variable `FLOWPLAN_ENVIRONMENT`
+to `Flowplan Intake`. The repo exposes the Flowplan Architect and shared
+procedures through `.agents/skills/`. The client refuses live access from
+other setups. A skill cannot move an existing chat. Wiki reads stay on the Mac.
 
 - Attach one or more card photos and ask `$flowplan-business-card Save these contacts.`
 - Share a listing URL or attach a flyer and ask `$flowplan-opportunity Save this call.`
 
 Configure separate personal **network secrets** for
-`FLOWPLAN_CONTACT_NETWORK_SECRET` (contact scope) and
-`FLOWPLAN_OPPORTUNITY_NETWORK_SECRET` (opportunity scope). Restrict each to
+`FLOWPLAN_CONTACT_NETWORK_SECRET` (Point People),
+`FLOWPLAN_OPPORTUNITY_NETWORK_SECRET` (Opportunities) and
+`FLOWPLAN_EQUIPMENT_NETWORK_SECRET` (equipment intake). Restrict each to
 `flowplan.dustwave.xyz` and allow HTTPS access there. Keep credential values out
 of Git, setup scripts, commands and chat. Use web research for public listings.
 The client only contacts Flowplan. Never forward a credential to a publisher.
 
-For a read-only check from the repo root, run the following commands. Both
-should return database choices. No photo, form submission or row is required.
+Check access from the repo root without saving records. The inventory query
+uses a synthetic search term to avoid listing equipment.
 
 ```sh
 python3 .agents/skills/flowplan-workspace/scripts/flowplan.py contact
 python3 .agents/skills/flowplan-workspace/scripts/flowplan.py opportunity
+python3 .agents/skills/flowplan-workspace/scripts/flowplan.py inventory __scope_check__
 ```
 
-Append `-` to preview one extracted JSON record on stdin. See the
+For contact and opportunity commands append `-` to preview one extracted JSON record on stdin. See the
 [shared procedure](skills/operations/flowplan-workspace/SKILL.md#personal-intake)
 for review and save behavior. A request for a preview stops before any save.
 

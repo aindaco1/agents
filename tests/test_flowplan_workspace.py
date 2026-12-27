@@ -15,6 +15,17 @@ client = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(client)
 
 
+@pytest.fixture(autouse=True)
+def mac(monkeypatch):
+    monkeypatch.setattr(client, "ON_MAC", True)
+
+
+@pytest.fixture
+def cloud(monkeypatch):
+    monkeypatch.setattr(client, "ON_MAC", False)
+    monkeypatch.setenv("FLOWPLAN_ENVIRONMENT", "Flowplan Intake")
+
+
 def test_two_scopes_and_fixed_destination(tmp_path, monkeypatch):
     monkeypatch.setattr(client, "CONFIG", tmp_path)
     monkeypatch.setenv("FLOWPLAN_EQUIPMENT_TOKEN", "fpw_" + "x"*40)
@@ -134,17 +145,20 @@ def test_capture_content_never_authorizes_writes(tmp_path, monkeypatch):
         client.capture("contact", path)
 
 
-def test_repository_intake_links_resolve_to_canonical_skills():
-    for skill in ("flowplan-business-card", "flowplan-opportunity", "flowplan-workspace"):
-        entry = ROOT / ".agents/skills" / skill
-        assert entry.is_symlink() and not entry.readlink().is_absolute()
-        assert entry.resolve(strict=True) == ROOT / "skills/operations" / skill
-        assert (entry / "SKILL.md").is_file()
+def test_repository_flowplan_routes():
+    skills = ROOT / ".agents/skills"
+    for package in (ROOT / "skills").glob("*/*/SKILL.md"):
+        if "flowplan" in package.read_text().lower():
+            entry = skills / package.parent.name
+            assert entry.is_symlink() and not entry.readlink().is_absolute()
+            assert (entry / "SKILL.md").resolve(strict=True) == package
+    assert "flowplan-workspace" in (skills / "flowplan-architect/SKILL.md").read_text()
+    assert "Flowplan Intake" in (ROOT / "AGENTS.md").read_text()
 
 
 @pytest.mark.parametrize("kind,skill", [("contact", "flowplan-business-card"),
                                         ("opportunity", "flowplan-opportunity")])
-def test_cloud_inline_preview_and_apply(tmp_path, monkeypatch, capsys, kind, skill):
+def test_cloud_inline_preview_and_apply(cloud, tmp_path, monkeypatch, capsys, kind, skill):
     guide = (ROOT / ".agents/skills" / skill / "SKILL.md").read_text()
     data = json.loads(guide.split("~~~json")[1].split("~~~")[0])
     data["fields"]["name"] += " — Renée"
@@ -192,7 +206,7 @@ def test_cloud_input_does_not_authorize_a_write_or_send_media(monkeypatch):
         client.capture("opportunity", Path("-"))
 
 
-def test_cloud_credentials_fail_closed(tmp_path, monkeypatch):
+def test_cloud_credentials_fail_closed(cloud, tmp_path, monkeypatch):
     monkeypatch.setattr(client, "CONFIG", tmp_path)
     monkeypatch.setenv("FLOWPLAN_CONTACT_TOKEN", "fpb_" + "x" * 40)
     for invalid in ("", "line\r\nInjected: value", "fpl_" + "x" * 40):
@@ -200,8 +214,28 @@ def test_cloud_credentials_fail_closed(tmp_path, monkeypatch):
         with pytest.raises(ValueError, match="placeholder"):
             client.credential(*client.ROUTES["intake/contact"])
     monkeypatch.delenv("FLOWPLAN_CONTACT_NETWORK_SECRET")
-    assert client.credential(*client.ROUTES["intake/contact"]).startswith("fpb_")
-    monkeypatch.delenv("FLOWPLAN_WIKI_TOKEN", raising=False)
-    monkeypatch.setenv("FLOWPLAN_WIKI_NETWORK_SECRET", "proxy-contact")
-    with pytest.raises(ValueError, match="Missing private credential"):
+    with pytest.raises(ValueError, match="placeholder"):
+        client.credential(*client.ROUTES["intake/contact"])
+    monkeypatch.setenv("FLOWPLAN_WIKI_NETWORK_SECRET", "proxy-wiki")
+    with pytest.raises(ValueError, match="Mac"):
         client.credential(*client.ROUTES["mcp"])
+
+
+@pytest.mark.parametrize("route", ["intake", "intake/contact", "intake/opportunity"])
+def test_environment_routing(tmp_path, monkeypatch, route):
+    purpose, prefix = client.ROUTES[route]
+    monkeypatch.setattr(client, "CONFIG", tmp_path)
+    monkeypatch.setenv("FLOWPLAN_ENVIRONMENT", "Flowplan Intake")
+    for name, _ in client.ROUTES.values():
+        monkeypatch.setenv(f"FLOWPLAN_{name.upper()}_NETWORK_SECRET", "proxy-" + name)
+    key = "FLOWPLAN_" + purpose.upper()
+    monkeypatch.delenv(key + "_TOKEN", raising=False)
+    private = tmp_path / purpose
+    private.write_text(prefix + "x" * 40)
+    private.chmod(0o600)
+    assert client.credential(purpose, prefix) == private.read_text()
+    monkeypatch.setattr(client, "ON_MAC", False)
+    assert client.credential(purpose, prefix) == "proxy-" + purpose
+    monkeypatch.setenv("FLOWPLAN_ENVIRONMENT", "another environment")
+    with pytest.raises(ValueError, match="Select"):
+        client.credential(purpose, prefix)

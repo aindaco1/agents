@@ -3,6 +3,15 @@
 This repository owns the shared specialist roster and portable procedures for
 Hermes and Codex. Runtime memory, credentials, sessions, and databases remain local.
 
+## Flowplan
+
+For every Flowplan task, including links, agents, migrations and scripts, first
+load [flowplan-workspace](.agents/skills/flowplan-workspace/SKILL.md). Follow its
+private guide and access rules once per task. Use the local installation on the
+owner’s Mac. Elsewhere use the private **Flowplan Intake** Codex Cloud environment
+with this checkout. If in the wrong environment, explain how to select it before
+any live access. Never substitute another account, service or token.
+
 ## Map
 
 - `<slug>/`: canonical persona, routing metadata, and bootstrap memory templates.
