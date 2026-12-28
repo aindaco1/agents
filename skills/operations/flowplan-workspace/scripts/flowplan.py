@@ -19,13 +19,18 @@ CONFIG = Path.home() / ".config/dustwave/flowplan-workspace"
 
 
 RECORDS = {"contact": "fpb_", "opportunity": "fpl_", "meeting": "fpm_"}
-ROUTES = {"intake/brief": ("brief", "fpr_"), "intake": ("equipment", "fpe_"), "mcp": ("wiki", "fpw_"),
+ROUTES = {"intake/brief": ("brief", "fpr_"), "intake/guide": ("brief", "fpr_"),
+          "intake": ("equipment", "fpe_"), "mcp": ("wiki", "fpw_"),
           **{"intake/" + name: (name, prefix) for name, prefix in RECORDS.items()}}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         raise ValueError("Unexpected redirect")
+
+
+def private_file(path):
+    return not path.is_symlink() and path.is_file() and not (path.stat().st_mode & 0o077)
 
 
 def credential(purpose, prefix):
@@ -44,7 +49,7 @@ def credential(purpose, prefix):
     token = os.environ.get(key + "_TOKEN")
     if not token:
         file = CONFIG / purpose
-        if file.is_symlink() or not file.is_file() or file.stat().st_mode & 0o077:
+        if not private_file(file):
             raise ValueError("Missing private credential for " + purpose)
         token = file.read_text().strip()
     if not re.fullmatch(prefix + r"[A-Za-z0-9_-]{40}", token):
@@ -135,7 +140,7 @@ def capture(kind, path=None, apply=None):
     if path == Path("-"):
         raw = sys.stdin.buffer.read(32001)
     else:
-        if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077:
+        if not private_file(path):
             raise ValueError("Use a private JSON file or - for standard input")
         with path.open("rb") as src:
             raw = src.read(32001)
@@ -246,6 +251,7 @@ def brief(on=None, days=7, project=None, full=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("guide", help="Read the private workspace guide once for this task")
     sub.add_parser("sources")
     read = sub.add_parser("rows")
     read.add_argument("source")
@@ -269,6 +275,19 @@ def main():
         if kind == "meeting":
             record.add_argument("--read", type=UUID, help="Read an existing note by ID")
     args = parser.parse_args()
+    if args.action == "guide":
+        if ON_MAC:
+            path = CONFIG / "productivity-partner.md"
+            if not private_file(path):
+                raise ValueError("Missing private workspace guide")
+            guide = path.read_bytes().decode()
+        else:
+            result = call("intake/guide")
+            guide = result.get("guide") if isinstance(result, dict) else None
+        if not isinstance(guide, str) or not guide.strip():
+            raise ValueError("Empty workspace guide")
+        sys.stdout.write(guide)
+        return
     if args.action == "brief":
         result = brief(args.date, args.days, str(args.project) if args.project else None, args.all)
     elif args.action == "meeting" and args.read:

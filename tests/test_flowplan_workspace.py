@@ -152,7 +152,10 @@ def test_repository_flowplan_routes():
             entry = skills / package.parent.name
             assert entry.is_symlink() and not entry.readlink().is_absolute()
             assert (entry / "SKILL.md").resolve(strict=True) == package
+            if entry.name != "flowplan-workspace":
+                assert "flowplan-workspace" in package.read_text()
     assert "flowplan-workspace" in (skills / "flowplan-architect/SKILL.md").read_text()
+    assert "flowplan.py guide" in (skills / "flowplan-workspace/SKILL.md").read_text()
     assert "Flowplan Intake" in (ROOT / "AGENTS.md").read_text()
 
 
@@ -311,3 +314,44 @@ def test_meeting_requires_date_and_explicit_apply(tmp_path, monkeypatch):
     file.write_text(json.dumps(note))
     with pytest.raises(ValueError, match="linked tasks"):
         client.capture("meeting", file, fingerprint)
+
+
+def test_guide_on_mac_is_private_and_local(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(client, "CONFIG", tmp_path)
+    monkeypatch.setattr(client, "call", lambda *_: pytest.fail("Mac must stay offline"))
+    monkeypatch.setattr(sys, "argv", ["flowplan.py", "guide"])
+    path = tmp_path / "productivity-partner.md"
+    path.write_text("Local — preference\n")
+    path.chmod(0o600)
+    client.main()
+    assert capsys.readouterr().out == path.read_text()
+    path.chmod(0o644)
+    with pytest.raises(ValueError):
+        client.main()
+
+
+def test_cloud_guide_is_fresh_and_uses_only_the_brief_reader(cloud, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(client, "CONFIG", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["flowplan.py", "guide"])
+    monkeypatch.setenv("FLOWPLAN_BRIEF_NETWORK_SECRET", "proxy-brief")
+    stale = tmp_path / "productivity-partner.md"
+    stale.write_text("stale")
+    responses = iter(["Current — preference\n", "Revised", " "])
+
+    class Reader:
+        def open(self, req, timeout):
+            assert req.get_method() == "GET"
+            assert req.full_url == client.BASE + "intake/guide"
+            assert req.headers["Authorization"] == "Bearer proxy-brief"
+            return io.BytesIO(json.dumps({"guide": next(responses)}).encode())
+
+    monkeypatch.setattr(client.urllib.request, "build_opener", lambda *_: Reader())
+    for value in ("Current — preference\n", "Revised"):
+        client.main()
+        assert capsys.readouterr().out == value
+    with pytest.raises(ValueError, match="Empty"):
+        client.main()
+    monkeypatch.delenv("FLOWPLAN_BRIEF_NETWORK_SECRET")
+    with pytest.raises(ValueError, match="placeholder"):
+        client.main()
+    assert not capsys.readouterr().out and stale.read_text() == "stale"

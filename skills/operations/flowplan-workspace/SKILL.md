@@ -2,7 +2,7 @@
 name: flowplan-workspace
 description: Use when working with Flowplan or opening its links.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   author: Dust Wave
   hermes:
     tags: [flowplan, wiki, workspace]
@@ -15,7 +15,14 @@ On the owner’s Mac use the local installation and credentials. Everywhere else
 
 Cloud uses the shared client with personal network secrets for contacts, opportunities, equipment and individually configured planning skills. Wiki access and other live operations remain Mac-only. Design, research on supplied material and offline migration preparation need no credentials. Follow these limits even when another skill mentions local files, browsers or MCP.
 
-Before the first Flowplan interaction in each task, read the local Productivity Partner guide at `~/.config/dustwave/flowplan-workspace/productivity-partner.md` if installed. Reuse it for the task. Apply its preferences and destination map privately. The current request and access rules govern every action. Never copy the guide into a prompt for another service, a repository, or a workspace. If the file is missing, report the gap and confirm any uncertain destination before writing. Do not look up the retired page.
+## Start every Flowplan task
+
+Read the current private Productivity Partner guide once before any other Flowplan interaction. Reuse it across skills in the same task. If already loaded for this task, skip this step.
+
+- On the Mac, read `~/.config/dustwave/flowplan-workspace/productivity-partner.md` locally.
+- In Flowplan Intake Lite, run `python3 .agents/skills/flowplan-workspace/scripts/flowplan.py guide` from the agents checkout. Read the output privately. This fetches the current guide with the configured read-only Daily Brief credential. Never use a previous task’s copy.
+
+Apply the preferences and destination map privately. The current request and access rules govern every action. Never copy the guide into a reply, another service, a repository, a log or a workspace. If unavailable, report the gap and confirm any uncertain destination before writing. Do not look up the retired page.
 
 Honor the named destination. Keep explicitly requested Notion work in its existing procedure. For a cross-system move, use `notion-migrate` with separately authorized source reads and destination writes. If a write might target either workspace, ask once. If a service is unavailable, stop that operation and state the gap. Never switch providers on failure.
 
