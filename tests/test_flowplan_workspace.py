@@ -355,3 +355,73 @@ def test_cloud_guide_is_fresh_and_uses_only_the_brief_reader(cloud, tmp_path, mo
     with pytest.raises(ValueError, match="placeholder"):
         client.main()
     assert not capsys.readouterr().out and stale.read_text() == "stale"
+
+
+def test_cloud_guidelines_inspect_preview_apply_and_recheck(cloud, monkeypatch):
+    monkeypatch.setenv("FLOWPLAN_OPPORTUNITY_NETWORK_SECRET", "proxy-opportunity")
+    guide = (ROOT / ".agents/skills/flowplan-opportunity/SKILL.md").read_text()
+    data = json.loads(guide.split("~~~json")[1].split("~~~")[0])
+    url = f"https://flowplan.dustwave.xyz/#page={uuid4()}&row={uuid4()}"
+    selection = {"revision": "a" * 64, "replace": [2, 3, 7, {"block": 8, "remove": "Old deadline. "}]}
+    assert json.loads(guide.split('like `"guidelines":')[1].split("`")[0].replace(
+        "<returned revision>", selection["revision"])) == selection
+    seen = []
+
+    class Proxy:
+        def open(self, req, timeout):
+            assert req.full_url == client.BASE + "intake/opportunity"
+            assert req.get_header("Authorization") == "Bearer proxy-opportunity"
+            body = json.loads(req.data)
+            seen.append(body)
+            if body["guidelines"] == "inspect":
+                assert body == dict(data, guidelines="inspect")
+                result = dict(action="inspect", revision=("a" if len(seen) == 1 else "b") * 64,
+                              blocks=[dict(block=8, text="Old deadline. Keep me." if len(seen) == 1 else "Keep me.")])
+            elif "apply" not in body:
+                assert body == dict(data, guidelines=selection)
+                result = dict(action="update", guidelines=selection, plan_hash="d" * 64)
+            else:
+                assert body == dict(data, guidelines=selection, apply="d" * 64)
+                result = dict(action="update", verified=True)
+            return io.BytesIO(json.dumps(dict(result, url=url)).encode())
+
+    monkeypatch.setattr(client.urllib.request, "build_opener", lambda *_: Proxy())
+
+    def capture(edit, apply=None):
+        raw = json.dumps(dict(data, guidelines=edit)).encode()
+        monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(raw)))
+        return client.capture("opportunity", Path("-"), apply)
+
+    assert capture("inspect")["revision"] == selection["revision"]
+    plan = capture(selection)
+    assert capture(selection, plan["plan_hash"])["verified"]
+    assert capture("inspect")["blocks"][0]["text"] == "Keep me."
+
+
+def test_guideline_scope_and_selection_fail_closed(monkeypatch):
+    monkeypatch.setattr(client, "call", lambda *_: pytest.fail("unexpected request"))
+    selection = dict(revision="a" * 64, replace=[0])
+
+    def capture(edit, kind="opportunity", apply=None):
+        raw = json.dumps(dict(fields={}, details={}, guidelines=edit)).encode()
+        monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(raw)))
+        return client.capture(kind, Path("-"), apply)
+
+    for kind in ("contact", "meeting"):
+        with pytest.raises(ValueError):
+            capture(selection, kind)
+    with pytest.raises(ValueError, match="read-only"):
+        capture("inspect", apply="b" * 64)
+    for edit in (None, {}, "replace", dict(selection, revision="bad"), dict(selection, html="x")):
+        with pytest.raises(ValueError):
+            capture(edit)
+    for items in ([], [False], [-1], [1, 1], [0, dict(block=0, remove="old")], [dict(block=2, remove="")]):
+        with pytest.raises(ValueError):
+            capture(dict(selection, replace=items))
+
+    monkeypatch.setattr(client, "call", lambda *_: dict(action="review"))
+    assert capture("inspect")["action"] == "review"
+    monkeypatch.setattr(client, "call", lambda *_: dict(action="update", append={"overview": "duplicate"}))
+    for edit in ("inspect", selection):
+        with pytest.raises(ValueError):
+            capture(edit)

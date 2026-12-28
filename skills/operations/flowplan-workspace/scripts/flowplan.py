@@ -128,6 +128,29 @@ def intake(path, apply=None):
                 public_catalog=updated["location"] == "Dust Wave", same_name=matches, plan_hash=fingerprint)
 
 
+def check_guidelines(edit, apply):
+    """Only reviewed block numbers or literal fragments, never document edits."""
+    if edit == "inspect":
+        if apply is not None:
+            raise ValueError("Guideline inspection is read-only")
+        return
+    if (not isinstance(edit, dict) or set(edit) != {"revision", "replace"}
+            or not isinstance(edit["revision"], str) or not re.fullmatch("[0-9a-f]{64}", edit["revision"])
+            or not isinstance(edit["replace"], list) or not 1 <= len(edit["replace"]) <= 256):
+        raise ValueError("Inspect the guidelines and select blocks from that revision")
+    seen = set()
+    for item in edit["replace"]:
+        block = item
+        if isinstance(item, dict):
+            if (set(item) != {"block", "remove"} or not isinstance(item["remove"], str)
+                    or not item["remove"].strip() or len(item["remove"]) > 3000):
+                raise ValueError("Select a block and the exact guideline text to remove")
+            block = item["block"]
+        if type(block) is not int or block < 0 or block in seen:
+            raise ValueError("Select each guideline block only once")
+        seen.add(block)
+
+
 def capture(kind, path=None, apply=None):
     """Only a separate hash from the preview can authorize a write."""
     if kind not in RECORDS:
@@ -148,8 +171,12 @@ def capture(kind, path=None, apply=None):
         raise ValueError("Record exceeds 32000 bytes")
     data = json.loads(raw.decode("utf-8"))
     allowed = {"fields"} if kind == "meeting" else {"fields", "details"}
+    if kind == "opportunity":
+        allowed.add("guidelines")
     if not isinstance(data, dict) or set(data) - allowed or not isinstance(data.get("fields"), dict):
-        raise ValueError("Supply fields and details only. Never include an apply key in the input.")
+        raise ValueError("Supply fields and details, plus optional opportunity guidelines. Never include an apply key.")
+    if "guidelines" in data:
+        check_guidelines(data["guidelines"], apply)
     if kind == "meeting":
         try:
             date.fromisoformat(data["fields"]["date"])
@@ -162,6 +189,15 @@ def capture(kind, path=None, apply=None):
     result = call(route, data)
     if not isinstance(result, dict):
         raise ValueError("Unexpected Flowplan response")
+    if "guidelines" in data and result.get("action") != "review":
+        if data["guidelines"] == "inspect":
+            if (result.get("action") != "inspect" or "plan_hash" in result
+                    or not isinstance(result.get("blocks"), list)
+                    or not re.fullmatch("[0-9a-f]{64}", result.get("revision") or "")):
+                raise ValueError("Incomplete guideline inspection")
+        elif (result.get("action") not in {"update", "unchanged"} or "append" in result
+              or (apply is None and result.get("guidelines", {}).get("replace") != data["guidelines"]["replace"])):
+            raise ValueError("Unexpected guideline plan. Inspect the opportunity again.")
     if apply is not None and (result.get("verified") is not True or
                               result.get("action") not in {"create", "update", "unchanged"} or
                               not re.fullmatch(r"https://flowplan\.dustwave\.xyz/#page=[0-9a-f-]{36}&row=[0-9a-f-]{36}",

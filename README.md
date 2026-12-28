@@ -130,7 +130,7 @@ Add a portable skill name to a profile's `hermes_skills` list when Hermes should
 ### Flowplan in Codex Cloud
 
 Use the local installation on the owner’s Mac. For other devices start in
-**Work in → Cloud → Flowplan Intake** with this repository on `main`.
+**Work in → Cloud → Flowplan Intake Lite** with this repository on `main`.
 This private environment sets the nonsecret variable `FLOWPLAN_ENVIRONMENT`
 to `Flowplan Intake`. The repo exposes the Flowplan Architect and shared
 procedures through `.agents/skills/`. The client refuses live access from
@@ -159,6 +159,11 @@ python3 .agents/skills/flowplan-workspace/scripts/flowplan.py inventory __scope_
 For contact and opportunity commands append `-` to preview one extracted JSON record on stdin. See the
 [shared procedure](skills/operations/flowplan-workspace/SKILL.md#personal-intake)
 for review and save behavior. A request for a preview stops before any save.
+
+On an existing opportunity, the same personal credential can inspect and
+[consolidate submission guidelines](skills/operations/flowplan-opportunity/SKILL.md#update-an-existing-opportunity).
+Review the matched round and select only its guideline blocks. The server
+retains unselected notes and requires a fresh inspection after intervening edits.
 
 ### Design inspiration
 

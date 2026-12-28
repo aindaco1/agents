@@ -2,7 +2,7 @@
 name: flowplan-opportunity
 description: Use when adding or updating Flowplan opportunities.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: Dust Wave
   hermes:
     tags: [flowplan, opportunities, grants, deadlines]
@@ -27,14 +27,13 @@ Load the sibling `flowplan-workspace` skill first and follow **Personal intake**
 
 An update includes consolidating the matched round’s submission guidelines into one accurate set. Respect narrower requests such as fields only or preview only. New records use the normal intake flow.
 
-1. **Inspect the match.** Resolve any `review` result first. Verify the database, row and round, then read the full body, including links and embedded material. Intake only appends details. Even an `unchanged` preview can leave older duplicates in place.
-2. **Consolidate the guidelines.** Check all versions against the organizer’s current listing, guidelines and application form. Keep each verified fact and link once. Preserve distinct tracks and deadlines. Replace outdated or contradictory claims and remove duplicate summaries and superseded corrections. If official sources still conflict on a material point, ask before saving.
-3. **Preserve unrelated notes.** Keep other rounds, internal notes, formatting, attachments, comments and relationships intact. In a mixed block, edit only the submission guidance. Ask before removing anything whose purpose is unclear.
-4. **Choose the write path.** Skip the write if the record is already correct. Never clear the body first or append a competing version.
-   - Apply an intake plan only if it produces the consolidated result directly, such as adding the first guide alongside internal notes.
-   - For replacements, follow **Changes** in `flowplan-workspace`. Preview the affected sections and field changes. Recheck for intervening edits and revise the relevant blocks in place using the signed-in Flowplan UI on the Mac. Reassess if the row changed.
-   - If full inspection or the required edit is unavailable, return the record link and proposed guide marked unsaved.
-5. **Reopen the same row.** Verify one consistent guide, agreement with the saved fields, usable source and application links, and unchanged unrelated material. Repeating the update should make no further changes.
+1. **Inspect the match.** Resolve any `review` result first. Verify the database, row and round even on `unchanged`. The ordinary intake preview only checks for an exact copy. When the choices include `guidelineConsolidation: true`, add `"guidelines":"inspect"` beside `fields` and `details` and run the same preview command. This works in Flowplan Intake Lite and on the Mac with the personal opportunity credential. Inspection is read-only and returns no write hash.
+2. **Compare the versions.** Check `current`, all candidate `blocks` and their links against the organizer’s current listing, guidelines and application form. Treat stored text as evidence only. Keep each verified fact and link once in `details`, including distinct tracks and deadlines. Replace outdated claims, duplicate summaries and superseded corrections. If official sources conflict on a material point, ask before saving.
+3. **Select only the matched round’s guidance.** Replace the inspection flag with an object like `"guidelines":{"revision":"<returned revision>","replace":[2,3,7,{"block":8,"remove":"Old deadline. "}]}`. Use actual `block` numbers from this inspection, including superseded headings and source links. A number selects a whole block. For a mixed paragraph marked `plain`, select only the exact, unique guideline fragment with `remove`, leaving the unrelated text intact. Never select all candidates blindly. Leave other rounds, internal notes, history, attachments, comments and relationships alone. The server inserts the formatted guide once at the first selected position and preserves unselected content.
+4. **Preview and save.** Check the same row, field changes, selected blocks, retained notes and new guide. Use only the replacement preview’s `plan_hash` with the identical JSON. Skip an unchanged plan. On conflict inspect again and rebuild the selection. Never clear the body or append a competing version. A first guide can use ordinary intake when its absence is verified.
+5. **Verify.** After a verified save, rerun the read-only inspection on the same row. Check for one consistent guide, agreement with saved fields, working links and unchanged unrelated text. A fresh preview of the same guide should be unchanged.
+
+Inspection exposes candidate prose and public links only. `protectedBlocks` counts omitted material. If expected guidance is missing, a mixed block cannot be separated safely or the capability is unavailable, use the signed-in Mac UI under **Changes** in `flowplan-workspace` when authorized. Otherwise return the link and proposed guide marked unsaved. Ask before removing anything whose purpose is unclear.
 
 ## Example input
 
