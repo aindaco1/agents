@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowplan Daily Brief"
+  short_description: "Plan the day around deadlines, meetings and available time"
+  default_prompt: "Use $flowplan-daily-brief to plan my day from Flowplan and point out any deadlines or blockers."

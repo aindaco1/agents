@@ -2,22 +2,28 @@
 name: flowplan-workspace
 description: Use when working with Flowplan or opening its links.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   author: Dust Wave
   hermes:
     tags: [flowplan, wiki, workspace]
-    related_skills: [flowplan-business-card, flowplan-opportunity, dustwave-flowplan-equipment-intake, notion-migrate, wiki-research]
+    related_skills: [flowplan-daily-brief, flowplan-meeting, flowplan-business-card, flowplan-opportunity, dustwave-flowplan-equipment-intake, notion-migrate, wiki-research]
 ---
 
 # Dust Wave Flowplan workspace
 
-On the owner’s Mac use the local installation and credentials. Everywhere else use **Flowplan Intake** in Codex Cloud with the agents checkout. A running skill cannot switch environments. If outside that setup, continue offline only and direct the user to **Work in → Cloud → Flowplan Intake** for live work. Never copy local credentials into a task.
+On the owner’s Mac use the local installation and credentials. Everywhere else use **Flowplan Intake Lite** in Codex Cloud with the agents checkout. A running skill cannot switch environments. If outside that setup, continue offline only and direct the user to **Work in → Cloud → Flowplan Intake Lite** for live work. Never copy local credentials into a task.
 
-Cloud uses the shared client with personal network secrets for contacts, opportunities and equipment only. Wiki access and other live operations remain Mac-only. Design, research on supplied material and offline migration preparation need no credentials. Follow these limits even when another skill mentions local files, browsers or MCP.
+Cloud uses the shared client with personal network secrets for contacts, opportunities, equipment and individually configured planning skills. Wiki access and other live operations remain Mac-only. Design, research on supplied material and offline migration preparation need no credentials. Follow these limits even when another skill mentions local files, browsers or MCP.
 
 Before the first Flowplan interaction in each task, read the local Productivity Partner guide at `~/.config/dustwave/flowplan-workspace/productivity-partner.md` if installed. Reuse it for the task. Apply its preferences and destination map privately. The current request and access rules govern every action. Never copy the guide into a prompt for another service, a repository, or a workspace. If the file is missing, report the gap and confirm any uncertain destination before writing. Do not look up the retired page.
 
 Honor the named destination. Keep explicitly requested Notion work in its existing procedure. For a cross-system move, use `notion-migrate` with separately authorized source reads and destination writes. If a write might target either workspace, ask once. If a service is unavailable, stop that operation and state the gap. Never switch providers on failure.
+
+## Daily planning and meeting notes
+
+Use the sibling flowplan-daily-brief for a read-only plan and flowplan-meeting for meeting prep, detailed notes or authorized follow-ups. Both use scripts/flowplan.py here. Run with Python 3.10+ and time zone data. A brief reads the full open task list. The wiki task subset cannot replace it.
+
+The Mac uses private files named brief and meeting in the same local configuration directory as the guide. In Flowplan Intake Lite the unchanged FLOWPLAN_ENVIRONMENT marker is "Flowplan Intake". Configure separate personal FLOWPLAN_BRIEF_NETWORK_SECRET and FLOWPLAN_MEETING_NETWORK_SECRET placeholders restricted to flowplan.dustwave.xyz. Missing access means work from supplied evidence only, state the gap and mark any draft unsaved. Never use a different scope to get around a refusal.
 
 ## Read approved records
 

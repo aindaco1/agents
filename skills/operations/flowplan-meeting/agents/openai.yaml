@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowplan Meeting Assistant"
+  short_description: "Prepare meetings and capture detailed notes and linked tasks"
+  default_prompt: "Use $flowplan-meeting to turn this material into detailed Meeting Notes and preview any follow-ups."

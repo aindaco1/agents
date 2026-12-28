@@ -42,6 +42,8 @@ def test_repo_portable_skills_are_cross_compatible():
         "dustwave-equipment-intake",
         "dustwave-flowplan-equipment-intake",
         "flowplan-business-card",
+        "flowplan-daily-brief",
+        "flowplan-meeting",
         "flowplan-opportunity",
         "flowplan-workspace",
         "notion-migrate",

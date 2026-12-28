@@ -8,7 +8,7 @@ Hermes and Codex. Runtime memory, credentials, sessions, and databases remain lo
 For every Flowplan task, including links, agents, migrations and scripts, first
 load [flowplan-workspace](.agents/skills/flowplan-workspace/SKILL.md). Follow its
 private guide and access rules once per task. Use the local installation on the
-owner’s Mac. Elsewhere use the private **Flowplan Intake** Codex Cloud environment
+owner’s Mac. Elsewhere use the private **Flowplan Intake Lite** Codex Cloud environment
 with this checkout. If in the wrong environment, explain how to select it before
 any live access. Never substitute another account, service or token.
 

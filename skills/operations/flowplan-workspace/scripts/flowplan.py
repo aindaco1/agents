@@ -4,7 +4,9 @@ import base64
 import hashlib
 import json
 import os
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import re
 import sys
 import urllib.error
@@ -16,8 +18,8 @@ ON_MAC = sys.platform == "darwin"
 CONFIG = Path.home() / ".config/dustwave/flowplan-workspace"
 
 
-RECORDS = {"contact": "fpb_", "opportunity": "fpl_"}
-ROUTES = {"intake": ("equipment", "fpe_"), "mcp": ("wiki", "fpw_"),
+RECORDS = {"contact": "fpb_", "opportunity": "fpl_", "meeting": "fpm_"}
+ROUTES = {"intake/brief": ("brief", "fpr_"), "intake": ("equipment", "fpe_"), "mcp": ("wiki", "fpw_"),
           **{"intake/" + name: (name, prefix) for name, prefix in RECORDS.items()}}
 
 
@@ -34,7 +36,7 @@ def credential(purpose, prefix):
         if purpose == "wiki":
             raise ValueError("Live wiki access is available only on the Mac")
         if os.environ.get("FLOWPLAN_ENVIRONMENT") != "Flowplan Intake":
-            raise ValueError("Select Work in > Cloud > Flowplan Intake for live access")
+            raise ValueError("Select Work in > Cloud > Flowplan Intake Lite for live access")
         proxy = os.environ.get(key + "_NETWORK_SECRET", "")
         if not re.fullmatch(r"[!-~]{1,1024}", proxy) or re.match(r"fp[a-z]?_", proxy):
             raise ValueError("Expected a network secret placeholder for " + purpose)
@@ -140,8 +142,14 @@ def capture(kind, path=None, apply=None):
     if len(raw) > 32000:
         raise ValueError("Record exceeds 32000 bytes")
     data = json.loads(raw.decode("utf-8"))
-    if not isinstance(data, dict) or set(data) - {"fields", "details"} or not isinstance(data.get("fields"), dict):
+    allowed = {"fields"} if kind == "meeting" else {"fields", "details"}
+    if not isinstance(data, dict) or set(data) - allowed or not isinstance(data.get("fields"), dict):
         raise ValueError("Supply fields and details only. Never include an apply key in the input.")
+    if kind == "meeting":
+        try:
+            date.fromisoformat(data["fields"]["date"])
+        except (KeyError, ValueError, TypeError):
+            raise ValueError("What date did the meeting take place? Use YYYY-MM-DD.") from None
     if apply is not None:
         if not re.fullmatch("[0-9a-f]{64}", apply):
             raise ValueError("Use the hash returned by the preview")
@@ -154,7 +162,85 @@ def capture(kind, path=None, apply=None):
                               not re.fullmatch(r"https://flowplan\.dustwave\.xyz/#page=[0-9a-f-]{36}&row=[0-9a-f-]{36}",
                                                result.get("url") or "")):
         raise ValueError("Unverified save. Inspect the target before retrying.")
+    if kind == "meeting" and apply is not None:
+        tasks = result.get("tasks")
+        expected = sum(a.get("task") is True for a in data["fields"].get("actions", []))
+        if (result.get("action") != "create" or not isinstance(tasks, list) or len(set(tasks)) != expected
+                or len(tasks) != expected or any(not re.fullmatch(
+                    r"https://flowplan\.dustwave\.xyz/#page=[0-9a-f-]{36}&row=[0-9a-f-]{36}", link) for link in tasks)):
+            raise ValueError("Unverified linked tasks. Inspect the meeting before retrying.")
     return result
+
+
+def brief(on=None, days=7, project=None, full=False):
+    """Use Denver calendar days, even when the runtime is in UTC."""
+    zone = ZoneInfo("America/Denver")
+    today = date.fromisoformat(on) if on else datetime.now(zone).date()
+    if not 0 <= days <= 90:
+        raise ValueError("Use a horizon of 0 to 90 days")
+    end = today + timedelta(days=days)
+    data = call("intake/brief")
+    projects = {r["id"]: r["name"] for r in data["projects"]}
+    if project and project not in projects:
+        raise ValueError("Choose an exact project ID from meeting choices")
+
+    def day(value):
+        if not value:
+            return None
+        if len(value) == 10:
+            return date.fromisoformat(value)
+        instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return (instant.astimezone(zone) if instant.tzinfo else instant).date()
+
+    def item(key, r):
+        link = BASE[:-4] + "#page=" + data["databases"][key] + "&row=" + r["id"]
+        out = {**r, "url": link}
+        if "projects" in out:
+            out["projects"] = [projects[i] for i in out["projects"]]
+        return out
+
+    groups = {}
+    def collect(name, key, rows, limit):
+        groups[name] = {"count": len(rows), "items": [item(key, r) for r in (rows if full else rows[:limit])]}
+
+    tasks = [r for r in data["tasks"] if not project or project in r["projects"]]
+    def deadline(r):
+        return day(r.get("end") or r.get("date"))
+
+    def urgency(r):
+        rank = next((i for i, text in enumerate(("ultra", "high", "medium", "low"))
+                     if text in (r.get("priority") or "").casefold()), 4)
+        return rank, r["owner"] != "me", r["name"]
+
+    active = [r for r in tasks if r["owner"] != "other"]
+    dated = [r for r in active if deadline(r)]
+    collect("due_today", "tasks", sorted([r for r in dated if deadline(r) == today], key=urgency), 12)
+    collect("overdue", "tasks", sorted([r for r in dated if deadline(r) < today],
+                                      key=lambda r: (-deadline(r).toordinal(), urgency(r))), 10)
+    collect("next", "tasks", sorted([r for r in dated if deadline(r) > today and
+            (day(r.get("date")) or deadline(r)) <= end], key=lambda r: (deadline(r), urgency(r))), 12)
+    collect("undated", "tasks", sorted([r for r in active if not deadline(r)], key=urgency), 10)
+    collect("others", "tasks", sorted([r for r in tasks if r["owner"] == "other" and
+            (not deadline(r) or deadline(r) <= end)], key=lambda r: (deadline(r) or date.max, urgency(r))), 6)
+    meetings = [r for r in data["meetings"] if (not project or project in r["projects"]) and day(r.get("date"))]
+    collect("upcoming_notes", "meetings", sorted([r for r in meetings if today <= day(r["date"]) <= end],
+                                                key=lambda r: r["date"]), 8)
+    collect("recent_notes", "meetings", sorted([r for r in meetings if day(r["date"]) < today],
+                                              key=lambda r: r["date"], reverse=True), 5)
+    collect("projects", "projects", [r for r in data["projects"] if r["id"] == project or
+            (not project and deadline(r) and today <= deadline(r) <= end)], 10)
+    if not project:
+        calls = []
+        for r in data["opportunities"]:
+            due = day(r.get("due") or r.get("closes"))
+            opens = day(r.get("opens"))
+            if due and due < today:
+                continue
+            if (due and due <= end) or (opens and today <= opens <= end):
+                calls.append({**r, "next_change": min(d for d in (opens, due) if d and d >= today).isoformat()})
+        collect("opportunities", "opportunities", sorted(calls, key=lambda r: r["next_change"]), 12)
+    return {"day": today.isoformat(), "through": end.isoformat(), "zone": zone.key,
+            "open_tasks_scanned": len(tasks), **groups}
 
 
 def main():
@@ -171,12 +257,25 @@ def main():
     write = sub.add_parser("intake")
     write.add_argument("file", type=Path)
     write.add_argument("--apply")
+    daily = sub.add_parser("brief", help="Read open work, meeting headers and deadlines")
+    daily.add_argument("--date")
+    daily.add_argument("--days", type=int, default=7)
+    daily.add_argument("--project", type=UUID)
+    daily.add_argument("--all", action="store_true", help="Remove display caps within the selected horizon")
     for kind in RECORDS:
         record = sub.add_parser(kind, help="List choices or preview and verify one record")
         record.add_argument("file", type=Path, nargs="?", help="Private JSON file or - for standard input")
         record.add_argument("--apply", metavar="PREVIEW_HASH")
+        if kind == "meeting":
+            record.add_argument("--read", type=UUID, help="Read an existing note by ID")
     args = parser.parse_args()
-    if args.action in RECORDS:
+    if args.action == "brief":
+        result = brief(args.date, args.days, str(args.project) if args.project else None, args.all)
+    elif args.action == "meeting" and args.read:
+        if args.file or args.apply:
+            parser.error("Read a note separately from previewing or saving a new one")
+        result = call("intake/meeting", {"read": str(args.read)})
+    elif args.action in RECORDS:
         result = capture(args.action, args.file, args.apply)
     elif args.action == "intake":
         result = intake(args.file, args.apply)

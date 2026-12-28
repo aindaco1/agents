@@ -221,7 +221,7 @@ def test_cloud_credentials_fail_closed(cloud, tmp_path, monkeypatch):
         client.credential(*client.ROUTES["mcp"])
 
 
-@pytest.mark.parametrize("route", ["intake", "intake/contact", "intake/opportunity"])
+@pytest.mark.parametrize("route", ["intake", "intake/contact", "intake/opportunity", "intake/meeting", "intake/brief"])
 def test_environment_routing(tmp_path, monkeypatch, route):
     purpose, prefix = client.ROUTES[route]
     monkeypatch.setattr(client, "CONFIG", tmp_path)
@@ -239,3 +239,75 @@ def test_environment_routing(tmp_path, monkeypatch, route):
     monkeypatch.setenv("FLOWPLAN_ENVIRONMENT", "another environment")
     with pytest.raises(ValueError, match="Select"):
         client.credential(purpose, prefix)
+
+
+def test_brief_inclusive_denver_ranges_and_context(monkeypatch):
+    p, other = str(uuid4()), str(uuid4())
+    task = dict(id=str(uuid4()), projects=[p], owner="me")
+    rows = {
+        "databases": {k: str(uuid4()) for k in ("tasks", "projects", "meetings", "opportunities")},
+        "projects": [{"id": p, "name": "Film"}, {"id": other, "name": "Other"}],
+        "tasks": [dict(task, name="Midnight", date="2027-03-15T05:30:00Z"),
+                  dict(task, name="Ongoing", date="2027-03-12", end="2027-03-16"),
+                  dict(task, name="Overdue", date="2027-03-13"),
+                  dict(task, name="Hand-off", owner="other", date="2027-03-14"),
+                  dict(task, name="Next morning", date="2027-03-15T06:00:00Z"),
+                  *[dict(task, name=str(i), owner="unassigned", projects=[other]) for i in range(13)]],
+        "meetings": [dict(task, name="First", date="2027-03-12"), dict(task, name="Next", date="2027-03-15")],
+        "opportunities": [dict(id=p, name="Opening", opens="2027-03-16", closes="2027-05-01"),
+                          dict(id=other, name="Ended", due="2027-03-10")],
+    }
+
+    def call(path):
+        assert path == "intake/brief"
+        return rows
+
+    monkeypatch.setattr(client, "call", call)
+    result = client.brief("2027-03-14", 2)
+    assert result["open_tasks_scanned"] == 18
+    assert result["undated"]["count"] == 13 and len(result["undated"]["items"]) == 10
+    assert result["due_today"]["items"][0]["name"] == "Midnight"
+    assert result["due_today"]["items"][0]["url"].startswith("https://flowplan.dustwave.xyz/#page=")
+    assert result["overdue"]["items"][0]["name"] == "Overdue"
+    assert [r["name"] for r in result["next"]["items"]] == ["Next morning", "Ongoing"]
+    assert result["others"]["count"] == 1
+    assert result["recent_notes"]["count"] == result["upcoming_notes"]["count"] == 1
+    assert [r["name"] for r in result["opportunities"]["items"]] == ["Opening"]
+    assert len(client.brief("2027-03-14", full=True)["undated"]["items"]) == 13
+    scoped = client.brief("2027-03-14", project=p)
+    assert scoped["undated"]["count"] == 0 and "opportunities" not in scoped
+    with pytest.raises(ValueError, match="exact project"):
+        client.brief(project="name")
+
+
+def test_meeting_requires_date_and_explicit_apply(tmp_path, monkeypatch):
+    file = tmp_path / "note"
+    file.touch(mode=0o600)
+    requests = []
+    url = "https://flowplan.dustwave.xyz/#page=" + str(uuid4()) + "&row=" + str(uuid4())
+
+    def call(path, data):
+        assert path == "intake/meeting"
+        requests.append(data)
+        if "apply" in data:
+            return {"action": "create", "verified": True, "url": url, "tasks": []}
+        return {"action": "create", "plan_hash": "b" * 64}
+
+    monkeypatch.setattr(client, "call", call)
+    for fields in ({}, {"date": "tomorrow"}, {"date": "2027-02-29"}):
+        file.write_text(json.dumps({"fields": fields}))
+        with pytest.raises(ValueError, match="What date"):
+            client.capture("meeting", file)
+    file.write_text(json.dumps({"fields": {}, "apply": "b" * 64}))
+    with pytest.raises(ValueError, match="apply"):
+        client.capture("meeting", file)
+    assert not requests
+    note = {"fields": {"name": "Sync", "date": "2027-01-01", "summary": "Reviewed schedule"}}
+    file.write_text(json.dumps(note))
+    fingerprint = client.capture("meeting", file)["plan_hash"]
+    assert "apply" not in requests[-1]
+    assert client.capture("meeting", file, fingerprint)["url"] == url
+    note["fields"]["actions"] = [{"title": "Follow-up", "task": True}]
+    file.write_text(json.dumps(note))
+    with pytest.raises(ValueError, match="linked tasks"):
+        client.capture("meeting", file, fingerprint)
