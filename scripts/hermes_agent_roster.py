@@ -149,6 +149,10 @@ def entry_search_text(entry: dict[str, Any]) -> str:
 
 def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> list[dict[str, Any]]:
     plain_prompt = " ".join(re.findall(r"[a-z0-9]+", prompt.lower()))
+    # Keep "launch" and other meaningful words omitted by the token scorer.
+    phrase_text = " " + " ".join(
+        word for word in plain_prompt.split() if word not in {"a", "an", "the", "our", "s"}
+    ) + " "
     subject, open_design_mentions = re.subn(r"\bopen ?design(?: studio)?\b", "design", plain_prompt)
     # Prefer the linked specialists for an invocation or a UI brief. A mention
     # of customer delight in marketing copy does not request interface work.
@@ -204,6 +208,15 @@ def route_prompt(prompt: str, entries: list[dict[str, Any]], top_n: int = 3) -> 
         if wants_user_delight and "user-delight" in (entry.get("hermes_skills") or []):
             score += 8
             matched.append("user-delight")
+
+        # A deliverable (email sequence) outweighs its topic (product launch).
+        # Count only the strongest cue, even when multiple phrases overlap.
+        for field, weight in (("routing_phrases", 16), ("routing_topics", 4)):
+            phrase = next((p for p in entry.get(field, []) if f" {p} " in phrase_text), None)
+            if phrase:
+                score += weight
+                matched.append(f"phrase:{phrase}")
+                break
 
         # An explicitly requested perspective routes to its existing specialist.
         # Merely mentioning a buyer or reviewer in the work is a different task.

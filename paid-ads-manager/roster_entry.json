@@ -14,7 +14,8 @@
     "growth-marketer",
     "email-marketer",
     "product-marketing-manager",
-    "sales-development-rep"
+    "sales-development-rep",
+    "competitive-intelligence-analyst"
   ],
   "pros": [
     "Structured creative testing that finds winners systematically",
@@ -91,6 +92,10 @@
       {
         "role_id": "sales-development-rep",
         "when": "Collaborate or hand off when the work crosses into this adjacent specialty."
+      },
+      {
+        "role_id": "competitive-intelligence-analyst",
+        "when": "Request a public competitor ad comparison when the creative evidence is missing."
       }
     ],
     "escalate_to_human_when": [
@@ -124,5 +129,14 @@
       "local",
       "premium"
     ]
-  }
+  },
+  "routing_phrases": [
+    "paid ad performance",
+    "paid ads audit",
+    "ad account audit"
+  ],
+  "hermes_skills": [
+    "campaign-brief",
+    "competitor-ad-review"
+  ]
 }

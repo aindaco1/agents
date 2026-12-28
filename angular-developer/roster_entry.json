@@ -11,10 +11,10 @@
   "difficulty_tier": "advanced",
   "solo_or_team": "both",
   "pairs_well_with": [
-    "ui-ux-designer",
+    "ui-ux-engineer",
     "devops-engineer",
     "django-fastapi-specialist",
-    "full-stack-developer"
+    "full-stack-engineer"
   ],
   "pros": [
     "Expert in enterprise-scale Angular with Nx monorepos",

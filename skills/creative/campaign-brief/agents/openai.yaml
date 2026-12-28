@@ -1,0 +1,4 @@
+interface:
+  display_name: "Campaign Brief"
+  short_description: "Plan a launch and check the drafts against one offer"
+  default_prompt: "Use $campaign-brief to coordinate my launch across channels. Show who owns each piece and what needs checking before release."

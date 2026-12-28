@@ -133,5 +133,8 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "hermes_skills": [
+    "campaign-brief"
+  ]
 }

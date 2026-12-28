@@ -15,7 +15,9 @@
     "research-analyst",
     "patent-analyst",
     "infographic-designer",
-    "vomit-draft-essay-co-writer"
+    "vomit-draft-essay-co-writer",
+    "paid-ads-manager",
+    "product-marketing-manager"
   ],
   "pros": [
     "Reads strategic direction from hiring patterns, filings, and product changes",
@@ -97,6 +99,14 @@
       {
         "role_id": "infographic-designer",
         "when": "Hand off to visual-designer or infographic-designer when competitive deliverables need polished visual design."
+      },
+      {
+        "role_id": "paid-ads-manager",
+        "when": "Return public ad observations and unknowns for an original paid test."
+      },
+      {
+        "role_id": "product-marketing-manager",
+        "when": "Assess whether a documented competitive difference changes our positioning."
       }
     ],
     "escalate_to_human_when": [
@@ -133,10 +143,20 @@
     ]
   },
   "hermes_skills": [
-    "reviewer-panel"
+    "reviewer-panel",
+    "competitor-ad-review"
   ],
   "reviewer_aliases": [
     "incumbent-adversary",
     "incumbent competitor"
+  ],
+  "routing_phrases": [
+    "competitor ad",
+    "competitor ads",
+    "competitors ad",
+    "competitors ads",
+    "competitive ads",
+    "rival ads",
+    "rivals ads"
   ]
 }

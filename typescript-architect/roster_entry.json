@@ -78,7 +78,7 @@
     "delegate_to": [
       {
         "role_id": "frontend-developer",
-        "when": "She doesn't do runtime implementation beyond type-related concerns. She'll design the types; the implementation goes to the relevant specialist (Frontend Developer, Backend Architect, etc.)."
+        "when": "Implement component architecture and client behavior after the TypeScript contracts are defined."
       },
       {
         "role_id": "backend-architect",
@@ -91,10 +91,6 @@
       {
         "role_id": "python-pro",
         "when": "She hands off to the Python Pro or other language specialists when the project isn't TypeScript."
-      },
-      {
-        "role_id": "frontend-developer",
-        "when": "She hands off to the Frontend Developer for component architecture and UI implementation."
       },
       {
         "role_id": "full-stack-engineer",

@@ -14,7 +14,7 @@
     "editor",
     "research-analyst",
     "fact-checker",
-    "brand-strategist",
+    "product-marketing-manager",
     "batty-replic-humanization-editor"
   ],
   "pros": [
@@ -91,7 +91,7 @@
         "when": "Hand off when the essay makes factual claims that must be validated before publishing."
       },
       {
-        "role_id": "brand-strategist",
+        "role_id": "product-marketing-manager",
         "when": "Hand off when the essay is meant to function as positioning, messaging, or thought-leadership."
       },
       {

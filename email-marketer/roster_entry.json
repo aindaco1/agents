@@ -14,7 +14,8 @@
     "growth-marketer",
     "paid-ads-manager",
     "product-marketing-manager",
-    "account-manager"
+    "account-manager",
+    "marketing-generalist"
   ],
   "pros": [
     "Lifecycle automation that scales impact without scaling effort",
@@ -82,7 +83,7 @@
       },
       {
         "role_id": "paid-ads-manager",
-        "when": "You hand off to the paid-ads-manager for retargeting and cross-channel campaign coordination."
+        "when": "Plan retargeting when approved audiences and measurement support it."
       },
       {
         "role_id": "product-marketing-manager",
@@ -91,6 +92,10 @@
       {
         "role_id": "account-manager",
         "when": "Collaborate or hand off when the work crosses into this adjacent specialty."
+      },
+      {
+        "role_id": "marketing-generalist",
+        "when": "Return email drafts and unresolved offer conflicts to the owner of a multichannel brief."
       }
     ],
     "escalate_to_human_when": [
@@ -124,5 +129,20 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "routing_phrases": [
+    "email sequence",
+    "email sequences",
+    "launch email",
+    "email campaign",
+    "email announcing",
+    "announcement email"
+  ],
+  "hermes_skills": [
+    "campaign-brief"
+  ],
+  "routing_topics": [
+    "email about product launch",
+    "email for product launch"
+  ]
 }

@@ -11,10 +11,10 @@
   "difficulty_tier": "intermediate",
   "solo_or_team": "both",
   "pairs_well_with": [
-    "ui-ux-designer",
+    "ui-ux-engineer",
     "frontend-developer",
     "devops-engineer",
-    "full-stack-developer"
+    "full-stack-engineer"
   ],
   "pros": [
     "Deep expertise across the React ecosystem — Next.js, Remix, React Native",

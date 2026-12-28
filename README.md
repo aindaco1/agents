@@ -1,6 +1,6 @@
 # Agents roster
 
-This repository is the canonical authoring source for a roster of specialist agents used by Hermes and mirrored into Codex-compatible skills. The repository currently contains 248 profiles.
+This repository is the canonical authoring source for a roster of specialist agents used by Hermes and mirrored into Codex-compatible skills. The generated [catalog](roster.json) lists the current profiles and count.
 
 ## Source of truth
 
@@ -267,6 +267,21 @@ behind each judgment and the decision that a disagreement changes.
 Use `$wiki-research` or `/wiki-research` to trace a position through an existing
 research wiki, compare a draft with earlier claims, or brief recent reading.
 The Research Analyst owns the [wiki procedure](skills/research/wiki-research/SKILL.md).
+
+### Marketing campaigns and evidence
+
+Try “Plan email and social for our screening. Check every draft against the
+ticket page.” The Marketing Generalist coordinates the [campaign brief](skills/creative/campaign-brief/SKILL.md).
+For a single launch email, start with the Email Marketer.
+
+| Task | Codex | Hermes |
+|---|---|---|
+| Coordinate a campaign and check its assets | `$campaign-brief` | `/campaign-brief` |
+| Count themes in real customer records | `$customer-feedback-audit` | `/customer-feedback-audit` |
+| Compare public ad promises with landing pages | `$competitor-ad-review` | `/competitor-ad-review` |
+
+See the [screening example](skills/creative/campaign-brief/references/screening.md)
+and [source and routing decisions](docs/marketing-roster.md).
 
 ### Buyer panel simulation
 

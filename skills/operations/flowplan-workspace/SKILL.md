@@ -2,7 +2,7 @@
 name: flowplan-workspace
 description: Use when working with Flowplan or opening its links.
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
   author: Dust Wave
   hermes:
     tags: [flowplan, wiki, workspace]
@@ -38,6 +38,7 @@ On the Mac use the connected personal Flowplan MCP tools `wiki_sources` and `wik
 
 ```sh
 python3 scripts/flowplan.py sources
+python3 scripts/flowplan.py check
 python3 scripts/flowplan.py rows projects --limit 10
 python3 scripts/flowplan.py rows meetings --id ROW_UUID
 python3 scripts/flowplan.py rows meetings --after NEXT_UUID
@@ -60,5 +61,7 @@ Read inline photos, screenshots and flyers directly from the message, even when 
 5. Return the record link and what changed or remains uncertain. Remove any temporary input you created. Existing tags and roles are extended. Previous scalar values are appended under Previous details. Unrelated notes, attachments and relationships stay in place.
 
 ## Changes
+
+Use `check` on the Mac to verify the read-only tool list and collection coverage. A null release means the server has not reported its build. On the 0.17 pilot, request `rows meetings --headers --project PROJECT_UUID --from YYYY-MM-DD --to YYYY-MM-DD` and fetch only selected IDs. Follow every `next` even on short pages. For oversized records, use the ID with `--version N --part body` (or `metadata` when omitted) and follow `--offset` using the returned `nextOffset` until null. Restart on a version conflict. An omitted body is never proof of an empty note.
 
 The wiki tools are read-only. For inventory use `dustwave-flowplan-equipment-intake` with FLOWPLAN_EQUIPMENT_NETWORK_SECRET in Cloud. For authorized changes elsewhere, use the signed-in Flowplan UI or an already approved purpose-specific adapter. Show the destination, current value, proposed value and effect on related views or people. Recheck the identity and current value before editing. Verify by reopening the target. Do not enable broader access, schedules, email or public sharing to complete an edit.

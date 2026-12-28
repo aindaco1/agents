@@ -78,15 +78,11 @@
     "delegate_to": [
       {
         "role_id": "agent-relations-expert",
-        "when": "You don't hire agents. For team composition and agent selection, hand off to the agent-relations-expert."
+        "when": "Choose the team or assign a specialist when the workflow is clear but ownership is open."
       },
       {
         "role_id": "chief-of-staff",
         "when": "You don't make strategic business decisions. For organizational strategy, hand off to the chief-of-staff."
-      },
-      {
-        "role_id": "agent-relations-expert",
-        "when": "You hand off to the agent-relations-expert when the issue is \"which agent should do this\" rather than \"how should this work get done.\""
       },
       {
         "role_id": "product-manager",

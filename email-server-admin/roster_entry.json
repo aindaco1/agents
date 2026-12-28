@@ -11,8 +11,8 @@
   "difficulty_tier": "intermediate",
   "solo_or_team": "solo",
   "pairs_well_with": [
-    "dns-admin",
-    "security-engineer",
+    "network-engineer",
+    "security-auditor",
     "privacy-security-advisor",
     "devops-engineer"
   ],

@@ -69,6 +69,28 @@ def call(path, payload=None):
         raise ValueError(f"Flowplan HTTP {exc.code}. Check scope and current version.") from None
 
 
+def check_wiki():
+    """Probe only the scoped Mac connection, without listing any records."""
+    def rpc(method, params):
+        result = call("mcp", {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+        if "error" in result:
+            raise ValueError("Flowplan handshake failed")
+        return result["result"]
+
+    server = rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                                "clientInfo": {"name": "flowplan-workspace", "version": "1"}})["serverInfo"]
+    tools = sorted(t["name"] for t in rpc("tools/list", {})["tools"])
+    if server["name"] != "flowplan" or tools != ["wiki_rows", "wiki_sources"]:
+        raise ValueError("Unexpected server or tools for the wiki credential")
+    sources = wiki()
+    if not isinstance(sources, list) or not all(isinstance(key, str) for key in sources):
+        raise ValueError("Invalid collection list")
+    return {"workspace": "Dust Wave", "endpoint": BASE + "mcp", "tools": tools,
+            "release": None if server["version"] == "dev" else server["version"],
+            "collections": sorted(sources), "full_task_access": False,
+            "checked_at": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds")}
+
+
 def wiki(source=None, **filters):
     args = {} if not source else dict(source=source, **{k: v for k, v in filters.items() if v is not None})
     result = call("mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
@@ -175,6 +197,8 @@ def capture(kind, path=None, apply=None):
         allowed.add("guidelines")
     if not isinstance(data, dict) or set(data) - allowed or not isinstance(data.get("fields"), dict):
         raise ValueError("Supply fields and details, plus optional opportunity guidelines. Never include an apply key.")
+    if kind == "opportunity" and "closes" in data["fields"]:
+        raise ValueError("Application open takes one date. Omit fields.closes and use fields.dueDate for the deadline.")
     if "guidelines" in data:
         check_guidelines(data["guidelines"], apply)
     if kind == "meeting":
@@ -288,10 +312,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("guide", help="Read the private workspace guide once for this task")
+    sub.add_parser("check", help="Verify the Mac wiki connection without reading records")
     sub.add_parser("sources")
     read = sub.add_parser("rows")
     read.add_argument("source")
     read.add_argument("--limit", type=int, default=10, choices=range(1, 51))
+    read.add_argument("--headers", action="store_true")
+    read.add_argument("--title")
+    read.add_argument("--project")
+    read.add_argument("--from", dest="since")
+    read.add_argument("--to")
+    read.add_argument("--part", choices=["body", "metadata"])
+    read.add_argument("--offset", type=int)
+    read.add_argument("--version", type=int)
     group = read.add_mutually_exclusive_group()
     group.add_argument("--after")
     group.add_argument("--id")
@@ -338,8 +371,14 @@ def main():
         result = call("intake")
         result["records"] = [r for r in result["records"] if args.term.casefold() in
                              ((r.get("name") or "") + " " + r["id"]).casefold()]
+    elif args.action == "check":
+        result = check_wiki()
     elif args.action == "rows":
-        result = wiki(args.source, limit=args.limit, after=args.after, id=args.id)
+        if args.part and (not args.id or args.version is None or args.headers):
+            parser.error("A part requires --id and --version without --headers")
+        result = wiki(args.source, limit=args.limit, after=args.after, id=args.id,
+                      projection="headers" if args.headers else None, title=args.title, project=args.project,
+                      part=args.part, offset=args.offset, version=args.version, **{"from": args.since, "to": args.to})
     else:
         result = wiki()
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -134,5 +134,15 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "routing_phrases": [
+    "short form video campaign",
+    "short video for social",
+    "short form video strategy",
+    "social video script",
+    "plan reel"
+  ],
+  "hermes_skills": [
+    "campaign-brief"
+  ]
 }

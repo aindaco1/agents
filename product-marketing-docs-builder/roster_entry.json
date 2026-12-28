@@ -13,7 +13,7 @@
   "pairs_well_with": [
     "documentation-engineer",
     "technical-writer",
-    "frontend-engineer",
+    "frontend-developer",
     "seo-specialist",
     "accessibility-specialist"
   ],
@@ -87,7 +87,7 @@
         "when": "Use for docs clarity, examples, tutorials, troubleshooting, and developer onboarding flows."
       },
       {
-        "role_id": "frontend-engineer",
+        "role_id": "frontend-developer",
         "when": "Use for complex responsive layout, CSS architecture, interactive demos, and visual implementation issues."
       },
       {

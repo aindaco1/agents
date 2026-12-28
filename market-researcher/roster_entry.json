@@ -15,7 +15,9 @@
     "competitive-intelligence-analyst",
     "data-researcher",
     "research-analyst",
-    "vomit-draft-essay-co-writer"
+    "vomit-draft-essay-co-writer",
+    "product-manager",
+    "product-marketing-manager"
   ],
   "pros": [
     "Rigorous methodology that produces trustworthy market sizing and segmentation",
@@ -94,6 +96,14 @@
       {
         "role_id": "research-analyst",
         "when": "Hand off to research-analyst for general research topics outside market/customer scope."
+      },
+      {
+        "role_id": "product-manager",
+        "when": "Route evidence of a product gap with its affected segment and counterexamples for a roadmap decision."
+      },
+      {
+        "role_id": "product-marketing-manager",
+        "when": "Return a verified messaging gap with the supporting customer evidence and limits on reuse."
       }
     ],
     "escalate_to_human_when": [
@@ -116,7 +126,8 @@
   ],
   "hermes_skills": [
     "buyer-panel-simulation",
-    "reviewer-panel"
+    "reviewer-panel",
+    "customer-feedback-audit"
   ],
   "default_temperature": 0.35,
   "model_behavior_hints": {
@@ -137,5 +148,18 @@
     "enterprise-buyer",
     "target-consumer",
     "target audience member"
+  ],
+  "routing_phrases": [
+    "customer feedback audit",
+    "audit customer feedback",
+    "analyze customer feedback",
+    "summarize customer feedback",
+    "customer feedback analysis",
+    "customer signals",
+    "voice of customer",
+    "support tickets and customer reviews"
+  ],
+  "routing_topics": [
+    "customer feedback"
   ]
 }

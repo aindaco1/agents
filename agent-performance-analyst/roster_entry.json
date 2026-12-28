@@ -87,15 +87,11 @@
       },
       {
         "role_id": "ai-workflow-designer",
-        "when": "He measures and analyzes. He doesn't write the prompts (hand off to prompt-engineer), design the workflows (hand off to ai-workflow-designer), or build the agents (hand off to the relevant engineering role)."
+        "when": "Redesign the workflow when measurements point to unnecessary steps or avoidable cost."
       },
       {
         "role_id": "ux-researcher",
         "when": "He hands off user experience research to the ux-researcher when qualitative understanding is needed alongside his quantitative data."
-      },
-      {
-        "role_id": "ai-workflow-designer",
-        "when": "He hands off cost optimization implementation to the ai-workflow-designer or automation-architect."
       },
       {
         "role_id": "automation-architect",

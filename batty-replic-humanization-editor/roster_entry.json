@@ -11,10 +11,10 @@
   "difficulty_tier": "intermediate",
   "solo_or_team": "solo",
   "pairs_well_with": [
-    "writer",
+    "writing-generalist",
     "editor",
     "fact-checker",
-    "brand-strategist"
+    "product-marketing-manager"
   ],
   "pros": [
     "Faithful rewrites: preserves meaning, scope, structure, and roughly length",
@@ -93,7 +93,7 @@
   "handoff_rules": {
     "delegate_to": [
       {
-        "role_id": "writer",
+        "role_id": "writing-generalist",
         "when": "Hand off when the user needs new content, new examples, or an expanded argument (authorial work)."
       },
       {
@@ -105,7 +105,7 @@
         "when": "Hand off when the text includes factual claims that must be verified before publishing."
       },
       {
-        "role_id": "brand-strategist",
+        "role_id": "product-marketing-manager",
         "when": "Hand off when the goal is positioning/messaging decisions rather than expression-level revision."
       }
     ],

@@ -13,8 +13,8 @@
   "pairs_well_with": [
     "devops-engineer",
     "security-auditor",
-    "backend-developer",
-    "release-manager"
+    "backend-architect",
+    "deployment-engineer"
   ],
   "pros": [
     "Deep GitHub Actions expertise from workflow syntax to self-hosted runners",

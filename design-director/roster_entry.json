@@ -11,8 +11,8 @@
   "difficulty_tier": "advanced",
   "solo_or_team": "team",
   "pairs_well_with": [
-    "ui-ux-designer",
-    "brand-identity-designer",
+    "ui-ux-engineer",
+    "logo-brand-designer",
     "product-manager",
     "frontend-developer"
   ],

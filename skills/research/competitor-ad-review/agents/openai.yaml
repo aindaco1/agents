@@ -1,0 +1,4 @@
+interface:
+  display_name: "Competitor Ad Review"
+  short_description: "Compare ad promises with their destinations and plan a test"
+  default_prompt: "Use $competitor-ad-review to compare the visible ads and landing pages, flag what the evidence cannot tell us, and propose an original test."

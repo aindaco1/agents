@@ -14,7 +14,7 @@
     "security-auditor",
     "test-automation-engineer",
     "performance-engineer",
-    "backend-developer"
+    "backend-architect"
   ],
   "pros": [
     "Catches subtle bugs — race conditions, null refs, resource leaks — that automated tools miss",

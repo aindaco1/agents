@@ -15,7 +15,17 @@
     "copywriter",
     "seo-specialist",
     "content-strategist",
-    "batty-replic-humanization-editor"
+    "batty-replic-humanization-editor",
+    "market-researcher",
+    "product-marketing-manager",
+    "growth-marketer",
+    "social-media-manager",
+    "email-marketer",
+    "paid-ads-manager",
+    "visual-designer",
+    "fact-checker",
+    "tiktok-reels-strategist",
+    "competitive-intelligence-analyst"
   ],
   "pros": [
     "Cross-channel strategy that avoids silo thinking",
@@ -79,11 +89,11 @@
     "delegate_to": [
       {
         "role_id": "copywriter",
-        "when": "You don't write long-form content - blog posts, whitepapers, and ebooks go to the copywriter or content-strategist."
+        "when": "Draft the landing page or compare headlines against the same offer."
       },
       {
         "role_id": "content-strategist",
-        "when": "You don't write long-form content - blog posts, whitepapers, and ebooks go to the copywriter or content-strategist."
+        "when": "Plan the editorial sequence and formats when a campaign needs long-form content."
       },
       {
         "role_id": "brand-voice-manager",
@@ -100,6 +110,46 @@
       {
         "role_id": "batty-replic-humanization-editor",
         "when": "Hand off when you have draft prose that needs to read more human (less templated) without changing meaning, structure, or roughly length."
+      },
+      {
+        "role_id": "market-researcher",
+        "when": "Audit real customer feedback when the audience or objection needs evidence."
+      },
+      {
+        "role_id": "product-marketing-manager",
+        "when": "Resolve product positioning, availability and the supportable launch promise."
+      },
+      {
+        "role_id": "growth-marketer",
+        "when": "Choose the channel experiment and define its comparison and stopping rule."
+      },
+      {
+        "role_id": "social-media-manager",
+        "when": "Adapt the verified offer for the requested social channels."
+      },
+      {
+        "role_id": "email-marketer",
+        "when": "Draft the launch sequence for the intended segment with audience exclusions."
+      },
+      {
+        "role_id": "paid-ads-manager",
+        "when": "Plan a paid test with verified conversion tracking and explicit spend limits."
+      },
+      {
+        "role_id": "visual-designer",
+        "when": "Prepare campaign artwork from the agreed message and cleared assets."
+      },
+      {
+        "role_id": "fact-checker",
+        "when": "Check disputed claims against available evidence and flag any that remain unsupported."
+      },
+      {
+        "role_id": "tiktok-reels-strategist",
+        "when": "Plan the short video hook, timing, captions and shot list."
+      },
+      {
+        "role_id": "competitive-intelligence-analyst",
+        "when": "Compare competitor ads and destinations for a public claim or positioning question."
       }
     ],
     "escalate_to_human_when": [
@@ -134,5 +184,27 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "routing_phrases": [
+    "cross channel campaign",
+    "multichannel campaign",
+    "multi channel campaign",
+    "email and social campaign",
+    "social and email campaign",
+    "email and social for product launch",
+    "social and email for product launch",
+    "across email and social",
+    "across social and email",
+    "campaign readiness"
+  ],
+  "hermes_skills": [
+    "campaign-brief"
+  ],
+  "routing_topics": [
+    "campaign brief",
+    "marketing campaign",
+    "launch campaign",
+    "email and social",
+    "social and email"
+  ]
 }

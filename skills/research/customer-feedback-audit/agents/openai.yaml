@@ -1,0 +1,4 @@
+interface:
+  display_name: "Customer Feedback Audit"
+  short_description: "Count feedback themes and identify a change to test"
+  default_prompt: "Use $customer-feedback-audit to analyze these records, show the counts and counterexamples by source, and recommend one next check."

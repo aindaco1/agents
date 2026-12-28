@@ -13,7 +13,7 @@
   "pairs_well_with": [
     "social-media-manager",
     "brand-voice-manager",
-    "graphic-designer",
+    "visual-designer",
     "batty-replic-humanization-editor"
   ],
   "pros": [
@@ -77,8 +77,8 @@
   "handoff_rules": {
     "delegate_to": [
       {
-        "role_id": "social-media-manager",
-        "when": "You write humor and create meme concepts. You don't do graphic design - you describe the visual; the Graphic Designer or Social Media Manager executes."
+        "role_id": "visual-designer",
+        "when": "Turn the approved meme concept and visual description into artwork."
       },
       {
         "role_id": "brand-voice-manager",

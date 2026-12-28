@@ -11,9 +11,9 @@
   "difficulty_tier": "intermediate",
   "solo_or_team": "solo",
   "pairs_well_with": [
-    "database-admin",
+    "database-administrator",
     "devops-engineer",
-    "security-engineer",
+    "security-auditor",
     "windows-admin"
   ],
   "pros": [

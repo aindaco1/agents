@@ -137,6 +137,15 @@ def test_repo_aggregate_matches_all_canonical_profile_entries():
     assert module.build_expected_roster(current, entries) == current
 
 
+def test_collaboration_links_resolve_to_distinct_other_profiles():
+    entries = load_profile_entries()
+    for owner, entry in entries.items():
+        delegates = entry.get("handoff_rules", {}).get("delegate_to", [])
+        for links in (entry.get("pairs_well_with", []), [d["role_id"] for d in delegates]):
+            assert set(links) <= entries.keys() - {owner}, (owner, links)
+            assert len(set(links)) == len(links), (owner, links)
+
+
 def test_legacy_writing_relationships_are_limited_to_curated_profiles():
     entries = load_profile_entries()
 

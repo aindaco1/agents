@@ -11,7 +11,7 @@
   "difficulty_tier": "advanced",
   "solo_or_team": "both",
   "pairs_well_with": [
-    "backend-developer",
+    "backend-architect",
     "devops-engineer",
     "data-engineer",
     "test-automation-engineer"

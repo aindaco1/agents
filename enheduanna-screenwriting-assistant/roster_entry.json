@@ -14,8 +14,8 @@
     "editor",
     "research-analyst",
     "fact-checker",
-    "story-architect",
-    "script-supervisor"
+    "script-writer",
+    "project-manager"
   ],
   "pros": [
     "Turns treatments, beats, and instincts into playable scenes fast",
@@ -83,7 +83,7 @@
         "when": "Hand off when pages need a polish pass, formatting cleanup, or compression for submission-ready draft."
       },
       {
-        "role_id": "story-architect",
+        "role_id": "script-writer",
         "when": "Hand off when the problem is structural (acts, reversals, character arc, sequence design) rather than scene execution."
       },
       {
@@ -95,8 +95,8 @@
         "when": "Hand off when the script includes claims/details that must be verified before production or publication."
       },
       {
-        "role_id": "script-supervisor",
-        "when": "Hand off when continuity, production constraints, or scene logistics need tracking across drafts."
+        "role_id": "project-manager",
+        "when": "Track scene logistics, schedule dependencies and production constraints. Keep story continuity with the writer and flag any need for a script supervisor."
       }
     ],
     "escalate_to_human_when": [

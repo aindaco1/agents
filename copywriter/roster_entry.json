@@ -138,5 +138,12 @@
       "local",
       "codex"
     ]
-  }
+  },
+  "routing_phrases": [
+    "landing page copy",
+    "campaign headlines"
+  ],
+  "hermes_skills": [
+    "campaign-brief"
+  ]
 }

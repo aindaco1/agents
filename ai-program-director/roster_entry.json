@@ -12,7 +12,7 @@
   "solo_or_team": "team",
   "pairs_well_with": [
     "prompt-engineer",
-    "ml-ops-engineer",
+    "mlops-engineer",
     "data-scientist",
     "product-manager"
   ],

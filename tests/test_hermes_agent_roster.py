@@ -38,6 +38,40 @@ def test_mentioning_reviewer_as_recipient_does_not_select_that_perspective():
     assert "reviewer:enterprise-buyer" not in result["matched_terms"]
 
 
+@pytest.mark.parametrize(("request_text", "owner"), [
+    ("$campaign-brief", "marketing-generalist"),
+    ("Build a cross-channel campaign brief", "marketing-generalist"),
+    ("Coordinate email and social for our product launch", "marketing-generalist"),
+    ("Plan a product launch", "product-marketing-manager"),
+    ("Plan a product launch email sequence", "email-marketer"),
+    ("Use the campaign brief to draft a launch email sequence", "email-marketer"),
+    ("Write a launch email sequence", "email-marketer"),
+    ("Draft an email to my dentist", "email-manager"),
+    ("Compare two campaign headlines", "copywriter"),
+    ("Review campaign headlines as the brand strategist", "product-marketing-manager"),
+    ("Plan a social media calendar", "social-media-manager"),
+    ("Plan a short-form video campaign", "tiktok-reels-strategist"),
+    ("/customer-feedback-audit", "market-researcher"),
+    ("Audit the customer feedback from tickets and churn interviews", "market-researcher"),
+    ("Analyze customer feedback for a new product launch", "market-researcher"),
+    ("$competitor-ad-review", "competitive-intelligence-analyst"),
+    ("Compare a competitor’s ads and landing pages", "competitive-intelligence-analyst"),
+    ("Analyze paid ad performance", "paid-ads-manager"),
+    ("Prioritize this week and delegate the product launch", "chief-of-staff"),
+])
+def test_campaign_routing_by_deliverable(request_text, owner):
+    assert module.route_agents(request_text, top_n=1)[0]["slug"] == owner
+
+
+def test_routing_cues_match_whole_words_and_do_not_stack():
+    entry = {"slug": "example", "routing_phrases": ["competitor ad", "ad review"],
+             "routing_topics": ["review"]}
+    assert module.route_prompt("competitor advice", [entry])[0]["score"] == 0
+    both = module.route_prompt("competitor-ad-review", [entry])[0]
+    assert both["score"] == module.route_prompt("ad review", [entry])[0]["score"]
+    assert both["score"] > module.route_prompt("review", [entry])[0]["score"] > 0
+
+
 @pytest.mark.parametrize(("brief", "owner"), [
     ("Use Open Design to make a reusable visual design system from these references", "visual-designer"),
     ("OpenDesign pitch deck", "presentation-designer"),

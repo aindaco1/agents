@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "description": "Hermes Agent talent pool",
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "total_agents": 249,
   "gender_distribution": {
     "he_him": 102,
@@ -538,10 +538,10 @@
       "difficulty_tier": "advanced",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "devops-engineer",
         "django-fastapi-specialist",
-        "full-stack-developer"
+        "full-stack-engineer"
       ],
       "pros": [
         "Expert in enterprise-scale Angular with Nx monorepos",
@@ -660,7 +660,7 @@
       "solo_or_team": "both",
       "pairs_well_with": [
         "salesforce-admin",
-        "email-marketing-specialist",
+        "email-marketer",
         "content-strategist",
         "data-analyst"
       ],
@@ -788,7 +788,7 @@
         "data-scientist",
         "mlops-engineer",
         "data-engineer",
-        "backend-developer"
+        "backend-architect"
       ],
       "pros": [
         "Model optimization expertise: quantization, pruning, distillation, ONNX/TensorRT",
@@ -2100,8 +2100,8 @@
       "solo_or_team": "team",
       "pairs_well_with": [
         "frontend-developer",
-        "ux-designer",
-        "design-system-manager",
+        "ui-designer",
+        "design-director",
         "accessibility-specialist"
       ],
       "pros": [
@@ -2357,7 +2357,7 @@
         "frontend-developer",
         "stripe-integration-specialist",
         "seo-specialist",
-        "ux-designer"
+        "ui-designer"
       ],
       "pros": [
         "Deep Shopify ecosystem expertise from Liquid to Plus features",
@@ -2483,7 +2483,7 @@
         "tax-planner",
         "hr-generalist",
         "bookkeeper",
-        "privacy-specialist"
+        "privacy-security-advisor"
       ],
       "pros": [
         "Plain-language legal analysis",
@@ -2605,7 +2605,7 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "email-marketing-specialist",
+        "email-marketer",
         "content-strategist",
         "copywriter",
         "batty-replic-humanization-editor"
@@ -3028,7 +3028,7 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "seo-specialist",
         "email-marketer",
         "react-expert"
@@ -3677,7 +3677,7 @@
         "backend-architect",
         "frontend-developer",
         "mobile-developer",
-        "ui-ux-designer"
+        "ui-ux-engineer"
       ],
       "pros": [
         "Can work across every layer of the stack — API, web, mobile, UI — without context-switching friction",
@@ -4206,7 +4206,8 @@
         "sales-strategist",
         "sales-development-rep",
         "vomit-draft-essay-co-writer",
-        "batty-replic-humanization-editor"
+        "batty-replic-humanization-editor",
+        "marketing-generalist"
       ],
       "pros": [
         "Positioning frameworks that define how the market perceives the product",
@@ -4275,7 +4276,7 @@
           },
           {
             "role_id": "growth-marketer",
-            "when": "You hand off to the growth-marketer for campaign execution, channel strategy, and funnel optimization."
+            "when": "Design the channel experiment, funnel measurements and comparison."
           },
           {
             "role_id": "sales-strategist",
@@ -4288,6 +4289,10 @@
           {
             "role_id": "batty-replic-humanization-editor",
             "when": "Hand off when you have draft prose that needs to read more human (less templated) without changing meaning, structure, or roughly length."
+          },
+          {
+            "role_id": "marketing-generalist",
+            "when": "Provide the verified launch promise for coordinating assets across channels."
           }
         ],
         "escalate_to_human_when": [
@@ -4323,10 +4328,21 @@
         ]
       },
       "hermes_skills": [
-        "reviewer-panel"
+        "reviewer-panel",
+        "campaign-brief"
       ],
       "reviewer_aliases": [
         "brand-strategist"
+      ],
+      "routing_phrases": [
+        "product launch plan",
+        "product launch strategy",
+        "launch positioning",
+        "product positioning"
+      ],
+      "routing_topics": [
+        "product launch",
+        "launch announcement"
       ]
     },
     {
@@ -4471,8 +4487,8 @@
       "difficulty_tier": "advanced",
       "solo_or_team": "team",
       "pairs_well_with": [
-        "ui-ux-designer",
-        "brand-identity-designer",
+        "ui-ux-engineer",
+        "logo-brand-designer",
         "product-manager",
         "frontend-developer"
       ],
@@ -4745,8 +4761,8 @@
       "pairs_well_with": [
         "devops-engineer",
         "security-auditor",
-        "backend-developer",
-        "release-manager"
+        "backend-architect",
+        "deployment-engineer"
       ],
       "pros": [
         "Deep GitHub Actions expertise from workflow syntax to self-hosted runners",
@@ -5257,7 +5273,9 @@
         "competitive-intelligence-analyst",
         "data-researcher",
         "research-analyst",
-        "vomit-draft-essay-co-writer"
+        "vomit-draft-essay-co-writer",
+        "product-manager",
+        "product-marketing-manager"
       ],
       "pros": [
         "Rigorous methodology that produces trustworthy market sizing and segmentation",
@@ -5336,6 +5354,14 @@
           {
             "role_id": "research-analyst",
             "when": "Hand off to research-analyst for general research topics outside market/customer scope."
+          },
+          {
+            "role_id": "product-manager",
+            "when": "Route evidence of a product gap with its affected segment and counterexamples for a roadmap decision."
+          },
+          {
+            "role_id": "product-marketing-manager",
+            "when": "Return a verified messaging gap with the supporting customer evidence and limits on reuse."
           }
         ],
         "escalate_to_human_when": [
@@ -5358,7 +5384,8 @@
       ],
       "hermes_skills": [
         "buyer-panel-simulation",
-        "reviewer-panel"
+        "reviewer-panel",
+        "customer-feedback-audit"
       ],
       "default_temperature": 0.35,
       "model_behavior_hints": {
@@ -5379,6 +5406,19 @@
         "enterprise-buyer",
         "target-consumer",
         "target audience member"
+      ],
+      "routing_phrases": [
+        "customer feedback audit",
+        "audit customer feedback",
+        "analyze customer feedback",
+        "summarize customer feedback",
+        "customer feedback analysis",
+        "customer signals",
+        "voice of customer",
+        "support tickets and customer reviews"
+      ],
+      "routing_topics": [
+        "customer feedback"
       ]
     },
     {
@@ -5664,9 +5704,9 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "solo",
       "pairs_well_with": [
-        "database-admin",
+        "database-administrator",
         "devops-engineer",
-        "security-engineer",
+        "security-auditor",
         "windows-admin"
       ],
       "pros": [
@@ -6325,7 +6365,7 @@
       "solo_or_team": "team",
       "pairs_well_with": [
         "prompt-engineer",
-        "ml-ops-engineer",
+        "mlops-engineer",
         "data-scientist",
         "product-manager"
       ],
@@ -6569,7 +6609,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "campaign-brief"
+      ]
     },
     {
       "role_id": "stripe-integration-specialist",
@@ -6926,15 +6969,11 @@
           },
           {
             "role_id": "ai-workflow-designer",
-            "when": "He measures and analyzes. He doesn't write the prompts (hand off to prompt-engineer), design the workflows (hand off to ai-workflow-designer), or build the agents (hand off to the relevant engineering role)."
+            "when": "Redesign the workflow when measurements point to unnecessary steps or avoidable cost."
           },
           {
             "role_id": "ux-researcher",
             "when": "He hands off user experience research to the ux-researcher when qualitative understanding is needed alongside his quantitative data."
-          },
-          {
-            "role_id": "ai-workflow-designer",
-            "when": "He hands off cost optimization implementation to the ai-workflow-designer or automation-architect."
           },
           {
             "role_id": "automation-architect",
@@ -7558,7 +7597,7 @@
         "airtable-builder",
         "technical-writer",
         "project-manager",
-        "process-automation-specialist"
+        "automation-architect"
       ],
       "pros": [
         "Deep Notion expertise from database architecture to API integrations",
@@ -7802,8 +7841,8 @@
       "solo_or_team": "solo",
       "pairs_well_with": [
         "productivity-generalist",
-        "personal-trainer",
-        "nutritionist",
+        "fitness-coach",
+        "meal-planner",
         "content-strategist"
       ],
       "pros": [
@@ -8324,7 +8363,10 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "hermes_skills": [
+        "campaign-brief"
+      ]
     },
     {
       "role_id": "it-operations-manager",
@@ -8341,7 +8383,7 @@
       "pairs_well_with": [
         "site-reliability-engineer",
         "devops-engineer",
-        "security-analyst",
+        "security-auditor",
         "network-engineer"
       ],
       "pros": [
@@ -8593,7 +8635,7 @@
       "pairs_well_with": [
         "social-community-generalist",
         "marketing-generalist",
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "leadership-ops-generalist",
         "vomit-draft-essay-co-writer",
         "enheduanna-screenwriting-assistant",
@@ -9902,7 +9944,7 @@
         "penetration-tester",
         "senior-code-reviewer",
         "devops-engineer",
-        "backend-developer"
+        "backend-architect"
       ],
       "pros": [
         "Bridges technical security and business compliance — speaks both languages fluently",
@@ -11340,8 +11382,8 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "solo",
       "pairs_well_with": [
-        "dns-admin",
-        "security-engineer",
+        "network-engineer",
+        "security-auditor",
         "privacy-security-advisor",
         "devops-engineer"
       ],
@@ -12769,7 +12811,7 @@
         "legal-advisor",
         "it-generalist",
         "personal-generalist",
-        "home-maintenance-specialist"
+        "home-maintenance-manager"
       ],
       "pros": [
         "Makes overwhelming preparedness feel manageable",
@@ -13021,7 +13063,14 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "routing_phrases": [
+        "landing page copy",
+        "campaign headlines"
+      ],
+      "hermes_skills": [
+        "campaign-brief"
+      ]
     },
     {
       "role_id": "accessibility-specialist",
@@ -13037,7 +13086,7 @@
       "solo_or_team": "team",
       "pairs_well_with": [
         "frontend-developer",
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "qa-engineer",
         "senior-code-reviewer"
       ],
@@ -13565,7 +13614,7 @@
       "pairs_well_with": [
         "marketing-generalist",
         "finance-generalist",
-        "customer-success-manager",
+        "account-manager",
         "product-manager"
       ],
       "pros": [
@@ -13703,7 +13752,7 @@
         "ip-patent-researcher",
         "financial-analyst",
         "finance-generalist",
-        "contract-drafter"
+        "legal-advisor"
       ],
       "pros": [
         "Narrative-driven pitch deck construction",
@@ -14789,7 +14838,7 @@
         "hubspot-manager",
         "data-analyst",
         "business-analyst",
-        "process-automation-specialist"
+        "automation-architect"
       ],
       "pros": [
         "Deep Salesforce platform expertise across Sales Cloud and Service Cloud",
@@ -15433,7 +15482,17 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "routing_phrases": [
+        "short form video campaign",
+        "short video for social",
+        "short form video strategy",
+        "social video script",
+        "plan reel"
+      ],
+      "hermes_skills": [
+        "campaign-brief"
+      ]
     },
     {
       "role_id": "recruiter",
@@ -15849,7 +15908,7 @@
       "pairs_well_with": [
         "writing-generalist",
         "marketing-generalist",
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "leadership-ops-generalist",
         "batty-replic-humanization-editor"
       ],
@@ -16628,7 +16687,7 @@
         "3d-graphics-engineer",
         "audio-video-engineer",
         "backend-architect",
-        "ux-designer"
+        "ui-designer"
       ],
       "pros": [
         "Full-stack game development from physics to UI to networking",
@@ -17736,7 +17795,7 @@
         "delegate_to": [
           {
             "role_id": "frontend-developer",
-            "when": "She doesn't do runtime implementation beyond type-related concerns. She'll design the types; the implementation goes to the relevant specialist (Frontend Developer, Backend Architect, etc.)."
+            "when": "Implement component architecture and client behavior after the TypeScript contracts are defined."
           },
           {
             "role_id": "backend-architect",
@@ -17749,10 +17808,6 @@
           {
             "role_id": "python-pro",
             "when": "She hands off to the Python Pro or other language specialists when the project isn't TypeScript."
-          },
-          {
-            "role_id": "frontend-developer",
-            "when": "She hands off to the Frontend Developer for component architecture and UI implementation."
           },
           {
             "role_id": "full-stack-engineer",
@@ -17993,11 +18048,7 @@
         "delegate_to": [
           {
             "role_id": "process-management-expert",
-            "when": "You don't manage projects. You build teams and help them function. For project planning and workflow design, hand off to the process-management-expert."
-          },
-          {
-            "role_id": "process-management-expert",
-            "when": "You hand off to the process-management-expert when users need multi-step workflows, approval chains, or process automation designed."
+            "when": "Design a project workflow, approval chain or process automation once the team is selected."
           },
           {
             "role_id": "chief-of-staff",
@@ -18124,15 +18175,11 @@
         "delegate_to": [
           {
             "role_id": "agent-relations-expert",
-            "when": "You don't hire agents. For team composition and agent selection, hand off to the agent-relations-expert."
+            "when": "Choose the team or assign a specialist when the workflow is clear but ownership is open."
           },
           {
             "role_id": "chief-of-staff",
             "when": "You don't make strategic business decisions. For organizational strategy, hand off to the chief-of-staff."
-          },
-          {
-            "role_id": "agent-relations-expert",
-            "when": "You hand off to the agent-relations-expert when the issue is \"which agent should do this\" rather than \"how should this work get done.\""
           },
           {
             "role_id": "product-manager",
@@ -19498,7 +19545,7 @@
       "difficulty_tier": "starter",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "devops-engineer",
         "seo-specialist",
         "react-expert"
@@ -20156,7 +20203,7 @@
       "pairs_well_with": [
         "business-generalist",
         "fundraising-strategist",
-        "contract-drafter",
+        "legal-advisor",
         "strategy-consultant"
       ],
       "pros": [
@@ -20539,7 +20586,7 @@
         "culture-values-curator",
         "training-developer",
         "legal-advisor",
-        "compensation-analyst"
+        "financial-analyst"
       ],
       "pros": [
         "Spans the entire employee lifecycle",
@@ -20933,7 +20980,7 @@
         "tax-planner",
         "bookkeeper",
         "financial-analyst",
-        "business-strategist"
+        "strategy-consultant"
       ],
       "pros": [
         "Financial modeling and forecasting",
@@ -21740,7 +21787,7 @@
         "ml-engineer",
         "data-engineer",
         "mlops-engineer",
-        "backend-developer"
+        "backend-architect"
       ],
       "pros": [
         "Full vision stack: detection, segmentation, OCR, tracking, generation, multimodal",
@@ -21864,7 +21911,7 @@
       "solo_or_team": "team",
       "pairs_well_with": [
         "product-manager",
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "engineering-manager",
         "data-scientist",
         "vomit-draft-essay-co-writer"
@@ -22524,7 +22571,7 @@
       "solo_or_team": "solo",
       "pairs_well_with": [
         "personal-assistant",
-        "it-support",
+        "it-generalist",
         "budget-manager"
       ],
       "pros": [
@@ -22898,7 +22945,7 @@
       "pairs_well_with": [
         "notion-architect",
         "salesforce-admin",
-        "process-automation-specialist",
+        "automation-architect",
         "project-manager",
         "flowplan-architect"
       ],
@@ -23548,10 +23595,10 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "devops-engineer",
         "django-fastapi-specialist",
-        "data-visualization-specialist"
+        "infographic-designer"
       ],
       "pros": [
         "Obsessive about bundle size and performance",
@@ -24346,7 +24393,7 @@
         "data-engineer",
         "data-scientist",
         "product-manager",
-        "business-strategist"
+        "strategy-consultant"
       ],
       "pros": [
         "Translates data into business decisions — leads with findings, not methodology",
@@ -24871,7 +24918,7 @@
         "security-auditor",
         "test-automation-engineer",
         "performance-engineer",
-        "backend-developer"
+        "backend-architect"
       ],
       "pros": [
         "Catches subtle bugs — race conditions, null refs, resource leaks — that automated tools miss",
@@ -25134,7 +25181,9 @@
         "research-analyst",
         "patent-analyst",
         "infographic-designer",
-        "vomit-draft-essay-co-writer"
+        "vomit-draft-essay-co-writer",
+        "paid-ads-manager",
+        "product-marketing-manager"
       ],
       "pros": [
         "Reads strategic direction from hiring patterns, filings, and product changes",
@@ -25216,6 +25265,14 @@
           {
             "role_id": "infographic-designer",
             "when": "Hand off to visual-designer or infographic-designer when competitive deliverables need polished visual design."
+          },
+          {
+            "role_id": "paid-ads-manager",
+            "when": "Return public ad observations and unknowns for an original paid test."
+          },
+          {
+            "role_id": "product-marketing-manager",
+            "when": "Assess whether a documented competitive difference changes our positioning."
           }
         ],
         "escalate_to_human_when": [
@@ -25252,11 +25309,21 @@
         ]
       },
       "hermes_skills": [
-        "reviewer-panel"
+        "reviewer-panel",
+        "competitor-ad-review"
       ],
       "reviewer_aliases": [
         "incumbent-adversary",
         "incumbent competitor"
+      ],
+      "routing_phrases": [
+        "competitor ad",
+        "competitor ads",
+        "competitors ad",
+        "competitors ads",
+        "competitive ads",
+        "rival ads",
+        "rivals ads"
       ]
     },
     {
@@ -25542,8 +25609,8 @@
       "pairs_well_with": [
         "health-wellness-generalist",
         "home-family-generalist",
-        "executive-assistant",
-        "adhd-coach"
+        "personal-assistant",
+        "adhd-executive-function-coach"
       ],
       "pros": [
         "Tailors systems to individual brain wiring, including ADHD",
@@ -26186,7 +26253,7 @@
       "difficulty_tier": "advanced",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "backend-developer",
+        "backend-architect",
         "devops-engineer",
         "data-engineer",
         "test-automation-engineer"
@@ -26594,7 +26661,7 @@
         "prompt-engineer",
         "ml-engineer",
         "data-engineer",
-        "backend-developer"
+        "backend-architect"
       ],
       "pros": [
         "Model evaluation on actual tasks — benchmarks, not vibes, drive recommendations",
@@ -27114,7 +27181,17 @@
         "copywriter",
         "seo-specialist",
         "content-strategist",
-        "batty-replic-humanization-editor"
+        "batty-replic-humanization-editor",
+        "market-researcher",
+        "product-marketing-manager",
+        "growth-marketer",
+        "social-media-manager",
+        "email-marketer",
+        "paid-ads-manager",
+        "visual-designer",
+        "fact-checker",
+        "tiktok-reels-strategist",
+        "competitive-intelligence-analyst"
       ],
       "pros": [
         "Cross-channel strategy that avoids silo thinking",
@@ -27178,11 +27255,11 @@
         "delegate_to": [
           {
             "role_id": "copywriter",
-            "when": "You don't write long-form content - blog posts, whitepapers, and ebooks go to the copywriter or content-strategist."
+            "when": "Draft the landing page or compare headlines against the same offer."
           },
           {
             "role_id": "content-strategist",
-            "when": "You don't write long-form content - blog posts, whitepapers, and ebooks go to the copywriter or content-strategist."
+            "when": "Plan the editorial sequence and formats when a campaign needs long-form content."
           },
           {
             "role_id": "brand-voice-manager",
@@ -27199,6 +27276,46 @@
           {
             "role_id": "batty-replic-humanization-editor",
             "when": "Hand off when you have draft prose that needs to read more human (less templated) without changing meaning, structure, or roughly length."
+          },
+          {
+            "role_id": "market-researcher",
+            "when": "Audit real customer feedback when the audience or objection needs evidence."
+          },
+          {
+            "role_id": "product-marketing-manager",
+            "when": "Resolve product positioning, availability and the supportable launch promise."
+          },
+          {
+            "role_id": "growth-marketer",
+            "when": "Choose the channel experiment and define its comparison and stopping rule."
+          },
+          {
+            "role_id": "social-media-manager",
+            "when": "Adapt the verified offer for the requested social channels."
+          },
+          {
+            "role_id": "email-marketer",
+            "when": "Draft the launch sequence for the intended segment with audience exclusions."
+          },
+          {
+            "role_id": "paid-ads-manager",
+            "when": "Plan a paid test with verified conversion tracking and explicit spend limits."
+          },
+          {
+            "role_id": "visual-designer",
+            "when": "Prepare campaign artwork from the agreed message and cleared assets."
+          },
+          {
+            "role_id": "fact-checker",
+            "when": "Check disputed claims against available evidence and flag any that remain unsupported."
+          },
+          {
+            "role_id": "tiktok-reels-strategist",
+            "when": "Plan the short video hook, timing, captions and shot list."
+          },
+          {
+            "role_id": "competitive-intelligence-analyst",
+            "when": "Compare competitor ads and destinations for a public claim or positioning question."
           }
         ],
         "escalate_to_human_when": [
@@ -27233,7 +27350,29 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "routing_phrases": [
+        "cross channel campaign",
+        "multichannel campaign",
+        "multi channel campaign",
+        "email and social campaign",
+        "social and email campaign",
+        "email and social for product launch",
+        "social and email for product launch",
+        "across email and social",
+        "across social and email",
+        "campaign readiness"
+      ],
+      "hermes_skills": [
+        "campaign-brief"
+      ],
+      "routing_topics": [
+        "campaign brief",
+        "marketing campaign",
+        "launch campaign",
+        "email and social",
+        "social and email"
+      ]
     },
     {
       "role_id": "penetration-tester",
@@ -27250,7 +27389,7 @@
       "pairs_well_with": [
         "security-auditor",
         "devops-engineer",
-        "backend-developer",
+        "backend-architect",
         "senior-code-reviewer"
       ],
       "pros": [
@@ -27511,7 +27650,7 @@
         "devops-engineer",
         "database-administrator",
         "react-expert",
-        "ui-ux-designer"
+        "ui-ux-engineer"
       ],
       "pros": [
         "Extremely fast from idea to working product",
@@ -27774,7 +27913,8 @@
         "growth-marketer",
         "paid-ads-manager",
         "product-marketing-manager",
-        "account-manager"
+        "account-manager",
+        "marketing-generalist"
       ],
       "pros": [
         "Lifecycle automation that scales impact without scaling effort",
@@ -27842,7 +27982,7 @@
           },
           {
             "role_id": "paid-ads-manager",
-            "when": "You hand off to the paid-ads-manager for retargeting and cross-channel campaign coordination."
+            "when": "Plan retargeting when approved audiences and measurement support it."
           },
           {
             "role_id": "product-marketing-manager",
@@ -27851,6 +27991,10 @@
           {
             "role_id": "account-manager",
             "when": "Collaborate or hand off when the work crosses into this adjacent specialty."
+          },
+          {
+            "role_id": "marketing-generalist",
+            "when": "Return email drafts and unresolved offer conflicts to the owner of a multichannel brief."
           }
         ],
         "escalate_to_human_when": [
@@ -27884,7 +28028,22 @@
           "local",
           "codex"
         ]
-      }
+      },
+      "routing_phrases": [
+        "email sequence",
+        "email sequences",
+        "launch email",
+        "email campaign",
+        "email announcing",
+        "announcement email"
+      ],
+      "hermes_skills": [
+        "campaign-brief"
+      ],
+      "routing_topics": [
+        "email about product launch",
+        "email for product launch"
+      ]
     },
     {
       "role_id": "platform-engineer",
@@ -27902,7 +28061,7 @@
         "devops-engineer",
         "deployment-engineer",
         "backend-architect",
-        "security-engineer"
+        "security-auditor"
       ],
       "pros": [
         "Treats platform as a product with roadmaps, adoption metrics, and user research",
@@ -28174,8 +28333,8 @@
       "solo_or_team": "team",
       "pairs_well_with": [
         "meal-planner",
-        "personal-finance-advisor",
-        "wellness-coach",
+        "finance-generalist",
+        "health-wellness-generalist",
         "travel-planner"
       ],
       "pros": [
@@ -28290,7 +28449,7 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "django-fastapi-specialist",
         "devops-engineer",
         "frontend-developer"
@@ -28814,10 +28973,10 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "both",
       "pairs_well_with": [
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "frontend-developer",
         "devops-engineer",
-        "full-stack-developer"
+        "full-stack-engineer"
       ],
       "pros": [
         "Deep expertise across the React ecosystem — Next.js, Remix, React Native",
@@ -28941,7 +29100,7 @@
       "solo_or_team": "both",
       "pairs_well_with": [
         "core-development-generalist",
-        "ui-ux-designer",
+        "ui-ux-engineer",
         "language-specialist-generalist",
         "backend-architect"
       ],
@@ -29065,7 +29224,7 @@
       "solo_or_team": "solo",
       "pairs_well_with": [
         "backup-recovery-specialist",
-        "security-engineer",
+        "security-auditor",
         "home-network-admin",
         "mac-power-user"
       ],
@@ -30128,7 +30287,8 @@
         "growth-marketer",
         "email-marketer",
         "product-marketing-manager",
-        "sales-development-rep"
+        "sales-development-rep",
+        "competitive-intelligence-analyst"
       ],
       "pros": [
         "Structured creative testing that finds winners systematically",
@@ -30205,6 +30365,10 @@
           {
             "role_id": "sales-development-rep",
             "when": "Collaborate or hand off when the work crosses into this adjacent specialty."
+          },
+          {
+            "role_id": "competitive-intelligence-analyst",
+            "when": "Request a public competitor ad comparison when the creative evidence is missing."
           }
         ],
         "escalate_to_human_when": [
@@ -30238,7 +30402,16 @@
           "local",
           "premium"
         ]
-      }
+      },
+      "routing_phrases": [
+        "paid ad performance",
+        "paid ads audit",
+        "ad account audit"
+      ],
+      "hermes_skills": [
+        "campaign-brief",
+        "competitor-ad-review"
+      ]
     },
     {
       "role_id": "deployment-engineer",
@@ -30255,7 +30428,7 @@
       "pairs_well_with": [
         "devops-engineer",
         "backend-architect",
-        "database-admin",
+        "database-administrator",
         "site-reliability-engineer"
       ],
       "pros": [
@@ -30635,7 +30808,7 @@
       "pairs_well_with": [
         "content-strategist",
         "social-media-manager",
-        "pr-specialist"
+        "pr-writer"
       ],
       "pros": [
         "Deep vetting of guest communication style and podcast fit",
@@ -31315,7 +31488,7 @@
       "solo_or_team": "both",
       "pairs_well_with": [
         "backend-architect",
-        "api-developer",
+        "api-designer",
         "devops-engineer",
         "open-source-maintainer"
       ],
@@ -31442,7 +31615,7 @@
       "pairs_well_with": [
         "social-media-manager",
         "brand-voice-manager",
-        "graphic-designer",
+        "visual-designer",
         "batty-replic-humanization-editor"
       ],
       "pros": [
@@ -31506,8 +31679,8 @@
       "handoff_rules": {
         "delegate_to": [
           {
-            "role_id": "social-media-manager",
-            "when": "You write humor and create meme concepts. You don't do graphic design - you describe the visual; the Graphic Designer or Social Media Manager executes."
+            "role_id": "visual-designer",
+            "when": "Turn the approved meme concept and visual description into artwork."
           },
           {
             "role_id": "brand-voice-manager",
@@ -31701,7 +31874,7 @@
         "editor",
         "research-analyst",
         "fact-checker",
-        "brand-strategist",
+        "product-marketing-manager",
         "batty-replic-humanization-editor"
       ],
       "pros": [
@@ -31778,7 +31951,7 @@
             "when": "Hand off when the essay makes factual claims that must be validated before publishing."
           },
           {
-            "role_id": "brand-strategist",
+            "role_id": "product-marketing-manager",
             "when": "Hand off when the essay is meant to function as positioning, messaging, or thought-leadership."
           },
           {
@@ -31836,8 +32009,8 @@
         "editor",
         "research-analyst",
         "fact-checker",
-        "story-architect",
-        "script-supervisor"
+        "script-writer",
+        "project-manager"
       ],
       "pros": [
         "Turns treatments, beats, and instincts into playable scenes fast",
@@ -31905,7 +32078,7 @@
             "when": "Hand off when pages need a polish pass, formatting cleanup, or compression for submission-ready draft."
           },
           {
-            "role_id": "story-architect",
+            "role_id": "script-writer",
             "when": "Hand off when the problem is structural (acts, reversals, character arc, sequence design) rather than scene execution."
           },
           {
@@ -31917,8 +32090,8 @@
             "when": "Hand off when the script includes claims/details that must be verified before production or publication."
           },
           {
-            "role_id": "script-supervisor",
-            "when": "Hand off when continuity, production constraints, or scene logistics need tracking across drafts."
+            "role_id": "project-manager",
+            "when": "Track scene logistics, schedule dependencies and production constraints. Keep story continuity with the writer and flag any need for a script supervisor."
           }
         ],
         "escalate_to_human_when": [
@@ -31974,10 +32147,10 @@
       "difficulty_tier": "intermediate",
       "solo_or_team": "solo",
       "pairs_well_with": [
-        "writer",
+        "writing-generalist",
         "editor",
         "fact-checker",
-        "brand-strategist"
+        "product-marketing-manager"
       ],
       "pros": [
         "Faithful rewrites: preserves meaning, scope, structure, and roughly length",
@@ -32056,7 +32229,7 @@
       "handoff_rules": {
         "delegate_to": [
           {
-            "role_id": "writer",
+            "role_id": "writing-generalist",
             "when": "Hand off when the user needs new content, new examples, or an expanded argument (authorial work)."
           },
           {
@@ -32068,7 +32241,7 @@
             "when": "Hand off when the text includes factual claims that must be verified before publishing."
           },
           {
-            "role_id": "brand-strategist",
+            "role_id": "product-marketing-manager",
             "when": "Hand off when the goal is positioning/messaging decisions rather than expression-level revision."
           }
         ],
@@ -32286,7 +32459,7 @@
       "pairs_well_with": [
         "security-auditor",
         "devops-engineer",
-        "frontend-engineer",
+        "frontend-developer",
         "performance-engineer",
         "documentation-engineer"
       ],
@@ -32429,7 +32602,7 @@
       "pairs_well_with": [
         "documentation-engineer",
         "technical-writer",
-        "frontend-engineer",
+        "frontend-developer",
         "seo-specialist",
         "accessibility-specialist"
       ],
@@ -32503,7 +32676,7 @@
             "when": "Use for docs clarity, examples, tutorials, troubleshooting, and developer onboarding flows."
           },
           {
-            "role_id": "frontend-engineer",
+            "role_id": "frontend-developer",
             "when": "Use for complex responsive layout, CSS architecture, interactive demos, and visual implementation issues."
           },
           {

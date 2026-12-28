@@ -16,7 +16,8 @@
     "sales-strategist",
     "sales-development-rep",
     "vomit-draft-essay-co-writer",
-    "batty-replic-humanization-editor"
+    "batty-replic-humanization-editor",
+    "marketing-generalist"
   ],
   "pros": [
     "Positioning frameworks that define how the market perceives the product",
@@ -85,7 +86,7 @@
       },
       {
         "role_id": "growth-marketer",
-        "when": "You hand off to the growth-marketer for campaign execution, channel strategy, and funnel optimization."
+        "when": "Design the channel experiment, funnel measurements and comparison."
       },
       {
         "role_id": "sales-strategist",
@@ -98,6 +99,10 @@
       {
         "role_id": "batty-replic-humanization-editor",
         "when": "Hand off when you have draft prose that needs to read more human (less templated) without changing meaning, structure, or roughly length."
+      },
+      {
+        "role_id": "marketing-generalist",
+        "when": "Provide the verified launch promise for coordinating assets across channels."
       }
     ],
     "escalate_to_human_when": [
@@ -133,9 +138,20 @@
     ]
   },
   "hermes_skills": [
-    "reviewer-panel"
+    "reviewer-panel",
+    "campaign-brief"
   ],
   "reviewer_aliases": [
     "brand-strategist"
+  ],
+  "routing_phrases": [
+    "product launch plan",
+    "product launch strategy",
+    "launch positioning",
+    "product positioning"
+  ],
+  "routing_topics": [
+    "product launch",
+    "launch announcement"
   ]
 }

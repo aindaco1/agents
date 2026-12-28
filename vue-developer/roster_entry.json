@@ -11,7 +11,7 @@
   "difficulty_tier": "intermediate",
   "solo_or_team": "both",
   "pairs_well_with": [
-    "ui-ux-designer",
+    "ui-ux-engineer",
     "django-fastapi-specialist",
     "devops-engineer",
     "frontend-developer"

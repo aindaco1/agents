@@ -11,10 +11,10 @@
   "difficulty_tier": "intermediate",
   "solo_or_team": "both",
   "pairs_well_with": [
-    "ui-ux-designer",
+    "ui-ux-engineer",
     "devops-engineer",
     "django-fastapi-specialist",
-    "data-visualization-specialist"
+    "infographic-designer"
   ],
   "pros": [
     "Obsessive about bundle size and performance",

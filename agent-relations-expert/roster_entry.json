@@ -77,11 +77,7 @@
     "delegate_to": [
       {
         "role_id": "process-management-expert",
-        "when": "You don't manage projects. You build teams and help them function. For project planning and workflow design, hand off to the process-management-expert."
-      },
-      {
-        "role_id": "process-management-expert",
-        "when": "You hand off to the process-management-expert when users need multi-step workflows, approval chains, or process automation designed."
+        "when": "Design a project workflow, approval chain or process automation once the team is selected."
       },
       {
         "role_id": "chief-of-staff",

@@ -100,6 +100,10 @@ def test_personal_capture_examples(tmp_path, monkeypatch, kind, skill, wrong_pre
 
     guide = (ROOT / "skills/operations" / skill / "SKILL.md").read_text()
     data = json.loads(guide.split("~~~json")[1].split("~~~")[0])
+    if kind == "opportunity":
+        fields = data["fields"]
+        assert fields["opens"] == "2027-01-01" and fields["dueDate"] == "2027-03-01"
+        assert "closes" not in fields
     path = tmp_path / "capture.json"
     path.write_text(json.dumps(data))
     path.chmod(0o600)
@@ -125,6 +129,16 @@ def test_personal_capture_examples(tmp_path, monkeypatch, kind, skill, wrong_pre
         receipt.update(invalid)
         with pytest.raises(ValueError, match="Unverified save"):
             client.capture(kind, path, fingerprint)
+
+
+@pytest.mark.parametrize("apply", [None, "a" * 64])
+def test_opportunity_rejects_application_range_before_request(monkeypatch, apply):
+    monkeypatch.setattr(client, "call", lambda *_: pytest.fail("unexpected request"))
+    fields = dict(opens="2027-01-01", closes="2027-03-01", dueDate="2027-03-01")
+    raw = json.dumps(dict(fields=fields)).encode()
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(raw)))
+    with pytest.raises(ValueError, match="Application open.*dueDate"):
+        client.capture("opportunity", Path("-"), apply)
 
 
 def test_capture_content_never_authorizes_writes(tmp_path, monkeypatch):
@@ -425,3 +439,23 @@ def test_guideline_scope_and_selection_fail_closed(monkeypatch):
     for edit in ("inspect", selection):
         with pytest.raises(ValueError):
             capture(edit)
+
+
+def test_wiki_connection_never_probes_records_or_accepts_extra_tools(monkeypatch):
+    tools = [{"name": "wiki_sources"}, {"name": "wiki_rows"}]
+    def exchange(path, payload):
+        assert path == "mcp"
+        if payload["method"] == "initialize":
+            return {"result": {"serverInfo": {"name": "flowplan", "version": "fixture-release"}}}
+        if payload["method"] == "tools/list":
+            return {"result": {"tools": tools}}
+        assert payload["params"]["name"] == "wiki_sources"
+        return {"result": {"content": [{"text": '["meetings","tasks-relevant"]'}]}}
+
+    monkeypatch.setattr(client, "call", exchange)
+    status = client.check_wiki()
+    assert status["release"] == "fixture-release" and not status["full_task_access"]
+    assert status["collections"] == ["meetings", "tasks-relevant"] and status["checked_at"]
+    tools.append({"name": "cancel_booking"})
+    with pytest.raises(ValueError, match="Unexpected"):
+        client.check_wiki()
