@@ -1,15 +1,15 @@
 ---
 name: flowplan-opportunity
-description: Use when saving opportunity links or flyers to Flowplan.
+description: Use when adding or updating Flowplan opportunities.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Dust Wave
   hermes:
     tags: [flowplan, opportunities, grants, deadlines]
     related_skills: [flowplan-workspace]
 ---
 
-# Opportunity links to Opportunities
+# Save or update Flowplan opportunities
 
 Load the sibling `flowplan-workspace` skill first and follow **Personal intake** with kind `opportunity`. A link, flyer or screenshot sent directly to this skill requests capture. If the user only wants research or a preview, stop before saving. This is independent of Radar publishing, review email and the newsletter.
 
@@ -22,6 +22,19 @@ Load the sibling `flowplan-workspace` skill first and follow **Personal intake**
 - Use ISO calendar dates. Map the actual opening day to opens and the stated submission deadline to dueDate. Include closes only for an explicit application window with a known start and end. Preserve stated time and time zone in window. Keep event, notification and residency dates out of submission fields. Use the final eligible deadline unless the user specifies a different track, and distinguish priority or early dates in the body. For a genuinely rolling call use Rolling when offered. Omit unknown dates. Flag a contradictory existing deadline instead of clearing it silently.
 - Write a concise factual overview plus useful eligibility, award amount or terms, fees, deadlines, application steps, materials, restrictions and direct public application URL where available. Use plain text. Supply only supported information. Avoid boilerplate, copied page text and claims of eligibility. Flowplan formats the sections and links.
 - Compare the preview with the publisher. A close title and matching site can update an existing call. Distinct editions or rounds should stay separate even at a reused URL. When a preview would change the wrong cycle, stop for review. Never mark Done, set a point person or change Radar ownership.
+
+## Update an existing opportunity
+
+An update includes consolidating the matched round’s submission guidelines into one accurate set. Respect narrower requests such as fields only or preview only. New records use the normal intake flow.
+
+1. **Inspect the match.** Resolve any `review` result first. Verify the database, row and round, then read the full body, including links and embedded material. Intake only appends details. Even an `unchanged` preview can leave older duplicates in place.
+2. **Consolidate the guidelines.** Check all versions against the organizer’s current listing, guidelines and application form. Keep each verified fact and link once. Preserve distinct tracks and deadlines. Replace outdated or contradictory claims and remove duplicate summaries and superseded corrections. If official sources still conflict on a material point, ask before saving.
+3. **Preserve unrelated notes.** Keep other rounds, internal notes, formatting, attachments, comments and relationships intact. In a mixed block, edit only the submission guidance. Ask before removing anything whose purpose is unclear.
+4. **Choose the write path.** Skip the write if the record is already correct. Never clear the body first or append a competing version.
+   - Apply an intake plan only if it produces the consolidated result directly, such as adding the first guide alongside internal notes.
+   - For replacements, follow **Changes** in `flowplan-workspace`. Preview the affected sections and field changes. Recheck for intervening edits and revise the relevant blocks in place using the signed-in Flowplan UI on the Mac. Reassess if the row changed.
+   - If full inspection or the required edit is unavailable, return the record link and proposed guide marked unsaved.
+5. **Reopen the same row.** Verify one consistent guide, agreement with the saved fields, usable source and application links, and unchanged unrelated material. Repeating the update should make no further changes.
 
 ## Example input
 
